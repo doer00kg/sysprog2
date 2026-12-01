@@ -36,8 +36,8 @@
   },
   "B_break": {
     "title": "6.2.5 break point: IMU period and extra work per sample",
-    "est_ms": 76769,
-    "timeout_ms": 145154
+    "est_ms": 76870,
+    "timeout_ms": 145306
   },
   "V_capture": {
     "title": "VCD capture: reactions with and without DUMP",

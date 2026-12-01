@@ -190,13 +190,13 @@ def f_fault():
 
 def b_break():
     s = Scenario("B_break", "6.2.5 break point: IMU period and extra work per sample")
-    s.boot()
+    s.boot().cmd("LOG 0").delay(100)   # без [LOG]: міряємо межу CPU, а не вплив блокувального логу
     for p in (5, 4, 3, 2, 1):
         s.cmd(f"PERIOD {p}").delay(100).reset().delay(8000).stats()
     s.cmd("PERIOD 5").delay(100)
     for b in (1000, 2000, 3000, 4000):
         s.cmd(f"BURN {b}").delay(100).reset().delay(8000).stats()
-    s.cmd("BURN 0")
+    s.cmd("BURN 0").cmd("LOG 1")
     return s
 
 

@@ -6593,6 +6593,10 @@ static HAL_StatusTypeDef I2C_IsErrorOccurred(I2C_HandleTypeDef *hi2c, uint32_t T
               __HAL_UNLOCK(hi2c);
 
               status = HAL_ERROR;
+              /* Motion-Mirror LR3 patch: without this break the loop never ends when STOPF
+               * is not set after NACK (seen in Wokwi): firmware hangs. Newer HAL versions
+               * have the same break. See docs/problems-lab3.md. */
+              break;
             }
           }
         }

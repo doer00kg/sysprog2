@@ -260,10 +260,14 @@ uint32_t platform_millis(void)
  * Гонка: якщо SysTick уже перезавантажився, а переривання ще не оброблене (ми всередині
  * обробника з вищим пріоритетом або переривання заборонені), uwTick відстає на 1 мс.
  * Це видно за прапорцем PENDSTSET: тоді беремо VAL заново і додаємо одну мілісекунду. */
+static volatile uint32_t s_last_cycles; /* останнє видане значення, для захисту в ISR */
+
 static void time_parts(uint32_t *ms, uint32_t *sub)
 {
     uint32_t m;
     uint32_t v;
+    uint32_t c;
+    uint32_t tick = SysTick->LOAD + 1U;
 
     if (__get_IPSR() == 0U && __get_PRIMASK() == 0U) {
         /* Звичайний контекст: SysTick може перервати нас у будь-який момент. Якщо між
@@ -286,9 +290,18 @@ static void time_parts(uint32_t *ms, uint32_t *sub)
             m++;
         }
         __set_PRIMASK(primask);
+        /* У Wokwi PENDSTSET не встановлюється, а серія переривань (дребезг кнопки - до 190
+         * фронтів за 2 мс) не дає SysTick виконатись: uwTick відстає, і час «стрибає» назад.
+         * Час не може зменшуватись, тож додаємо пропущені мілісекунди. */
+        c = m * tick + (SysTick->LOAD - v);
+        while ((int32_t)(c - s_last_cycles) < 0) {
+            m++;
+            c += tick;
+        }
     }
     *ms = m;
     *sub = SysTick->LOAD - v;
+    s_last_cycles = m * tick + *sub;
 }
 
 uint32_t platform_cycles(void)
