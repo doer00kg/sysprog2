@@ -7,7 +7,7 @@
 Що рахується «на дроті» (другий спосіб вимірювання, незалежний від лічильника в прошивці):
   - P_IMU: ширина імпульсу = час задачі IMU; відстань між фронтами = період і джитер;
   - BTN (спад, натискання) -> наступний фронт P_REACT = повна затримка реакції на кнопку;
-  - P_UART: найдовша неперервна ділянка блокувального виводу (злиття імпульсів з паузою < 200 мкс);
+  - P_UART: найдовша неперервна ділянка блокувального виводу (злиття імпульсів з паузою < 2 мс);
   - PWM: період і ширини імпульсів.
 Потім ці числа ставляться поруч із рядками STAT/LAT/JIT з логу того самого прогону.
 
@@ -109,38 +109,59 @@ def main():
             f"- Ширина імпульсу (час задачі): {fmt(stats(widths))}",
             f"- Період між запусками: {fmt(stats(periods))}",
             f"- Найбільший інтервал: {max(periods) / 1e6:.2f} мс" if periods else "- немає даних",
-            f"- Інтервалів > 10 мс (пропуски): {sum(1 for p in periods if p > 10e6)}", ""]
+            f"- Інтервалів > 10 мс (пропуски): {sum(1 for p in periods if p > 10e6)}"]
+    normal = sorted(widths)[len(widths) // 2] if widths else 0
+    btn_e = [t for t, _ in e.get("BTN", [])[1:]]
+    long_w = [(t, d) for t, d in pulses(imu) if d > normal + 1e6]
+    with_btn = [x for x in long_w if any(x[0] - 1e6 < b < x[0] + x[1] for b in btn_e)]
+    out += [f"- Медіана часу задачі {normal / 1e3:.0f} мкс; запусків, довших на > 1 мс: {len(long_w)}, "
+            f"з них під час дребезгу кнопки: {len(with_btn)}"
+            + (f" (до +{max(d for _, d in with_btn) / 1e3 - normal / 1e3:.0f} мкс)" if with_btn else ""), ""]
 
     # --- Кнопка ---
     btn = e.get("BTN", [])
     react = rising(e.get("P_REACT", []))
     presses, last = [], None
-    for t, v in btn:                          # як у прошивці: спокій 30 мс перед фронтом
-        if v == 0 and (last is None or t - last >= 30e6):
+    for t, v in btn[1:]:                      # btn[0] - початковий стан, а не фронт
+        if v == 0 and (last is None or t - last >= 30e6):   # спокій 30 мс перед фронтом
             presses.append(t)
         last = t
-    lat = []
+    lat, lines = [], []
     for i, t in enumerate(presses):
-        nxt = [r for r in react if r > t and (i + 1 >= len(presses) or r < presses[i + 1] + 5e9)]
+        end = presses[i + 1] if i + 1 < len(presses) else float("inf")
+        nxt = [r for r in react if t < r < end]   # реакція має бути до наступного натискання
         if nxt:
             lat.append(nxt[0] - t)
+            lines.append(f"  - натискання {i + 1} ({t / 1e6:.1f} мс): реакція через {(nxt[0] - t) / 1e6:.3f} мс")
+        else:
+            lines.append(f"  - натискання {i + 1} ({t / 1e6:.1f} мс): **реакції немає - натискання втрачено**")
     out += ["## Реакція на кнопку (BTN спад -> P_REACT фронт)", "",
-            f"- Натискань на дроті: {len(presses)}, реакцій: {len(react)}",
-            f"- Затримка: {fmt(stats(lat, 1e6), 'мс')}"]
-    out += [f"  - натискання {k + 1}: {v / 1e6:.3f} мс" for k, v in enumerate(lat)]
+            f"- Натискань на дроті: {len(presses)}, реакцій: {len(react)}, втрачено: {len(presses) - len(lat)}",
+            f"- Затримка (лише для оброблених): {fmt(stats(lat, 1e6), 'мс')}"] + lines
+    # Скільки переривань дає дребезг і як він розтягує задачу IMU
+    bursts = []
+    for t, v in btn[1:]:
+        if bursts and t - bursts[-1][1] < 30e6:
+            bursts[-1][1] = t
+            bursts[-1][2] += 1
+        else:
+            bursts.append([t, t, 1])
+    if bursts:
+        out.append(f"- Дребезг: {len(bursts)} пачок фронтів, до {max(b[2] for b in bursts)} фронтів за "
+                   f"{max(b[1] - b[0] for b in bursts) / 1e6:.2f} мс у пачці")
     out.append("")
 
     # --- Блокувальний вивід ---
     u = pulses(e.get("P_UART", []))
     merged = []
     for t0, d in u:
-        if merged and t0 - (merged[-1][0] + merged[-1][1]) < 200e3:
+        if merged and t0 - (merged[-1][0] + merged[-1][1]) < 2e6:
             merged[-1][1] = t0 + d - merged[-1][0]
         else:
             merged.append([t0, d])
     longest = sorted(merged, key=lambda x: -x[1])[:3]
     out += ["## Блокувальний вивід UART (P_UART)", "",
-            "Найдовші ділянки (злиті рядки з паузою < 200 мкс):"]
+            "Найдовші ділянки (рядки, між якими пауза < 2 мс, злито в одну ділянку):"]
     out += [f"- з {t0 / 1e6:.1f} мс, тривалість {d / 1e6:.1f} мс" for t0, d in longest]
     out.append("")
 

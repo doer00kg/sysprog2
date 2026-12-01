@@ -12,3 +12,5 @@ tests/build/
 
 # ЛР3: службовий вивід wokwi-cli (сам лог UART зберігається)
 docs/metrics/logs/*.cli.txt
+
+__pycache__/
