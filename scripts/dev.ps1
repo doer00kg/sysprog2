@@ -1,6 +1,6 @@
 # Команди розробки для Windows (там немає make). Запуск з кореня проєкту:
 #   powershell -ExecutionPolicy Bypass -File scripts/dev.ps1 build
-# Завдання: image | patch | build | test | coverage | check | all
+# Завдання: image | patch | build | test | coverage | check | mem | scenarios | all
 param([Parameter(Position = 0)][string]$Task = "build")
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -18,6 +18,8 @@ switch ($Task) {
     "test"     { Run-In-Docker "make -C tests test" }
     "coverage" { Run-In-Docker "make -C tests coverage" }
     "check"    { Run-In-Docker "python3 scripts/check_deps.py" }
-    "all"      { Run-In-Docker "python3 scripts/check_deps.py && make -C tests test && make -C firmware all" }
-    default    { Write-Host "Невідоме завдання: $Task (image|patch|build|test|coverage|check|all)"; exit 1 }
+    "mem"      { Run-In-Docker "sh tools/mem_report.sh" }
+    "scenarios"{ Run-In-Docker "python3 tools/gen_scenarios.py" }
+    "all"      { Run-In-Docker "python3 scripts/check_deps.py && make -C tests test && make -C firmware all && sh tools/mem_report.sh" }
+    default    { Write-Host "Невідоме завдання: $Task (image|patch|build|test|coverage|check|mem|scenarios|all)"; exit 1 }
 }

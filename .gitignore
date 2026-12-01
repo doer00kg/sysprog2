@@ -9,3 +9,6 @@ tests/build/
 /wokwi.vcd
 docs/captures/wokwi.vcd
 tests/build/
+
+# ЛР3: службовий вивід wokwi-cli (сам лог UART зберігається)
+docs/metrics/logs/*.cli.txt
