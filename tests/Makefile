@@ -9,7 +9,9 @@ CFLAGS   := -std=c11 -Wall -Wextra -Werror -O0 -g --coverage \
             -I$(SRC_DEV) -I$(SRC_APP) -I$(SRC_PLAT) -Ifakes -I.
 BUILD    := build
 
-TESTS := $(BUILD)/test_mpu6050 $(BUILD)/test_motion $(BUILD)/test_debounce $(BUILD)/test_app
+TESTS := $(BUILD)/test_mpu6050 $(BUILD)/test_motion $(BUILD)/test_debounce $(BUILD)/test_app \
+         $(BUILD)/test_fmt_cmd
+APP_LR3  := $(SRC_APP)/fmt.c $(SRC_APP)/out.c $(SRC_APP)/metrics.c $(SRC_APP)/cmd.c $(SRC_APP)/traj.c
 
 .PHONY: test coverage clean
 test: $(TESTS)
@@ -25,7 +27,11 @@ $(BUILD)/test_debounce: test_debounce.c $(SRC_APP)/debounce.c | $(BUILD)
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 
 $(BUILD)/test_app: test_app.c fakes/fake_i2c.c fakes/fake_platform.c \
-                   $(SRC_APP)/app.c $(SRC_APP)/motion.c $(SRC_APP)/debounce.c $(SRC_DEV)/mpu6050.c | $(BUILD)
+                   $(SRC_APP)/app.c $(SRC_APP)/motion.c $(SRC_APP)/debounce.c $(SRC_DEV)/mpu6050.c \
+                   $(APP_LR3) | $(BUILD)
+	$(CC) $(CFLAGS) $^ -o $@ -lm
+
+$(BUILD)/test_fmt_cmd: test_fmt_cmd.c $(SRC_APP)/fmt.c $(SRC_APP)/cmd.c $(SRC_APP)/metrics.c $(SRC_APP)/traj.c | $(BUILD)
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 
 $(BUILD):

@@ -113,6 +113,114 @@ static void test_read_error_is_counted_not_fatal(void)
     CHECK_NEAR(fake_plat_servo_us, 1667, 4);
 }
 
+/* ---- ЛР3: командний інтерфейс і вимірювання ---- */
+
+static void test_stats_command_prints_all_metrics(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    CHECK(strstr(fake_plat_out, "BOOT fw=host") != NULL);   /* версія в першому рядку */
+    run_steps(20);
+    fake_plat_out_len = 0;
+    fake_plat_rx = "STATS\n";
+    run_steps(1);
+    CHECK(strstr(fake_plat_out, "STATS begin") != NULL);
+    CHECK(strstr(fake_plat_out, "STAT name=imu n=") != NULL);
+    CHECK(strstr(fake_plat_out, "JIT name=imu period_us=5000") != NULL);
+    CHECK(strstr(fake_plat_out, "MEM stack_used=") != NULL);
+    CHECK(strstr(fake_plat_out, "STATS end") != NULL);
+}
+
+static void test_period_and_unknown_commands(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    fake_plat_out_len = 0;
+    fake_plat_rx = "PERIOD 2\nPERIOD 0\nfoo\nPING\n";
+    run_steps(4);                           /* одна команда за прохід циклу */
+    CHECK(strstr(fake_plat_out, "OK PERIOD 2") != NULL);
+    CHECK(strstr(fake_plat_out, "ERR PERIOD") != NULL);
+    CHECK(strstr(fake_plat_out, "ERR unknown") != NULL);
+    CHECK(strstr(fake_plat_out, "PONG lat_us=") != NULL);
+}
+
+static void test_dump_sends_whole_buffer(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    fake_plat_out_len = 0;
+    fake_plat_rx = "DUMP\n";
+    run_steps(1);
+    CHECK(strstr(fake_plat_out, "DUMP begin n=2000 valid=0") != NULL);
+    CHECK(strstr(fake_plat_out, "DUMP end") != NULL);
+    /* 2000 значень по 4 цифри, 10 у рядку з комами: 200 рядків по 51 байт */
+    CHECK(strstr(fake_plat_out, "name=dump_done") != NULL);
+    CHECK(strstr(fake_plat_out, "1500,1500,1500,1500,1500,1500,1500,1500,1500,1500\r\n") != NULL);
+}
+
+static void test_record_and_replay_trajectory(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    set_accel_raw(-8192, 0, 14189);
+    run_steps(40);                          /* серво ~1667 мкс */
+    fake_plat_rx = "REC\n";
+    run_steps(1);
+    run_steps(40);                          /* 200 мс запису = ~10 значень */
+    fake_plat_rx = "STOP\n";
+    run_steps(1);
+    set_accel_raw(0, 0, 16384);             /* рука повернулась у нуль */
+    run_steps(400);                         /* 2 с: фільтр зійшовся до нуля */
+    CHECK_NEAR(fake_plat_servo_us, 1500, 10);
+    fake_plat_rx = "PLAY\n";
+    run_steps(1);
+    run_steps(5);                           /* відтворення: серво знову ~1667 */
+    CHECK_NEAR(fake_plat_servo_us, 1667, 4);
+}
+
+static void test_motion_mark_latency_measured(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    run_steps(10);
+    fake_plat_mark = 1;                     /* сценарій: маркер + зміна нахилу */
+    set_accel_raw(-8192, 0, 14189);
+    run_steps(40);
+    fake_plat_out_len = 0;
+    fake_plat_rx = "STATS\n";
+    run_steps(1);
+    CHECK(strstr(fake_plat_out, "MOTION marks=1 measured=1") != NULL);
+}
+
+static void test_button_latency_and_lost_presses(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    fake_plat_presses = 2;                  /* переривання бачило 2 натискання */
+    fake_plat_press_pending = 1;
+    fake_plat_button = 1;
+    run_steps(10);                          /* опитування побачило лише одне */
+    fake_plat_button = 0;
+    run_steps(10);
+    fake_plat_out_len = 0;
+    fake_plat_rx = "STATS\n";
+    run_steps(1);
+    CHECK(strstr(fake_plat_out, "LAT name=btn n=1") != NULL);
+    CHECK(strstr(fake_plat_out, "BTN presses=2 toggles=1 lost=1") != NULL);
+}
+
+static void test_fault_command_switches_platform(void)
+{
+    setup();
+    CHECK_EQ(app_init(), 0);
+    fake_plat_rx = "FAULT 2\n";
+    run_steps(1);
+    CHECK_EQ(fake_plat_fault, 2);
+    fake_plat_rx = "FAULT 0\n";
+    run_steps(1);
+    CHECK_EQ(fake_plat_fault, 0);
+}
+
 int main(void)
 {
     RUN(test_selftest_passes_with_healthy_hardware);
@@ -122,5 +230,12 @@ int main(void)
     RUN(test_button_hold_freezes_servo);
     RUN(test_led_and_log_run_without_blocking);
     RUN(test_read_error_is_counted_not_fatal);
+    RUN(test_stats_command_prints_all_metrics);
+    RUN(test_period_and_unknown_commands);
+    RUN(test_dump_sends_whole_buffer);
+    RUN(test_record_and_replay_trajectory);
+    RUN(test_motion_mark_latency_measured);
+    RUN(test_button_latency_and_lost_presses);
+    RUN(test_fault_command_switches_platform);
     return TEST_REPORT();
 }
