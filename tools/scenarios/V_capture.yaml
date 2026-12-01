@@ -1,4 +1,4 @@
-name: 'VCD capture: button reaction with and without DUMP'
+name: 'VCD capture: reactions with and without DUMP'
 version: 1
 author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
 steps:
@@ -6,6 +6,12 @@ steps:
   - write-serial: "\n"
   - write-serial: "RESET\n"
   - wait-serial: 'OK RESET'
+  - delay: 1000ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
   - delay: 1000ms
   - set-control:
       part-id: btn
@@ -17,11 +23,15 @@ steps:
       control: pressed
       value: 0
   - delay: 1000ms
-  - write-serial: "!"
   - set-control:
-      part-id: imu
-      control: accelX
-      value: -0.5
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
   - delay: 1000ms
   - write-serial: "DUMP\n"
   - delay: 300ms
@@ -40,7 +50,7 @@ steps:
       part-id: imu
       control: accelX
       value: 0.0
-  - delay: 599ms
+  - delay: 799ms
   - delay: 800ms
   - set-control:
       part-id: btn

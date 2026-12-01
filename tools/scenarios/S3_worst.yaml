@@ -26,7 +26,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 703ms
+  - delay: 903ms
   - delay: 171ms
   - write-serial: "DUMP\n"
   - delay: 209ms
@@ -46,7 +46,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 945ms
+  - delay: 1145ms
   - delay: 175ms
   - write-serial: "DUMP\n"
   - delay: 540ms
@@ -66,7 +66,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 598ms
+  - delay: 798ms
   - delay: 245ms
   - write-serial: "DUMP\n"
   - delay: 180ms
@@ -86,7 +86,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 961ms
+  - delay: 1161ms
   - delay: 375ms
   - write-serial: "DUMP\n"
   - delay: 21ms
@@ -106,7 +106,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1209ms
+  - delay: 1409ms
   - delay: 378ms
   - write-serial: "DUMP\n"
   - delay: 380ms
@@ -126,7 +126,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 797ms
+  - delay: 997ms
   - delay: 300ms
   - write-serial: "DUMP\n"
   - delay: 8ms
@@ -146,7 +146,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1101ms
+  - delay: 1301ms
   - delay: 291ms
   - write-serial: "DUMP\n"
   - delay: 408ms
@@ -166,7 +166,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 863ms
+  - delay: 1063ms
   - delay: 294ms
   - write-serial: "DUMP\n"
   - delay: 303ms
@@ -186,7 +186,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 811ms
+  - delay: 1011ms
   - delay: 350ms
   - write-serial: "DUMP\n"
   - delay: 166ms
@@ -206,7 +206,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1056ms
+  - delay: 1256ms
   - delay: 296ms
   - write-serial: "DUMP\n"
   - delay: 204ms
@@ -226,7 +226,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1078ms
+  - delay: 1278ms
   - delay: 388ms
   - write-serial: "DUMP\n"
   - delay: 269ms
@@ -246,7 +246,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 906ms
+  - delay: 1106ms
   - delay: 249ms
   - write-serial: "DUMP\n"
   - delay: 207ms
@@ -266,7 +266,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 956ms
+  - delay: 1156ms
   - delay: 183ms
   - write-serial: "DUMP\n"
   - delay: 15ms
@@ -286,7 +286,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1176ms
+  - delay: 1376ms
   - delay: 163ms
   - write-serial: "DUMP\n"
   - delay: 460ms
@@ -306,7 +306,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 748ms
+  - delay: 948ms
   - delay: 273ms
   - write-serial: "DUMP\n"
   - delay: 286ms
@@ -326,7 +326,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 808ms
+  - delay: 1008ms
   - delay: 190ms
   - write-serial: "DUMP\n"
   - delay: 1ms
@@ -346,7 +346,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1118ms
+  - delay: 1318ms
   - delay: 360ms
   - write-serial: "DUMP\n"
   - delay: 362ms
@@ -366,7 +366,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 781ms
+  - delay: 981ms
   - delay: 234ms
   - write-serial: "DUMP\n"
   - delay: 190ms
@@ -386,7 +386,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1045ms
+  - delay: 1245ms
   - delay: 159ms
   - write-serial: "DUMP\n"
   - delay: 100ms
@@ -406,7 +406,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1116ms
+  - delay: 1316ms
   - delay: 310ms
   - write-serial: "DUMP\n"
   - delay: 53ms
@@ -426,7 +426,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1104ms
+  - delay: 1304ms
   - delay: 369ms
   - write-serial: "DUMP\n"
   - delay: 593ms
@@ -446,7 +446,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 491ms
+  - delay: 691ms
   - delay: 210ms
   - write-serial: "DUMP\n"
   - delay: 24ms
@@ -466,7 +466,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1179ms
+  - delay: 1379ms
   - delay: 377ms
   - write-serial: "DUMP\n"
   - delay: 213ms
@@ -486,7 +486,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 962ms
+  - delay: 1162ms
   - delay: 292ms
   - write-serial: "DUMP\n"
   - delay: 589ms
@@ -506,7 +506,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 572ms
+  - delay: 772ms
   - delay: 221ms
   - write-serial: "DUMP\n"
   - delay: 251ms
@@ -526,7 +526,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 977ms
+  - delay: 1177ms
   - delay: 162ms
   - write-serial: "DUMP\n"
   - delay: 426ms
@@ -546,7 +546,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 726ms
+  - delay: 926ms
   - delay: 248ms
   - write-serial: "DUMP\n"
   - delay: 350ms
@@ -566,7 +566,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 834ms
+  - delay: 1034ms
   - delay: 266ms
   - write-serial: "DUMP\n"
   - delay: 77ms
@@ -586,7 +586,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1107ms
+  - delay: 1307ms
   - delay: 293ms
   - write-serial: "DUMP\n"
   - delay: 423ms
@@ -606,7 +606,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 734ms
+  - delay: 934ms
   - delay: 260ms
   - write-serial: "DUMP\n"
   - delay: 258ms
@@ -626,7 +626,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 873ms
+  - delay: 1073ms
   - delay: 325ms
   - write-serial: "DUMP\n"
   - delay: 433ms
@@ -646,7 +646,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 682ms
+  - delay: 882ms
   - delay: 382ms
   - write-serial: "DUMP\n"
   - delay: 78ms
@@ -666,7 +666,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1072ms
+  - delay: 1272ms
   - delay: 361ms
   - write-serial: "DUMP\n"
   - delay: 430ms
@@ -686,7 +686,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 785ms
+  - delay: 985ms
   - delay: 230ms
   - write-serial: "DUMP\n"
   - delay: 64ms
@@ -706,7 +706,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1135ms
+  - delay: 1335ms
   - delay: 380ms
   - write-serial: "DUMP\n"
   - delay: 227ms
@@ -726,7 +726,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 945ms
+  - delay: 1145ms
   - delay: 264ms
   - write-serial: "DUMP\n"
   - delay: 21ms
@@ -746,7 +746,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1155ms
+  - delay: 1355ms
   - delay: 277ms
   - write-serial: "DUMP\n"
   - delay: 573ms
@@ -766,7 +766,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 623ms
+  - delay: 823ms
   - delay: 363ms
   - write-serial: "DUMP\n"
   - delay: 76ms
@@ -786,7 +786,7 @@ steps:
       control: accelX
       value: -0.5
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1081ms
+  - delay: 1281ms
   - delay: 373ms
   - write-serial: "DUMP\n"
   - delay: 13ms
@@ -806,7 +806,7 @@ steps:
       control: accelX
       value: 0.0
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1115ms
+  - delay: 1315ms
   - delay: 199ms
   - write-serial: "STOP\n"
   - delay: 300ms

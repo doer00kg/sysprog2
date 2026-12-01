@@ -50,7 +50,11 @@ def kv(line):
 def parse_log(path):
     res = {"name": path.stem, "fw": None, "evt": [], "stats": [], "log": [], "events": 0, "pong": []}
     cur = None
-    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+    text = path.read_text(encoding="utf-8", errors="replace")
+    # wokwi-cli пише рядки, на які чекав крок wait-serial, без переведення рядка
+    # ("READYOK RESETEVT ..."): розділяємо їх назад за відомими початками рядків.
+    text = re.sub(r"(READY|OK RESET|STATS end|DUMP end)(?=[A-Z\[])", r"\1\n", text)
+    for raw in text.splitlines():
         line = raw.strip()
         if not line:
             continue

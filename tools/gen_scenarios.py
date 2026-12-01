@@ -91,8 +91,8 @@ class Scenario:
         self._dump_t0 = self.est_ms
         return self
 
-    def dump_and_wait(self, total_ms=1400):
-        """Дочекатися кінця DUMP: передача ~10,4 КБ триває ~0,9 с, беремо із запасом."""
+    def dump_and_wait(self, total_ms=1600):
+        """Дочекатися кінця DUMP: передача ~10,3 КБ триває ~1,2 с (виміряно у Wokwi), беремо із запасом."""
         return self.delay(max(0, total_ms - (self.est_ms - self._dump_t0)))
 
     def render(self):
@@ -201,12 +201,13 @@ def b_break():
 
 
 def v_capture():
-    s = Scenario("V_capture", "VCD capture: button reaction with and without DUMP")
+    s = Scenario("V_capture", "VCD capture: reactions with and without DUMP")
     s.boot().reset().delay(1000)
-    s.press(150).delay(1000)                  # реакція без довгої операції
-    s.tilt().delay(1000)
-    s.dump().delay(300).press(400)       # натискання під час DUMP (довге - не губиться)
-    s.delay(100).tilt().dump_and_wait().delay(800)
+    s.tilt().delay(1000)                      # рух у режимі LIVE: FR-10 без довгої операції
+    s.press(150).delay(1000)                  # кнопка без довгої операції (LIVE -> HOLD)
+    s.press(150).delay(1000)                  # HOLD -> LIVE
+    s.dump().delay(300).press(400)            # натискання 400 мс усередині DUMP ~1,2 с - губиться
+    s.delay(100).tilt().dump_and_wait(1600).delay(800)   # рух під час DUMP: реакція після DUMP
     s.press(150).delay(1000)
     s.stats()
     return s

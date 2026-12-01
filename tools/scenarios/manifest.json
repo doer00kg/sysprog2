@@ -11,23 +11,23 @@
   },
   "S3_worst": {
     "title": "S3 worst: DUMP + periodic + UART stream + button + motion",
-    "est_ms": 70288,
-    "timeout_ms": 135432
+    "est_ms": 78288,
+    "timeout_ms": 147432
   },
   "L_longop": {
     "title": "6.2.1 long operation vs periodic task",
-    "est_ms": 39759,
-    "timeout_ms": 89639
+    "est_ms": 43759,
+    "timeout_ms": 95639
   },
   "E_events": {
     "title": "6.2.2 button presses at random moments during DUMP (40x)",
-    "est_ms": 72442,
-    "timeout_ms": 138663
+    "est_ms": 80442,
+    "timeout_ms": 150663
   },
   "U_flood": {
     "title": "6.2.3 command stream without pauses (with and without DUMP)",
-    "est_ms": 37052,
-    "timeout_ms": 85579
+    "est_ms": 39052,
+    "timeout_ms": 88579
   },
   "F_fault": {
     "title": "6.2.4 I2C device failure: NACK, timeout, recovery",
@@ -40,9 +40,9 @@
     "timeout_ms": 145154
   },
   "V_capture": {
-    "title": "VCD capture: button reaction with and without DUMP",
-    "est_ms": 8250,
-    "timeout_ms": 42376
+    "title": "VCD capture: reactions with and without DUMP",
+    "est_ms": 9600,
+    "timeout_ms": 44401
   },
   "T_long": {
     "title": "6.2.6 long run S2 for 60 min",

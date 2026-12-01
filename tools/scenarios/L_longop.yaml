@@ -7,64 +7,64 @@ steps:
   - write-serial: "RESET\n"
   - wait-serial: 'OK RESET'
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "DUMP\n"
-  - delay: 1400ms
+  - delay: 1600ms
   - delay: 500ms
   - write-serial: "\n"
   - write-serial: "STATS\n"

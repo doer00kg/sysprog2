@@ -21,52 +21,52 @@ steps:
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "DUMP\n"
   - delay: 50ms
   - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
-  - delay: 1332ms
+  - delay: 1532ms
   - delay: 1500ms
   - write-serial: "\n"
   - write-serial: "STATS\n"
