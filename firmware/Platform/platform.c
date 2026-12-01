@@ -430,22 +430,28 @@ uint32_t platform_uart_rx_overruns(void) { return s_rx_overruns; }
 uint32_t platform_uart_rx_capacity(void) { return BOARD_UART_RX_RING - 1U; }
 
 /* ---- Кнопка: EXTI на обох фронтах ------------------------------------------------------- */
-static volatile uint32_t s_btn_t_press, s_btn_last_edge, s_btn_presses;
+static volatile uint32_t s_btn_t_burst, s_btn_last_edge, s_btn_bursts;
 static volatile uint8_t  s_btn_pending;
+static volatile uint8_t  s_btn_armed; /* фронт від увімкнення підтяжки на старті не рахуємо */
 
-/* Натисканням вважається фронт у натиснутий стан, перед яким кнопка була спокійна
- * щонайменше BOARD_BTN_LOCKOUT_MS (будь-який фронт). Так відкидається дребезг і при
- * натисканні, і при відпусканні. (Перша версія рахувала паузу лише від попереднього
- * натискання, і дребезг відпускання через 150 мс зараховувався як нове натискання.) */
+/* Дребезг: Wokwi (як і справжня кнопка) дає до ~190 фронтів за 2 мс і при натисканні,
+ * і при відпусканні. Читати рівень у перериванні марно - поки обробник дійде до читання,
+ * рівень уже інший (перша версія через це приймала відпускання за натискання).
+ * Тому переривання фіксує лише ПОЧАТОК пачки фронтів: перший фронт після 30 мс тиші.
+ * Що це було (натискання чи відпускання), вирішує опитування з антидребезгом у циклі:
+ * у момент реакції остання пачка - це саме натискання, що її викликало.
+ * Кожне натискання дає дві пачки (натиснули і відпустили). */
 static void button_edge(void)
 {
     uint32_t t = platform_cycles();
     uint32_t quiet = t - s_btn_last_edge;
     s_btn_last_edge = t;
-    if (platform_button_pressed() &&
-        quiet >= BOARD_BTN_LOCKOUT_MS * 1000U * platform_cycles_per_us()) {
-        s_btn_presses++;
-        s_btn_t_press = t;
+    if (!s_btn_armed) {
+        return;
+    }
+    if (s_btn_bursts == 0U || quiet >= BOARD_BTN_LOCKOUT_MS * 1000U * platform_cycles_per_us()) {
+        s_btn_bursts++;
+        s_btn_t_burst = t;
         s_btn_pending = 1U;
     }
 }
@@ -469,7 +475,7 @@ int platform_button_take_press(uint32_t *t_cycles)
     int r = 0;
     __disable_irq();
     if (s_btn_pending) {
-        *t_cycles = s_btn_t_press;
+        *t_cycles = s_btn_t_burst;
         s_btn_pending = 0U;
         r = 1;
     }
@@ -477,7 +483,7 @@ int platform_button_take_press(uint32_t *t_cycles)
     return r;
 }
 
-uint32_t platform_button_presses(void) { return s_btn_presses; }
+uint32_t platform_button_presses(void) { return (s_btn_bursts + 1U) / 2U; }
 
 /* ---- Службові піни ---------------------------------------------------------------------- */
 static const uint16_t k_probe_pins[4] = {
@@ -556,6 +562,7 @@ int platform_init(void)
 
     probes_init();
     uart_rx_init();
+    s_btn_armed = 1U;
 
     if (adc_init() != 0) {
         err |= PLATFORM_ERR_ADC;

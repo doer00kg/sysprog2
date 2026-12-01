@@ -45,8 +45,15 @@ foreach ($n in $Names) {
     Write-Host ("== {0} (~{1:N0} s of simulation)" -f $n, ($m.est_ms / 1000)) -ForegroundColor Cyan
     $sw = [Diagnostics.Stopwatch]::StartNew()
     $ErrorActionPreference = "Continue"
-    & wokwi-cli @cliArgs *> "docs/metrics/logs/$n.cli.txt"
-    $code = $LASTEXITCODE
+    for ($try = 1; $try -le 3; $try++) {
+        & wokwi-cli @cliArgs *> "docs/metrics/logs/$n.cli.txt"
+        $code = $LASTEXITCODE
+        # Wokwi server sometimes answers 503: the log stays empty. Retry after a pause.
+        $logSize = if (Test-Path $log) { (Get-Item $log).Length } else { 0 }
+        if ($code -eq 0 -or $logSize -gt 0) { break }
+        Write-Host "   server/connection error, retry $try of 3 in 20 s" -ForegroundColor Yellow
+        Start-Sleep -Seconds 20
+    }
     $ErrorActionPreference = "Stop"
     $sw.Stop()
     $status = if ($code -eq 0) { "OK" } else { "exit code $code" }
