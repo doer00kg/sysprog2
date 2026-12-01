@@ -15,7 +15,8 @@
 #define PLATFORM_ERR_ADC 0x01
 #define PLATFORM_ERR_PWM 0x02
 
-/** Ініціалізувати ADC і PWM (I2C, UART, GPIO вже ініціалізовані кодом CubeMX). 0 = успіх. */
+/** Ініціалізувати ADC, PWM, кнопку (EXTI), прийом UART і службові піни.
+ *  I2C, UART і GPIO вже ініціалізовані кодом CubeMX. 0 = успіх. */
 int platform_init(void);
 
 uint32_t platform_millis(void);
@@ -32,6 +33,10 @@ uint16_t platform_adc_read(void);
 /** Ширина PWM-імпульсу серво в мікросекундах (обмежується 500 ... 2500). */
 void platform_servo_set_us(uint16_t us);
 
+/** Скільки мікросекунд лишилось до початку наступного періоду PWM, тобто до моменту,
+ *  коли нове значення ширини з'явиться на виході (регістр порівняння з preload). */
+uint32_t platform_servo_update_wait_us(void);
+
 /** 1, якщо кнопку натиснуто (сире значення, без антидребезгу).
  *  Полярність визначається автоматично: натисканням вважається зміна рівня
  *  відносно стану, який був на піні в момент platform_init(). */
@@ -47,5 +52,62 @@ uint32_t platform_i2c_last_error(void);
 uint32_t platform_i2c_busy_recoveries(void);
 
 void platform_led_toggle(void);
+
+/* ---- ЛР3: вимірювання часу -------------------------------------------------------
+ * Cortex-M0+ (STM32C031) не має лічильника DWT->CYCCNT, тому лічильник тактів зібрано з
+ * SysTick (лічить такти ядра всередині мілісекунди) і HAL-тіку (кількість мілісекунд).
+ * Роздільність 1 такт = 1/48 МГц ~ 20,8 нс. 32-бітне значення переповнюється раз на
+ * 2^32 / 48e6 ~ 89,5 с; беззнакова різниця коректна для інтервалів, коротших за це. */
+uint32_t platform_cycles(void);
+/** Тактів ядра на мікросекунду (48). */
+uint32_t platform_cycles_per_us(void);
+/** Час від старту в мікросекундах (32 біти, переповнення раз на ~71,6 хв). */
+uint32_t platform_time_us(void);
+
+/* ---- ЛР3: UART ------------------------------------------------------------------- */
+/** Блокувальна передача (чекає вільного регістра TDR на кожен байт). */
+void platform_uart_write(const char *data, uint32_t len);
+/** Наступний прийнятий байт із кільцевого буфера (заповнюється в перериванні), або -1. */
+int platform_uart_getc(void);
+/** Мітка часу (такти) прийому чергового символу '\n' у порядку надходження. 1 = є. */
+int platform_uart_take_eol(uint32_t *t_cycles);
+/** Мітка часу байта-маркера '!' (сценарій посилає його разом зі зміною нахилу). 1 = є. */
+int platform_uart_take_mark(uint32_t *t_cycles);
+uint32_t platform_uart_rx_bytes(void);    /**< прийнято байтів усього */
+uint32_t platform_uart_rx_dropped(void);  /**< втрачено через переповнення кільцевого буфера */
+uint32_t platform_uart_rx_overruns(void); /**< апаратні переповнення приймача (ORE) */
+uint32_t platform_uart_rx_capacity(void); /**< розмір кільцевого буфера, байт */
+
+/* ---- ЛР3: кнопка через EXTI ------------------------------------------------------ */
+/** Мітка часу (такти) останнього фронту натискання, зафіксована в перериванні. 1 = є нова. */
+int platform_button_take_press(uint32_t *t_cycles);
+/** Кількість натискань, побачених перериванням (з блокуванням дребезгу 30 мс). */
+uint32_t platform_button_presses(void);
+
+/* ---- ЛР3: службові піни для логічного аналізатора --------------------------------- */
+#define PLATFORM_PROBE_IMU    0u  /* PB3, аналізатор D5: задача IMU */
+#define PLATFORM_PROBE_REACT  1u  /* PB4, аналізатор D6: реакція на подію */
+#define PLATFORM_PROBE_UART   2u  /* PB5, аналізатор D7: блокувальний вивід у UART */
+#define PLATFORM_PROBE_ADC    3u  /* PB10, аналізатор D1: момент вимірювання АЦП */
+void platform_probe(unsigned n, int on);
+
+/* ---- ЛР3: емуляція відмови I2C (у Wokwi датчик не можна від'єднати на ходу) ------- */
+#define PLATFORM_FAULT_NONE    0
+#define PLATFORM_FAULT_NACK    1  /* звернення до відсутньої адреси 0x69: швидкий NACK */
+#define PLATFORM_FAULT_TIMEOUT 2  /* шина «зависла»: кожна транзакція чекає повний timeout */
+void platform_i2c_set_fault(int mode);
+int platform_i2c_fault(void);
+
+/* ---- ЛР3: пам'ять ---------------------------------------------------------------- */
+/** Заповнити вільну RAM між heap і стеком шаблоном. Викликати першим рядком main(). */
+void platform_stack_paint(void);
+/** Виміряна максимальна глибина стека, байт (stack painting). */
+uint32_t platform_stack_used(void);
+/** Скільки байт зарезервовано під стек у лінкер-скрипті (_Min_Stack_Size). */
+uint32_t platform_stack_reserved(void);
+/** Розмір пофарбованої області (максимальна глибина, яку можна виміряти). */
+uint32_t platform_stack_painted(void);
+/** Скільки байт heap забрано через _sbrk (0, якщо malloc не використовується). */
+uint32_t platform_heap_used(void);
 
 #endif /* PLATFORM_H */
