@@ -79,6 +79,8 @@ static int      s_log_on = 1;
 static uint32_t s_imu_prev_start;
 static int      s_imu_have_prev;
 static int      s_first_sample_seen;
+static uint32_t s_first_sample_us;
+static int      s_first_sample_printed;
 static uint32_t s_busy, s_win_start, s_load_last, s_load_max;
 static uint32_t s_toggles, s_presses_base;
 static int      s_motion_pending;
@@ -159,6 +161,7 @@ int app_init(void)
     s_burn_us = 0;
     s_log_on = 1;
     s_first_sample_seen = 0;
+    s_first_sample_printed = 0;
     s_cpu = platform_cycles_per_us();
     if (s_cpu == 0U) {
         s_cpu = 1U;
@@ -288,8 +291,9 @@ static void sample_imu(uint32_t now)
         return;
     }
     if (!s_first_sample_seen) {
+        /* друкуємо пізніше в задачі log, щоб не додавати 4 мс виводу до часу задачі IMU */
         s_first_sample_seen = 1;
-        out("EVT t_us=%lu name=first_sample\r\n", (unsigned long)platform_time_us());
+        s_first_sample_us = platform_time_us();
     }
     s_samples++;
     mpu6050_convert(&raw, &d);
@@ -610,6 +614,10 @@ static int task_log(uint32_t now)
         return 0;
     }
     s_last_log = now;
+    if (s_first_sample_seen && !s_first_sample_printed) {
+        s_first_sample_printed = 1;
+        out("EVT t_us=%lu name=first_sample\r\n", (unsigned long)s_first_sample_us);
+    }
     if (s_log_on) {
         out("[LOG] t_ms=%lu pitch_cdeg=%ld roll_cdeg=%ld gain_x100=%ld servo_us=%u mode=%s btn_level=%d read_err=%lu samples=%lu retries=%u busy_rec=%lu i2c_err=0x%02lX load_pct=%lu\r\n",
             (unsigned long)now, lroundf(s_filter.pitch_deg * 100.0f),

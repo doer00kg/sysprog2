@@ -115,8 +115,8 @@ def main():
     btn = e.get("BTN", [])
     react = rising(e.get("P_REACT", []))
     presses, last = [], None
-    for t in falling(btn):
-        if last is None or t - last > 30e6:   # блокування дребезгу 30 мс, як у прошивці
+    for t, v in btn:                          # як у прошивці: спокій 30 мс перед фронтом
+        if v == 0 and (last is None or t - last >= 30e6):
             presses.append(t)
         last = t
     lat = []

@@ -262,18 +262,31 @@ uint32_t platform_millis(void)
  * Це видно за прапорцем PENDSTSET: тоді беремо VAL заново і додаємо одну мілісекунду. */
 static void time_parts(uint32_t *ms, uint32_t *sub)
 {
-    uint32_t primask = __get_PRIMASK();
     uint32_t m;
     uint32_t v;
 
-    __disable_irq();
-    m = uwTick;
-    v = SysTick->VAL;
-    if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) != 0U) {
+    if (__get_IPSR() == 0U && __get_PRIMASK() == 0U) {
+        /* Звичайний контекст: SysTick може перервати нас у будь-який момент. Якщо між
+         * читанням uwTick і VAL стався перезапуск, обробник уже збільшив uwTick - повторюємо.
+         * (Перша версія покладалась лише на PENDSTSET; у Wokwi лічильник зрідка йшов назад
+         * на 1 мс, і різниця «кінець - початок» ставала ~89 с. Див. журнал проблем.) */
+        do {
+            m = uwTick;
+            v = SysTick->VAL;
+        } while (m != uwTick);
+    } else {
+        /* Обробник переривання з вищим пріоритетом або заборонені переривання: SysTick
+         * не може виконатись, тож перезапуск видно лише за прапорцем PENDSTSET. */
+        uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        m = uwTick;
         v = SysTick->VAL;
-        m++;
+        if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) != 0U) {
+            v = SysTick->VAL;
+            m++;
+        }
+        __set_PRIMASK(primask);
     }
-    __set_PRIMASK(primask);
     *ms = m;
     *sub = SysTick->LOAD - v;
 }
@@ -404,17 +417,21 @@ uint32_t platform_uart_rx_overruns(void) { return s_rx_overruns; }
 uint32_t platform_uart_rx_capacity(void) { return BOARD_UART_RX_RING - 1U; }
 
 /* ---- Кнопка: EXTI на обох фронтах ------------------------------------------------------- */
-static volatile uint32_t s_btn_t_press, s_btn_last_press, s_btn_presses;
+static volatile uint32_t s_btn_t_press, s_btn_last_edge, s_btn_presses;
 static volatile uint8_t  s_btn_pending;
 
+/* Натисканням вважається фронт у натиснутий стан, перед яким кнопка була спокійна
+ * щонайменше BOARD_BTN_LOCKOUT_MS (будь-який фронт). Так відкидається дребезг і при
+ * натисканні, і при відпусканні. (Перша версія рахувала паузу лише від попереднього
+ * натискання, і дребезг відпускання через 150 мс зараховувався як нове натискання.) */
 static void button_edge(void)
 {
     uint32_t t = platform_cycles();
+    uint32_t quiet = t - s_btn_last_edge;
+    s_btn_last_edge = t;
     if (platform_button_pressed() &&
-        (s_btn_presses == 0U ||
-         (t - s_btn_last_press) >= BOARD_BTN_LOCKOUT_MS * 1000U * platform_cycles_per_us())) {
+        quiet >= BOARD_BTN_LOCKOUT_MS * 1000U * platform_cycles_per_us()) {
         s_btn_presses++;
-        s_btn_last_press = t;
         s_btn_t_press = t;
         s_btn_pending = 1U;
     }
