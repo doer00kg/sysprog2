@@ -1,0 +1,235 @@
+name: 'S2 nominal: motion, recording, rare commands and presses'
+version: 1
+author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - write-serial: "REC\n"
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "PING\n"
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 800ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 400ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "PING\n"
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 800ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 400ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "PING\n"
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 800ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 400ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "PING\n"
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 800ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 400ms
+  - write-serial: "PING\n"
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - delay: 1500ms
+  - delay: 1500ms
+  - write-serial: "STOP\n"
+  - delay: 200ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'

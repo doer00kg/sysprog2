@@ -1,0 +1,532 @@
+name: '6.2.2 button presses at random moments during DUMP (40x)'
+version: 1
+author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - write-serial: "DUMP\n"
+  - delay: 655ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 665ms
+  - delay: 481ms
+  - write-serial: "DUMP\n"
+  - delay: 138ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 65ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1197ms
+  - delay: 317ms
+  - write-serial: "DUMP\n"
+  - delay: 456ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 100ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 844ms
+  - delay: 453ms
+  - write-serial: "DUMP\n"
+  - delay: 615ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 63ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 722ms
+  - delay: 468ms
+  - write-serial: "DUMP\n"
+  - delay: 113ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 126ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1161ms
+  - delay: 230ms
+  - write-serial: "DUMP\n"
+  - delay: 732ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 75ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 593ms
+  - delay: 314ms
+  - write-serial: "DUMP\n"
+  - delay: 324ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 64ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1012ms
+  - delay: 332ms
+  - write-serial: "DUMP\n"
+  - delay: 411ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 117ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 872ms
+  - delay: 447ms
+  - write-serial: "DUMP\n"
+  - delay: 759ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 140ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 501ms
+  - delay: 441ms
+  - write-serial: "DUMP\n"
+  - delay: 327ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 62ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1011ms
+  - delay: 238ms
+  - write-serial: "DUMP\n"
+  - delay: 614ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 93ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 693ms
+  - delay: 253ms
+  - write-serial: "DUMP\n"
+  - delay: 74ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 71ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1255ms
+  - delay: 332ms
+  - write-serial: "DUMP\n"
+  - delay: 727ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 88ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 585ms
+  - delay: 369ms
+  - write-serial: "DUMP\n"
+  - delay: 384ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 79ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 937ms
+  - delay: 291ms
+  - write-serial: "DUMP\n"
+  - delay: 292ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 132ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 976ms
+  - delay: 493ms
+  - write-serial: "DUMP\n"
+  - delay: 713ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 63ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 624ms
+  - delay: 416ms
+  - write-serial: "DUMP\n"
+  - delay: 603ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 108ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 689ms
+  - delay: 491ms
+  - write-serial: "DUMP\n"
+  - delay: 554ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 120ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 726ms
+  - delay: 330ms
+  - write-serial: "DUMP\n"
+  - delay: 59ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 129ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1212ms
+  - delay: 447ms
+  - write-serial: "DUMP\n"
+  - delay: 223ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 149ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1028ms
+  - delay: 222ms
+  - write-serial: "DUMP\n"
+  - delay: 613ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 95ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 692ms
+  - delay: 233ms
+  - write-serial: "DUMP\n"
+  - delay: 63ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 66ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1271ms
+  - delay: 242ms
+  - write-serial: "DUMP\n"
+  - delay: 756ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 99ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 545ms
+  - delay: 234ms
+  - write-serial: "DUMP\n"
+  - delay: 21ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 79ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1300ms
+  - delay: 380ms
+  - write-serial: "DUMP\n"
+  - delay: 564ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 95ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 741ms
+  - delay: 437ms
+  - write-serial: "DUMP\n"
+  - delay: 732ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 518ms
+  - delay: 438ms
+  - write-serial: "DUMP\n"
+  - delay: 422ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 112ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 866ms
+  - delay: 463ms
+  - write-serial: "DUMP\n"
+  - delay: 380ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 145ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 875ms
+  - delay: 222ms
+  - write-serial: "DUMP\n"
+  - delay: 343ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 68ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 989ms
+  - delay: 371ms
+  - write-serial: "DUMP\n"
+  - delay: 789ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 70ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 541ms
+  - delay: 407ms
+  - write-serial: "DUMP\n"
+  - delay: 434ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 67ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 899ms
+  - delay: 476ms
+  - write-serial: "DUMP\n"
+  - delay: 799ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 104ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 497ms
+  - delay: 492ms
+  - write-serial: "DUMP\n"
+  - delay: 798ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 120ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 482ms
+  - delay: 473ms
+  - write-serial: "DUMP\n"
+  - delay: 44ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 107ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1249ms
+  - delay: 390ms
+  - write-serial: "DUMP\n"
+  - delay: 297ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 65ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1038ms
+  - delay: 302ms
+  - write-serial: "DUMP\n"
+  - delay: 267ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 137ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 996ms
+  - delay: 306ms
+  - write-serial: "DUMP\n"
+  - delay: 542ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 708ms
+  - delay: 310ms
+  - write-serial: "DUMP\n"
+  - delay: 152ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 77ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1171ms
+  - delay: 374ms
+  - write-serial: "DUMP\n"
+  - delay: 665ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 104ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 631ms
+  - delay: 243ms
+  - write-serial: "DUMP\n"
+  - delay: 149ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 97ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 1154ms
+  - delay: 216ms
+  - delay: 300ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'

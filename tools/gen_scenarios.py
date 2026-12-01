@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Генерує сценарії автоматизації Wokwi (YAML) для ЛР3 у tools/scenarios/.
+
+Сценарій - послідовність кроків симулятора: надіслати команду в UART, натиснути кнопку,
+змінити нахил MPU-6050, почекати рядок у виводі. Випадкові моменти натискань беруться з
+генератора з фіксованим seed, тому повторна генерація дає ті самі файли (відтворюваність
+для ЛР4: ті самі сценарії буде прогнано на FreeRTOS).
+
+Маркер руху: перед кожною зміною нахилу надсилається один байт '!'. Переривання UART
+ставить на нього мітку часу; затримка FR-10 рахується від цієї мітки (похибка - час
+передачі одного байта, 86,8 мкс).
+
+Запуск:  python3 tools/gen_scenarios.py
+"""
+import json
+import pathlib
+import random
+
+ROOT = pathlib.Path(__file__).resolve().parent
+OUT = ROOT / "scenarios"
+SEED = 20261204
+
+
+class Scenario:
+    def __init__(self, name, title):
+        self.name = name
+        self.title = title
+        self.steps = []
+        self.est_ms = 0     # оцінка тривалості в часі симуляції
+        self.tilt_state = 0
+
+    # --- примітиви ---
+    def wait(self, text, est_ms=0):
+        self.steps.append(f"  - wait-serial: '{text}'")
+        self.est_ms += est_ms
+        return self
+
+    def delay(self, ms):
+        ms = int(ms)
+        if ms > 0:
+            self.steps.append(f"  - delay: {ms}ms")
+            self.est_ms += ms
+        return self
+
+    def send(self, text):
+        esc = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+        self.steps.append(f'  - write-serial: "{esc}"')
+        self.est_ms += len(text) * 0.087
+        return self
+
+    def cmd(self, text):
+        return self.send(text + "\n")
+
+    def control(self, part, control, value):
+        self.steps.append(f"  - set-control:\n      part-id: {part}\n      control: {control}\n      value: {value}")
+        return self
+
+    # --- дії продукту ---
+    def boot(self):
+        return self.wait("READY", 1500)
+
+    def press(self, hold_ms=120):
+        self.control("btn", "pressed", 1)
+        self.delay(hold_ms)
+        self.control("btn", "pressed", 0)
+        return self
+
+    def tilt(self, accel_x=None):
+        """Маркер '!' і зміна нахилу: по черзі 0 g і -0,5 g по X (тангаж ~ +26,6 градуса)."""
+        if accel_x is None:
+            self.tilt_state ^= 1
+            accel_x = -0.5 if self.tilt_state else 0.0
+        self.send("!")
+        self.control("imu", "accelX", accel_x)
+        return self
+
+    def stats(self):
+        self.send("\n")   # дочистити можливий обрізаний рядок після потоку команд
+        self.cmd("STATS")
+        return self.wait("STATS end", 200)
+
+    def reset(self):
+        self.send("\n")
+        self.cmd("RESET")
+        return self.wait("OK RESET", 50)
+
+    def dump(self):
+        """Команда DUMP; запам'ятовуємо момент, щоб дочекатися її завершення паузою.
+        (wait-serial тут ненадійний: рядок 'DUMP end' може прийти раніше, ніж почнеться крок.)"""
+        self.cmd("DUMP")
+        self._dump_t0 = self.est_ms
+        return self
+
+    def dump_and_wait(self, total_ms=1400):
+        """Дочекатися кінця DUMP: передача ~10,4 КБ триває ~0,9 с, беремо із запасом."""
+        return self.delay(max(0, total_ms - (self.est_ms - self._dump_t0)))
+
+    def render(self):
+        head = [f"name: '{self.title}'", "version: 1", "author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'", "steps:"]
+        return "\n".join(head + self.steps) + "\n"
+
+
+def s1_idle():
+    s = Scenario("S1_idle", "S1 idle: periodic tasks only")
+    s.boot().reset().delay(60000).stats()
+    return s
+
+
+def s2_nominal(rng):
+    s = Scenario("S2_nominal", "S2 nominal: motion, recording, rare commands and presses")
+    s.boot().reset().cmd("REC")
+    for i in range(20):
+        s.tilt().delay(1500)
+        if i % 5 == 2:          # коротке «заморожування»: HOLD і через 0,8 с знову LIVE
+            s.press(150).delay(800).press(150).delay(400)
+        else:
+            s.delay(1500)
+        if i % 4 == 1:
+            s.cmd("PING")
+    s.cmd("STOP").delay(200).stats()
+    return s
+
+
+def s3_worst(rng):
+    s = Scenario("S3_worst", "S3 worst: DUMP + periodic + UART stream + button + motion")
+    s.boot().reset().cmd("REC").delay(1000)
+    for _ in range(40):
+        s.dump()
+        s.delay(rng.randint(0, 600))
+        s.press(rng.randint(80, 200))
+        s.delay(rng.randint(20, 150))
+        s.tilt()
+        s.send("PING\n" * 8)
+        s.dump_and_wait()
+        s.delay(rng.randint(150, 400))
+    s.cmd("STOP").delay(300).stats()
+    return s
+
+
+def l_longop():
+    s = Scenario("L_longop", "6.2.1 long operation vs periodic task")
+    s.boot().reset()
+    for _ in range(20):
+        s.dump().dump_and_wait().delay(500)
+    s.stats()
+    return s
+
+
+def e_events(rng):
+    s = Scenario("E_events", "6.2.2 button presses at random moments during DUMP (40x)")
+    s.boot().reset()
+    for _ in range(40):
+        s.dump()
+        s.delay(rng.randint(20, 800))
+        s.press(rng.randint(60, 150))
+        s.dump_and_wait()
+        s.delay(rng.randint(200, 500))
+    s.delay(300).stats()
+    return s
+
+
+def u_flood():
+    s = Scenario("U_flood", "6.2.3 command stream without pauses (with and without DUMP)")
+    s.boot().reset()
+    # А: потік без довгої операції
+    for _ in range(3):
+        s.send("PING\n" * 40).delay(2000)
+    s.stats().reset()
+    # Б: той самий потік під час DUMP
+    for _ in range(10):
+        s.dump()
+        s.delay(50)
+        s.send("PING\n" * 40)
+        s.dump_and_wait().delay(1500)
+    s.stats()
+    return s
+
+
+def f_fault():
+    s = Scenario("F_fault", "6.2.4 I2C device failure: NACK, timeout, recovery")
+    s.boot().reset().delay(3000).stats()
+    s.reset().cmd("FAULT 1").delay(1500).press(150).delay(1500).stats()
+    s.reset().cmd("FAULT 2").delay(1500).press(200).delay(1500).stats()
+    s.reset().cmd("FAULT 0").delay(500)
+    for _ in range(4):
+        s.tilt().delay(1500)
+    s.stats()
+    return s
+
+
+def b_break():
+    s = Scenario("B_break", "6.2.5 break point: IMU period and extra work per sample")
+    s.boot()
+    for p in (5, 4, 3, 2, 1):
+        s.cmd(f"PERIOD {p}").delay(100).reset().delay(8000).stats()
+    s.cmd("PERIOD 5").delay(100)
+    for b in (1000, 2000, 3000, 4000):
+        s.cmd(f"BURN {b}").delay(100).reset().delay(8000).stats()
+    s.cmd("BURN 0")
+    return s
+
+
+def v_capture():
+    s = Scenario("V_capture", "VCD capture: button reaction with and without DUMP")
+    s.boot().reset().delay(1000)
+    s.press(150).delay(1000)                  # реакція без довгої операції
+    s.tilt().delay(1000)
+    s.dump().delay(300).press(400)       # натискання під час DUMP (довге - не губиться)
+    s.delay(100).tilt().dump_and_wait().delay(800)
+    s.press(150).delay(1000)
+    s.stats()
+    return s
+
+
+def t_long(minutes):
+    s = Scenario("T_long", f"6.2.6 long run S2 for {minutes} min")
+    s.boot().reset().cmd("REC")
+    for m in range(minutes):
+        for i in range(20):
+            s.tilt().delay(1500)
+            if i == 7:
+                s.press(150).delay(800).press(150).delay(550)
+            else:
+                s.delay(1500)
+        if (m + 1) % 10 == 0:
+            s.stats()   # без RESET: накопичувальні лічильники мають пережити переповнення часу
+            s.cmd("MEM")
+    s.cmd("STOP").delay(200).stats()
+    return s
+
+
+def main():
+    rng = random.Random(SEED)
+    OUT.mkdir(exist_ok=True)
+    scenarios = [s1_idle(), s2_nominal(rng), s3_worst(rng), l_longop(), e_events(rng),
+                 u_flood(), f_fault(), b_break(), v_capture(), t_long(60)]
+    manifest = {}
+    for s in scenarios:
+        (OUT / f"{s.name}.yaml").write_text(s.render(), encoding="utf-8")
+        # Тайм-аут у часі симуляції: оцінка * 1,5 + 30 с запасу
+        manifest[s.name] = {"title": s.title, "est_ms": int(s.est_ms),
+                            "timeout_ms": int(s.est_ms * 1.5) + 30000}
+        print(f"{s.name:12s} ~{s.est_ms / 1000:7.1f} s  {s.title}")
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+                                       encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

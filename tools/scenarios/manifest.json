@@ -1,0 +1,52 @@
+{
+  "S1_idle": {
+    "title": "S1 idle: periodic tasks only",
+    "est_ms": 61751,
+    "timeout_ms": 122626
+  },
+  "S2_nominal": {
+    "title": "S2 nominal: motion, recording, rare commands and presses",
+    "est_ms": 61955,
+    "timeout_ms": 122933
+  },
+  "S3_worst": {
+    "title": "S3 worst: DUMP + periodic + UART stream + button + motion",
+    "est_ms": 70288,
+    "timeout_ms": 135432
+  },
+  "L_longop": {
+    "title": "6.2.1 long operation vs periodic task",
+    "est_ms": 39759,
+    "timeout_ms": 89639
+  },
+  "E_events": {
+    "title": "6.2.2 button presses at random moments during DUMP (40x)",
+    "est_ms": 72442,
+    "timeout_ms": 138663
+  },
+  "U_flood": {
+    "title": "6.2.3 command stream without pauses (with and without DUMP)",
+    "est_ms": 37052,
+    "timeout_ms": 85579
+  },
+  "F_fault": {
+    "title": "6.2.4 I2C device failure: NACK, timeout, recovery",
+    "est_ms": 18357,
+    "timeout_ms": 57535
+  },
+  "B_break": {
+    "title": "6.2.5 break point: IMU period and extra work per sample",
+    "est_ms": 76769,
+    "timeout_ms": 145154
+  },
+  "V_capture": {
+    "title": "VCD capture: button reaction with and without DUMP",
+    "est_ms": 8250,
+    "timeout_ms": 42376
+  },
+  "T_long": {
+    "title": "6.2.6 long run S2 for 60 min",
+    "est_ms": 3612262,
+    "timeout_ms": 5448393
+  }
+}

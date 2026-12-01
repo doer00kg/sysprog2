@@ -1,0 +1,815 @@
+name: 'S3 worst: DUMP + periodic + UART stream + button + motion'
+version: 1
+author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - write-serial: "REC\n"
+  - delay: 1000ms
+  - write-serial: "DUMP\n"
+  - delay: 502ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 81ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 110ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 703ms
+  - delay: 171ms
+  - write-serial: "DUMP\n"
+  - delay: 209ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 178ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 64ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 945ms
+  - delay: 175ms
+  - write-serial: "DUMP\n"
+  - delay: 540ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 186ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 72ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 598ms
+  - delay: 245ms
+  - write-serial: "DUMP\n"
+  - delay: 180ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 150ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 105ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 961ms
+  - delay: 375ms
+  - write-serial: "DUMP\n"
+  - delay: 21ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 127ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 39ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1209ms
+  - delay: 378ms
+  - write-serial: "DUMP\n"
+  - delay: 380ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 103ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 116ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 797ms
+  - delay: 300ms
+  - write-serial: "DUMP\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 139ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 148ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1101ms
+  - delay: 291ms
+  - write-serial: "DUMP\n"
+  - delay: 408ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 105ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 863ms
+  - delay: 294ms
+  - write-serial: "DUMP\n"
+  - delay: 303ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 194ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 88ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 811ms
+  - delay: 350ms
+  - write-serial: "DUMP\n"
+  - delay: 166ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 143ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 31ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1056ms
+  - delay: 296ms
+  - write-serial: "DUMP\n"
+  - delay: 204ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 90ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 24ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1078ms
+  - delay: 388ms
+  - write-serial: "DUMP\n"
+  - delay: 269ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 153ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 68ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 906ms
+  - delay: 249ms
+  - write-serial: "DUMP\n"
+  - delay: 207ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 157ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 76ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 956ms
+  - delay: 183ms
+  - write-serial: "DUMP\n"
+  - delay: 15ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 168ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 37ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1176ms
+  - delay: 163ms
+  - write-serial: "DUMP\n"
+  - delay: 460ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 110ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 78ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 748ms
+  - delay: 273ms
+  - write-serial: "DUMP\n"
+  - delay: 286ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 158ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 144ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 808ms
+  - delay: 190ms
+  - write-serial: "DUMP\n"
+  - delay: 1ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 198ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 79ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1118ms
+  - delay: 360ms
+  - write-serial: "DUMP\n"
+  - delay: 362ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 103ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 150ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 781ms
+  - delay: 234ms
+  - write-serial: "DUMP\n"
+  - delay: 190ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 110ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 51ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1045ms
+  - delay: 159ms
+  - write-serial: "DUMP\n"
+  - delay: 100ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 125ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 55ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1116ms
+  - delay: 310ms
+  - write-serial: "DUMP\n"
+  - delay: 53ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 140ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 99ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1104ms
+  - delay: 369ms
+  - write-serial: "DUMP\n"
+  - delay: 593ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 162ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 150ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 491ms
+  - delay: 210ms
+  - write-serial: "DUMP\n"
+  - delay: 24ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 115ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 78ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1179ms
+  - delay: 377ms
+  - write-serial: "DUMP\n"
+  - delay: 213ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 132ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 89ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 962ms
+  - delay: 292ms
+  - write-serial: "DUMP\n"
+  - delay: 589ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 111ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 124ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 572ms
+  - delay: 221ms
+  - write-serial: "DUMP\n"
+  - delay: 251ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 101ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 67ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 977ms
+  - delay: 162ms
+  - write-serial: "DUMP\n"
+  - delay: 426ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 94ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 150ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 726ms
+  - delay: 248ms
+  - write-serial: "DUMP\n"
+  - delay: 350ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 119ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 93ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 834ms
+  - delay: 266ms
+  - write-serial: "DUMP\n"
+  - delay: 77ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 167ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 45ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1107ms
+  - delay: 293ms
+  - write-serial: "DUMP\n"
+  - delay: 423ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 128ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 111ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 734ms
+  - delay: 260ms
+  - write-serial: "DUMP\n"
+  - delay: 258ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 133ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 132ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 873ms
+  - delay: 325ms
+  - write-serial: "DUMP\n"
+  - delay: 433ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 172ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 109ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 682ms
+  - delay: 382ms
+  - write-serial: "DUMP\n"
+  - delay: 78ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 143ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 103ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1072ms
+  - delay: 361ms
+  - write-serial: "DUMP\n"
+  - delay: 430ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 159ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 22ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 785ms
+  - delay: 230ms
+  - write-serial: "DUMP\n"
+  - delay: 64ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 98ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 99ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1135ms
+  - delay: 380ms
+  - write-serial: "DUMP\n"
+  - delay: 227ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 162ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 62ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 945ms
+  - delay: 264ms
+  - write-serial: "DUMP\n"
+  - delay: 21ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 146ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 74ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1155ms
+  - delay: 277ms
+  - write-serial: "DUMP\n"
+  - delay: 573ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 125ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 75ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 623ms
+  - delay: 363ms
+  - write-serial: "DUMP\n"
+  - delay: 76ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 132ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 107ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.5
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1081ms
+  - delay: 373ms
+  - write-serial: "DUMP\n"
+  - delay: 13ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 129ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 139ms
+  - write-serial: "!"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.0
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1115ms
+  - delay: 199ms
+  - write-serial: "STOP\n"
+  - delay: 300ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'

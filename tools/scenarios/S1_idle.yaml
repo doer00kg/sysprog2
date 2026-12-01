@@ -1,0 +1,12 @@
+name: 'S1 idle: periodic tasks only'
+version: 1
+author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 60000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
