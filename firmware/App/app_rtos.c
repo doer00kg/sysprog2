@@ -65,6 +65,7 @@ static perf_stat_t s_bus_wait = { .name = "bus_wait" };
 static perf_stat_t s_csw      = { .name = "csw" };
 static perf_stat_t s_hk_stat  = { .name = "hk" };
 static uint32_t    s_bus_timeouts;
+static uint32_t    s_imu_overruns;
 static volatile uint32_t s_csw_t0;
 static uint32_t    s_q_sent, s_q_lost, s_q_max;
 static uint32_t    s_idle_last, s_win_t0;
@@ -195,7 +196,14 @@ static void task_imu(void *arg)
         if (per == 0U) {
             per = 1U; /* при тіку 100 Гц 5 мс = 0 тіків: найменший можливий період - 1 тік */
         }
-        vTaskDelayUntil(&last, per);
+        if (xTaskDelayUntil(&last, per) == pdFALSE) {
+            /* Період уже минув (перевантаження, напр. FAULT 2: кожне читання чекає 50 мс).
+             * Без паузи imu з найвищим робочим пріоритетом займала б CPU повністю, і cmd не
+             * отримала б навіть команду FAULT 0. Віддаємо один тік і починаємо відлік заново. */
+            s_imu_overruns++;
+            vTaskDelay(1);
+            last = xTaskGetTickCount();
+        }
         (void)app_run_task(T_IMU, app_imu_run, platform_millis()); /* джитер - на початку */
     }
 }
@@ -331,6 +339,7 @@ void app_sched_reset(void)
     perf_reset(&s_hk_stat);
     perf_reset(&g_rtos_tick);
     s_bus_timeouts = 0;
+    s_imu_overruns = 0;
     s_q_sent = s_q_lost = s_q_max = 0;
     if (xTaskGetSchedulerState() == taskSCHEDULER_RUNNING) {
         snapshot_runtime();
@@ -400,9 +409,9 @@ static void print_tasks(void)
             (unsigned long)(rt / (total / 1000U + 1U)), (unsigned)s_ts[i].usStackHighWaterMark,
             stack_size_words(s_ts[i].pcTaskName));
     }
-    out("OS tick_hz=%lu switches=%lu window_us=%lu create_fail=%d\r\n",
+    out("OS tick_hz=%lu switches=%lu window_us=%lu imu_overruns=%lu create_fail=%d\r\n",
         (unsigned long)configTICK_RATE_HZ, (unsigned long)(g_rtos_switches - s_sw0),
-        (unsigned long)total, s_create_fail);
+        (unsigned long)total, (unsigned long)s_imu_overruns, s_create_fail);
 }
 
 static void print_heap(void)

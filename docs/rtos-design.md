@@ -66,6 +66,12 @@ ISR USART2 (кінець рядка) ──vTaskNotifyGiveFromISR──> [cmd] �
   маскує переривання через PRIMASK (BASEPRI немає), тому `configMAX_SYSCALL_INTERRUPT_PRIORITY` не діє:
   критична секція ядра затримує всі переривання, у тому числі TIM14.
 
+## Перевантаження
+
+Якщо imu не встигла за свій період (`xTaskDelayUntil` повернула pdFALSE, напр. у `FAULT 2` або
+`PERIOD 1` + `BURN`), вона віддає один тік і починає відлік заново, інакше задача з найвищим робочим
+пріоритетом повністю голодила б cmd, log і traj. Лічильник - `imu_overruns` у рядку `OS`.
+
 ## Пам'ять
 
 * Усі об'єкти ядра створюються на старті з heap_1 (`configTOTAL_HEAP_SIZE` = 6656 Б): 8 задач + IDLE,
