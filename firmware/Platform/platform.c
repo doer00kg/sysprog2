@@ -358,7 +358,18 @@ void USART2_IRQHandler(void)
     if ((isr & USART_ISR_RXNE_RXFNE) != 0U) {
         uint8_t c = (uint8_t)USART2->RDR;
         uint16_t next;
+        static uint8_t prev;
         s_rx_bytes++;
+        /* Кінець рядка: термінал VS Code на Enter надсилає '\r', Wokwi CLI - '\n', інші - "\r\n".
+         * Зводимо все до одного '\n'; '\n' одразу після '\r' пропускаємо. */
+        if (c == (uint8_t)'\n' && prev == (uint8_t)'\r') {
+            prev = c;
+            return;
+        }
+        prev = c;
+        if (c == (uint8_t)'\r') {
+            c = (uint8_t)'\n';
+        }
         if (c == (uint8_t)'!') {
             s_mark_t = platform_cycles();
             s_mark_pending = 1U;
