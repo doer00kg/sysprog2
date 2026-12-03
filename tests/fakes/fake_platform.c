@@ -108,6 +108,7 @@ int platform_button_take_press(uint32_t *t_cycles)
     return 1;
 }
 uint32_t platform_button_presses(void) { return fake_plat_presses; }
+uint32_t platform_button_bursts(void) { return fake_plat_presses * 2U - 1U; }
 
 void platform_probe(unsigned n, int on) { (void)n; (void)on; }
 uint32_t platform_servo_update_wait_us(void) { return 0; }

@@ -7,6 +7,14 @@ static char     s_line[OUT_LINE_MAX];
 static uint32_t s_bytes;
 static uint32_t s_cycles;
 static uint32_t s_max_cycles;
+static void (*s_lock)(void);
+static void (*s_unlock)(void);
+
+void out_set_lock(void (*lock)(void), void (*unlock)(void))
+{
+    s_lock = lock;
+    s_unlock = unlock;
+}
 
 int out(const char *fmt, ...)
 {
@@ -15,6 +23,9 @@ int out(const char *fmt, ...)
     uint32_t dt;
     va_list ap;
 
+    if (s_lock != 0) {
+        s_lock(); /* буфер рядка і лічильники спільні: формування теж під замком */
+    }
     va_start(ap, fmt);
     n = fmt_vsnprintf(s_line, sizeof s_line, fmt, ap);
     va_end(ap);
@@ -29,6 +40,9 @@ int out(const char *fmt, ...)
     s_cycles += dt;
     if (dt > s_max_cycles) {
         s_max_cycles = dt;
+    }
+    if (s_unlock != 0) {
+        s_unlock();
     }
     return n;
 }

@@ -26,5 +26,7 @@ uint32_t out_cycles(void);
 /** Найдовший окремий виклик out(), такти. */
 uint32_t out_max_cycles(void);
 void out_reset(void);
+/** ЛР4: взаємне виключення для UART між задачами ОС (у super loop не задається). */
+void out_set_lock(void (*lock)(void), void (*unlock)(void));
 
 #endif /* OUT_H */

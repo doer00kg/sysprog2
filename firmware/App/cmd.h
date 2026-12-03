@@ -40,7 +40,19 @@ typedef enum {
     CMD_STOP,
     CMD_DUMP,
     CMD_PING,
-    CMD_HELP
+    CMD_HELP,
+    /* ЛР4: команди варіанта FreeRTOS (у super loop відповідають ERR rtos) */
+    CMD_TASKS,
+    CMD_STACK,
+    CMD_HEAP,
+    CMD_HOLD,
+    CMD_HOG,
+    CMD_LOCK,
+    CMD_STARVE,
+    CMD_QFLOOD,
+    CMD_ALLOC,
+    CMD_OVF,
+    CMD_CSW
 } cmd_id_t;
 
 typedef struct {
