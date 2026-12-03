@@ -3,7 +3,8 @@
 
 Правила (хто що має право підключати через #include):
   firmware/Devices/*  -> лише стандартні заголовки і заголовки Devices
-  firmware/App/*      -> стандартні заголовки, Devices та platform.h
+  firmware/App/*      -> стандартні заголовки, Devices та platform.h; ЛР4: API ядра FreeRTOS
+                         (FreeRTOS.h, task.h, queue.h, semphr.h) - він не залежить від плати
   Ні Devices, ні App не підключають HAL/CMSIS/stm32*, main.h та заголовки Platform
   (окрім нейтрального platform.h, у якому немає типів HAL).
 
@@ -28,7 +29,8 @@ def allowed_quoted(layer):
     if layer == "Devices":
         return headers_of("Devices")
     if layer == "App":
-        return headers_of("App") | headers_of("Devices") | {"platform.h"}
+        return headers_of("App") | headers_of("Devices") | {"platform.h"} | \
+            {"FreeRTOS.h", "task.h", "queue.h", "semphr.h"}
     raise ValueError(layer)
 
 

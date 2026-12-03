@@ -12,7 +12,7 @@ DOCKER_RUN = docker run --rm -v "$(CURDIR)":/workspace -w /workspace $(USER_FLAG
 image:
 	docker build -t $(IMAGE) docker/
 build:
-	$(DOCKER_RUN) make -C firmware all
+	$(DOCKER_RUN) sh -c "make -C firmware all VARIANT=superloop && make -C firmware all VARIANT=freertos"
 test:
 	$(DOCKER_RUN) make -C tests test
 coverage:
@@ -20,7 +20,7 @@ coverage:
 check:
 	$(DOCKER_RUN) python3 scripts/check_deps.py
 mem:
-	$(DOCKER_RUN) sh tools/mem_report.sh
+	$(DOCKER_RUN) sh -c "sh tools/mem_report.sh superloop; sh tools/mem_report.sh freertos"
 all: check test build
 clean:
 	$(DOCKER_RUN) sh -c "make -C firmware clean; make -C tests clean"
