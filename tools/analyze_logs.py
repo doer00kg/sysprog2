@@ -100,7 +100,7 @@ def g(st, kind, name, field):
 
 def fmt_us(v):
     if v is None:
-        return "—"
+        return "-"
     if isinstance(v, str):
         return v
     if v >= 10000:
@@ -130,7 +130,7 @@ def verdict(ok):
 def table(rows, head):
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
-        out.append("| " + " | ".join("—" if c is None else str(c) for c in r) + " |")
+        out.append("| " + " | ".join("-" if c is None else str(c) for c in r) + " |")
     return "\n".join(out)
 
 
@@ -179,7 +179,7 @@ def main():
           "**в симуляторі Wokwi** (форма B), лічильником тактів прошивки (SysTick + HAL-тік, 48 МГц).", ""]
     fws = sorted({str(r["fw"]) for r in runs.values()})
     md.append(f"Збірки в логах: {', '.join('`' + f + '`' for f in fws)}"
-              + (" — **увага: різні збірки!**" if len(fws) > 1 else " (одна збірка для всіх сценаріїв)."))
+              + (" - **увага: різні збірки!**" if len(fws) > 1 else " (одна збірка для всіх сценаріїв)."))
     md.append("")
 
     # ---- Зведена таблиця S1/S2/S3 ----

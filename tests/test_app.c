@@ -57,7 +57,7 @@ static void test_tilt_moves_servo_with_gain_one(void)
     set_accel_raw(-8192, 0, 14189);         /* нахил приблизно 30 градусів */
     run_steps(40);
     /* 30 градусів * 1.0 -> 1500 + 30 * 500/90 = 1667 мкс */
-    CHECK_NEAR(fake_plat_servo_us, 1667, 4);
+    CHECK_NEAR(fake_plat_servo_us, 1667, 8); /* крок запису 8 мкс */
 }
 
 static void test_gain_potentiometer_scales_angle(void)
@@ -102,7 +102,7 @@ static void test_read_error_is_counted_not_fatal(void)
     CHECK_EQ(app_init(), 0);
     set_accel_raw(-8192, 0, 14189);
     run_steps(40);
-    CHECK_NEAR(fake_plat_servo_us, 1667, 4);
+    CHECK_NEAR(fake_plat_servo_us, 1667, 8); /* крок запису 8 мкс */
 
     imu.dev_addr = 0x70;
     run_steps(1);
@@ -110,7 +110,7 @@ static void test_read_error_is_counted_not_fatal(void)
 
     imu.dev_addr = MPU6050_ADDR_AD0_LOW;
     run_steps(1);
-    CHECK_NEAR(fake_plat_servo_us, 1667, 4);
+    CHECK_NEAR(fake_plat_servo_us, 1667, 8); /* крок запису 8 мкс */
 }
 
 /* ---- ЛР3: командний інтерфейс і вимірювання ---- */
@@ -175,7 +175,7 @@ static void test_record_and_replay_trajectory(void)
     fake_plat_rx = "PLAY\n";
     run_steps(1);
     run_steps(5);                           /* відтворення: серво знову ~1667 */
-    CHECK_NEAR(fake_plat_servo_us, 1667, 4);
+    CHECK_NEAR(fake_plat_servo_us, 1667, 8); /* крок запису 8 мкс */
 }
 
 static void test_motion_mark_latency_measured(void)
