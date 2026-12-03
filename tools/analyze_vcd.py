@@ -194,10 +194,12 @@ def main():
                 "ширина P_IMU включає виклики platform_probe і перевірку маркера, яких немає в STAT imu "
                 "(і навпаки, STAT imu включає вимір часу). Період у VCD рахується між фронтами, у прошивці - між "
                 "мітками на початку задачі.", ""]
-    dst = ROOT / "docs" / "metrics" / "vcd_vs_fw.md"
+    # ЛР4: результат поруч з логом варіанта (docs/metrics/lab4/<варіант>/vcd_vs_fw.md)
+    dst = (pathlib.Path(log).resolve().parent / "vcd_vs_fw.md") if len(sys.argv) > 2 \
+        else ROOT / "docs" / "metrics" / "vcd_vs_fw.md"
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"Записано {dst.relative_to(ROOT)}")
+    print(f"Записано {dst}")
 
 
 if __name__ == "__main__":

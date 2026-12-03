@@ -1,0 +1,12 @@
+name: '7.2.2 stack overflow of task cmd (run last: firmware stops)'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - delay: 500ms
+  - write-serial: "STACK\n"
+  - delay: 300ms
+  - write-serial: "OVF 400\n"
+  - delay: 500ms
+  - write-serial: "OVF 2000\n"
+  - delay: 3000ms

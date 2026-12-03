@@ -169,14 +169,18 @@ def scenario_detail(r):
 
 
 def main():
+    global OUT_MD, OUT_JSON
     logdir = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else LOGS
+    if len(sys.argv) > 2:   # ЛР4: результати поруч з логами варіанта
+        OUT_MD = pathlib.Path(sys.argv[2]).resolve()
+        OUT_JSON = OUT_MD.with_suffix(".json")
     runs = {p.stem: parse_log(p) for p in sorted(logdir.glob("*.log"))}
     if not runs:
         print(f"Немає логів у {logdir}")
         return 1
-    md = ["# Результати вимірювань ЛР3 (super loop)", "",
+    md = [f"# Результати вимірювань: {logdir.name}", "",
           "Згенеровано `tools/analyze_logs.py` з логів `docs/metrics/logs/`. Усі часові значення отримано "
-          "**в симуляторі Wokwi** (форма B), лічильником тактів прошивки (SysTick + HAL-тік, 48 МГц).", ""]
+          "**в симуляторі Wokwi** (форма B), лічильником тактів прошивки (ЛР3: SysTick + HAL-тік; ЛР4: TIM14 + HAL-тік; 48 МГц).", ""]
     fws = sorted({str(r["fw"]) for r in runs.values()})
     md.append(f"Збірки в логах: {', '.join('`' + f + '`' for f in fws)}"
               + (" - **увага: різні збірки!**" if len(fws) > 1 else " (одна збірка для всіх сценаріїв)."))
@@ -327,7 +331,7 @@ def main():
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
     OUT_JSON.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Записано {OUT_MD.relative_to(ROOT)} і {OUT_JSON.relative_to(ROOT)} ({len(runs)} логів)")
+    print(f"Записано {OUT_MD} і {OUT_JSON} ({len(runs)} логів)")
     return 0
 
 

@@ -1,6 +1,6 @@
 name: '6.2.4 I2C device failure: NACK, timeout, recovery'
 version: 1
-author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
 steps:
   - wait-serial: 'READY'
   - write-serial: "\n"

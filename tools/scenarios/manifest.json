@@ -48,5 +48,40 @@
     "title": "6.2.6 long run S2 for 60 min",
     "est_ms": 3612262,
     "timeout_ms": 5448393
+  },
+  "O_inversion": {
+    "title": "7.2.1 priority inversion: bus mutex vs binary semaphore",
+    "est_ms": 35816,
+    "timeout_ms": 83725
+  },
+  "O_starve": {
+    "title": "7.2.3 starvation: cmd (prio 5) busy-waits 3 s",
+    "est_ms": 7752,
+    "timeout_ms": 41628
+  },
+  "O_qflood": {
+    "title": "7.2.4 queue exhaustion: 20 events into log queue of 8",
+    "est_ms": 4252,
+    "timeout_ms": 36378
+  },
+  "O_csw": {
+    "title": "6.5 OS cost: context switch, tick, tasks, stacks, heap",
+    "est_ms": 7853,
+    "timeout_ms": 41779
+  },
+  "O_alloc": {
+    "title": "7.2.5 OS heap exhaustion at run time (heap_1)",
+    "est_ms": 4606,
+    "timeout_ms": 36909
+  },
+  "O_ovf": {
+    "title": "7.2.2 stack overflow of task cmd (run last: firmware stops)",
+    "est_ms": 5802,
+    "timeout_ms": 38703
+  },
+  "O_boot": {
+    "title": "boot only (heap exhaustion at start: make RTOS_HEAP=...)",
+    "est_ms": 4500,
+    "timeout_ms": 36750
   }
 }

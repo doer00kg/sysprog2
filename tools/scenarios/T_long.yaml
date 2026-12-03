@@ -1,6 +1,6 @@
 name: '6.2.6 long run S2 for 60 min'
 version: 1
-author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
 steps:
   - wait-serial: 'READY'
   - write-serial: "\n"
