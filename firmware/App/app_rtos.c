@@ -211,6 +211,7 @@ static void task_imu(void *arg)
 static void task_cmd(void *arg)
 {
     (void)arg;
+    out("READY\r\n");
     for (;;) {
         (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
         while (app_run_task(T_CMD, app_cmd_poll, platform_millis()) != 0U) {
@@ -318,6 +319,11 @@ static void task_hog(void *arg)
 
 /* ---- Те, що потрібно app.c ------------------------------------------------------------- */
 const char *app_sched_name(void) { return "freertos"; }
+
+/* READY друкує задача cmd, коли планувальник уже працює. Якщо надрукувати його в app_init,
+ * сценарій одразу шле команди, а між створенням першої задачі і стартом планувальника
+ * переривання заборонені: байти UART губляться через переповнення (журнал, проблема 9). */
+void app_sched_ready(void) {}
 
 static void snapshot_runtime(void)
 {

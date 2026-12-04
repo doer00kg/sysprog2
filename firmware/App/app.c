@@ -182,9 +182,9 @@ int app_init(void)
 
     st = mpu6050_init(&s_imu, platform_i2c_bus(), MPU6050_ADDR_AD0_LOW);
     (void)mpu6050_read_who_am_i(&s_imu, &id);
-    out("[SELFTEST] mpu6050 status=%d who_am_i=0x%02X fail_step=%u retries=%u busy_rec=%lu i2c_err=0x%02lX ",
+    out("[SELFTEST] mpu6050 status=%d who_am_i=0x%02X fail_step=%u retries=%u busy_rec=%lu i2c_err=0x%02lX first_id=0x%02X ",
         (int)st, id, s_imu.fail_step, s_imu.retries, (unsigned long)platform_i2c_busy_recoveries(),
-        (unsigned long)platform_i2c_last_error());
+        (unsigned long)platform_i2c_last_error(), s_imu.first_id);
     s_sensor_ok = (st == MPU6050_OK);
     report(s_sensor_ok);
 
@@ -243,7 +243,7 @@ int app_init(void)
     debounce_init(&s_button, platform_button_pressed(), platform_millis());
     s_last_sample = s_last_adc = s_last_log = s_last_led = s_last_traj = platform_millis();
     reset_metrics();
-    out("READY\r\n"); /* сценарії Wokwi чекають саме цей рядок */
+    app_sched_ready(); /* рядок READY: сценарії Wokwi чекають саме його */
     return s_fail;
 }
 

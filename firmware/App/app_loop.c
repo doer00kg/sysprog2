@@ -15,6 +15,11 @@ static uint32_t s_win_start;
 
 const char *app_sched_name(void) { return "superloop"; }
 
+void app_sched_ready(void)
+{
+    out("READY\r\n");
+}
+
 void app_sched_reset(void)
 {
     s_busy = 0;

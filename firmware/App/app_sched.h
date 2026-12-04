@@ -52,6 +52,7 @@ void app_print_event(const app_event_t *e);
 
 /* ---- Те, що реалізує модель виконання ---------------------------------------------------- */
 const char *app_sched_name(void);
+void app_sched_ready(void);                 /* надрукувати READY, коли команди вже приймаються */
 void app_sched_reset(void);                 /* RESET: скинути метрики моделі */
 void app_sched_dump_request(void);          /* DUMP: виконати довгу операцію */
 void app_sched_event(const app_event_t *e); /* надрукувати подію (одразу або через чергу) */
