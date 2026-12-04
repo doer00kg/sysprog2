@@ -10,6 +10,8 @@
 # wokwi-cli, write UART output to docs/metrics/lab4/<variant><options>/<name>.log, then parse
 # the logs with tools/analyze_logs.py into results.md in the same folder.
 # The file is ASCII only on purpose: Windows PowerShell 5.1 reads BOM-less UTF-8 as ANSI.
+# PositionalBinding off: a bare scenario name must go to $Names, not to -Make.
+[CmdletBinding(PositionalBinding = $false)]
 param(
     [string]$Variant = "freertos",
     [string]$Make = "",
