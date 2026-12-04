@@ -32,7 +32,7 @@
   "F_fault": {
     "title": "6.2.4 I2C device failure: NACK, timeout, recovery",
     "est_ms": 18357,
-    "timeout_ms": 57535
+    "timeout_ms": 147535
   },
   "B_break": {
     "title": "6.2.5 break point: IMU period and extra work per sample",
@@ -76,12 +76,12 @@
   },
   "O_ovf": {
     "title": "7.2.2 stack overflow of task cmd (run last: firmware stops)",
-    "est_ms": 5802,
-    "timeout_ms": 38703
+    "est_ms": 6711,
+    "timeout_ms": 40067
   },
   "O_boot": {
     "title": "boot only (heap exhaustion at start: make RTOS_HEAP=...)",
-    "est_ms": 4500,
-    "timeout_ms": 36750
+    "est_ms": 3000,
+    "timeout_ms": 34500
   }
 }

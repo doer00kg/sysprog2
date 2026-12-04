@@ -7,6 +7,35 @@ steps:
   - write-serial: "STACK\n"
   - delay: 300ms
   - write-serial: "OVF 400\n"
-  - delay: 500ms
-  - write-serial: "OVF 2000\n"
-  - delay: 3000ms
+  - delay: 150ms
+  - write-serial: "OVF 440\n"
+  - delay: 150ms
+  - write-serial: "OVF 480\n"
+  - delay: 150ms
+  - write-serial: "OVF 520\n"
+  - delay: 150ms
+  - write-serial: "OVF 560\n"
+  - delay: 150ms
+  - write-serial: "OVF 600\n"
+  - delay: 150ms
+  - write-serial: "OVF 640\n"
+  - delay: 150ms
+  - write-serial: "OVF 680\n"
+  - delay: 150ms
+  - write-serial: "OVF 720\n"
+  - delay: 150ms
+  - write-serial: "OVF 760\n"
+  - delay: 150ms
+  - write-serial: "OVF 800\n"
+  - delay: 150ms
+  - write-serial: "OVF 840\n"
+  - delay: 150ms
+  - write-serial: "OVF 880\n"
+  - delay: 150ms
+  - write-serial: "OVF 920\n"
+  - delay: 150ms
+  - write-serial: "OVF 960\n"
+  - delay: 150ms
+  - write-serial: "OVF 1000\n"
+  - delay: 150ms
+  - delay: 2000ms

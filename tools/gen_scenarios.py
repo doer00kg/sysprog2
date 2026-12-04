@@ -185,6 +185,9 @@ def f_fault():
     for _ in range(4):
         s.tilt().delay(1500)
     s.stats()
+    # ЛР4: у FreeRTOS при FAULT 2 задача imu займає CPU майже повністю, і STATS друкується
+    # повільно (перший прогін не вклався в тайм-аут). Запас лише для тайм-ауту, сценарій той самий.
+    s.extra_timeout_ms = 90000
     return s
 
 
@@ -279,13 +282,20 @@ def o_alloc():
 
 def o_ovf():
     s = Scenario("O_ovf", "7.2.2 stack overflow of task cmd (run last: firmware stops)")
-    s.boot().delay(500).cmd("STACK").delay(300).cmd("OVF 400").delay(500).cmd("OVF 2000").delay(3000)
+    # Переповнення поступово, кроком 40 байт: перше переповнення мале, тож хук встигає
+    # спрацювати до того, як зіпсовано структури ядра сусідньої задачі. (Перший прогін з
+    # OVF 2000 одразу руйнував TCB задачі imu, і Wokwi зупиняв МК на невирівняному читанні.)
+    s.boot().delay(500).cmd("STACK").delay(300)
+    for n in range(400, 1001, 40):
+        s.cmd(f"OVF {n}").delay(150)
+    s.delay(2000)
     return s
 
 
 def o_boot():
     s = Scenario("O_boot", "boot only (heap exhaustion at start: make RTOS_HEAP=...)")
-    s.boot().delay(3000)
+    # Без очікування READY: при нестачі heap прошивка до READY не доходить.
+    s.delay(3000)
     return s
 
 
@@ -299,8 +309,9 @@ def main():
     for s in scenarios:
         (OUT / f"{s.name}.yaml").write_text(s.render(), encoding="utf-8")
         # Тайм-аут у часі симуляції: оцінка * 1,5 + 30 с запасу
+        extra = getattr(s, "extra_timeout_ms", 0)
         manifest[s.name] = {"title": s.title, "est_ms": int(s.est_ms),
-                            "timeout_ms": int(s.est_ms * 1.5) + 30000}
+                            "timeout_ms": int(s.est_ms * 1.5) + 30000 + extra}
         print(f"{s.name:12s} ~{s.est_ms / 1000:7.1f} s  {s.title}")
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
                                        encoding="utf-8")

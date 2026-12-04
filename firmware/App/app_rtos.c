@@ -51,6 +51,7 @@
 #define BUS_TIMEOUT_MS 50U
 #define MAX_TASKS      10U
 #define CSW_ROUNDS     100U
+#define BTN_SETTLE_MS  4U   /* дребезг у Wokwi триває до 2,4 мс (ЛР3) */
 
 static TaskHandle_t      s_h_btn, s_h_cmd, s_h_dump;
 static QueueHandle_t     s_logq;
@@ -183,7 +184,11 @@ static void task_btn(void *arg)
             s_csw_t0 = 0U;
             continue;
         }
-        (void)app_run_task(T_BTN, app_button_burst, platform_millis());
+        vTaskDelay(pdMS_TO_TICKS(BTN_SETTLE_MS) ? pdMS_TO_TICKS(BTN_SETTLE_MS) : 1U);
+        (void)ulTaskNotifyTake(pdTRUE, 0); /* фронти дребезгу за час паузи - та сама пачка */
+        if (s_csw_t0 == 0U) {
+            (void)app_run_task(T_BTN, app_button_burst, platform_millis());
+        }
     }
 }
 

@@ -17,6 +17,7 @@ static int s_fault;
  * ЛР4: власний драйвер на регістрах замість HAL I2C (~2 КБ flash). Логіка та сама, що в HAL:
  * обмін з AUTOEND (START, адреса, NBYTES байтів, STOP), очікування прапорців з тайм-аутом
  * BOARD_I2C_TIMEOUT_MS, при NACK - помилка AF. Коди помилок ті самі, що HAL_I2C_ERROR_*. */
+#define I2C_ERR_BERR     0x01U   /* HAL_I2C_ERROR_BERR: передчасний STOP або помилка шини */
 #define I2C_ERR_AF       0x04U   /* HAL_I2C_ERROR_AF: NACK */
 #define I2C_ERR_TIMEOUT  0x20U   /* HAL_I2C_ERROR_TIMEOUT */
 #define I2C_TIMING       0x20303E5DU /* 100 кГц при PCLK 48 МГц (значення CubeMX) */
@@ -48,12 +49,21 @@ static int i2c_wait(uint32_t mask, uint32_t t0)
 {
     for (;;) {
         uint32_t isr = I2C1->ISR;
-        if ((isr & I2C_ISR_NACKF) != 0U && (mask & I2C_ISR_STOPF) == 0U) {
-            s_i2c_last_error = I2C_ERR_AF;
-            return -1;
-        }
         if ((isr & mask) != 0U) {
             return 0;
+        }
+        if ((mask & I2C_ISR_STOPF) == 0U) {
+            /* Обмін завершився раніше, ніж прийшов потрібний байт: NACK або STOP/помилка шини.
+             * HAL робить так само (I2C_IsErrorOccurred і перевірка STOPF в очікуванні RXNE);
+             * без цього очікування тривало до тайм-ауту 50 мс (журнал ЛР4, проблема 11). */
+            if ((isr & I2C_ISR_NACKF) != 0U) {
+                s_i2c_last_error = I2C_ERR_AF;
+                return -1;
+            }
+            if ((isr & (I2C_ISR_STOPF | I2C_ISR_BERR | I2C_ISR_ARLO)) != 0U) {
+                s_i2c_last_error = I2C_ERR_BERR;
+                return -1;
+            }
         }
         if ((HAL_GetTick() - t0) >= BOARD_I2C_TIMEOUT_MS) {
             s_i2c_last_error = I2C_ERR_TIMEOUT;
@@ -96,7 +106,7 @@ static int i2c_xfer(uint8_t addr7, uint8_t *data, uint16_t len, int rd)
         s_i2c_last_error = I2C_ERR_AF;
         err = -1;
     }
-    I2C1->ICR = I2C_ICR_NACKCF | I2C_ICR_STOPCF;
+    I2C1->ICR = I2C_ICR_NACKCF | I2C_ICR_STOPCF | I2C_ICR_BERRCF | I2C_ICR_ARLOCF;
     I2C1->CR2 = 0;
     if (err != 0) {
         i2c_reset();
