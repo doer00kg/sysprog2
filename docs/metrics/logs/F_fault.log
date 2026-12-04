@@ -1,0 +1,125 @@
+
+BOOT fw=e92f085 cpu_mhz=48
+EVT t_us=5416 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=5 busy_rec=5 i2c_err=0x20 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=328161 name=selftest_done
+READYOK RESETEVT t_us=337839 name=first_sample
+[LOG] t_ms=1331 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=200 retries=5 busy_rec=5 i2c_err=0x20 load_pct=0
+[LOG] t_ms=2331 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=196 retries=5 busy_rec=5 i2c_err=0x20 load_pct=54
+[LOG] t_ms=3331 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=197 retries=5 busy_rec=5 i2c_err=0x20 load_pct=54
+STATS begin fw=e92f085 t_us=3349998 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=594 min_us=2558 avg_us=2674 max_us=2696
+STAT name=adc n=30 min_us=131 avg_us=131 max_us=135
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=1 min_us=1090 avg_us=1090 max_us=1090
+STAT name=led n=6 min_us=17 avg_us=17 max_us=17
+STAT name=log n=3 min_us=15577 avg_us=16674 max_us=18844
+STAT name=loop n=7767 min_us=133 avg_us=346 max_us=21887
+STAT name=i2c_read n=594 min_us=1678 avg_us=1678 max_us=1678
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=1 min_us=15341 avg_us=15341 max_us=15341
+JIT name=imu period_us=5000 n=593 min_us=-56 max_us=16992 missed=7 p99_le_us=250 hist=486,5,99,0,0,0,0,3
+LOAD last_pct=54 max_pct=54
+UART tx_bytes=1417 tx_us=123763 max_out_us=14094
+RX bytes=7 dropped=0 overruns=0 lines=1 unknown=0
+BTN presses=0 toggles=0 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=0 retries=5 i2c_err=0x20
+MEM stack_used=512 stack_reserved=1024 painted=6680 heap_used=0 traj_bytes=4000 rx_ring=127 line_buf=256
+STATS endOK RESETEVT t_us=3479166 name=fault mode=1
+[LOG] t_ms=4350 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=10 samples=3 retries=25 busy_rec=5 i2c_err=0x24 load_pct=0
+[EVENT] t_ms=5080 button_level=0 mode=HOLD
+[LOG] t_ms=5390 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=HOLD btn_level=1 read_err=20 samples=0 retries=45 busy_rec=5 i2c_err=0x24 load_pct=99
+[LOG] t_ms=6426 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=HOLD btn_level=1 read_err=30 samples=0 retries=65 busy_rec=5 i2c_err=0x24 load_pct=99
+STATS begin fw=e92f085 t_us=6646519 period_ms=5 burn_us=0 log=1 fault=1
+STAT name=button n=1 min_us=4303 avg_us=4303 max_us=4303
+STAT name=imu n=32 min_us=2634 avg_us=96984 max_us=102090
+STAT name=adc n=29 min_us=131 avg_us=131 max_us=131
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=1157 avg_us=2470 max_us=3783
+STAT name=led n=6 min_us=17 avg_us=17 max_us=17
+STAT name=log n=3 min_us=15472 avg_us=15544 max_us=15581
+STAT name=loop n=32 min_us=4203 avg_us=95941 max_us=117586
+STAT name=i2c_read n=32 min_us=1677 avg_us=96796 max_us=101924
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=1 min_us=104255 avg_us=104255 max_us=104255
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=2 min_us=2394 avg_us=11093 max_us=19793
+JIT name=imu period_us=5000 n=31 min_us=1645 max_us=112646 missed=570 p99_le_us=4294967295 hist=0,0,0,0,0,1,0,30
+LOAD last_pct=99 max_pct=99
+UART tx_bytes=1499 tx_us=130923 max_out_us=14074
+RX bytes=15 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=1 toggles=1 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=31 retries=67 i2c_err=0x24
+MEM stack_used=544 stack_reserved=1024 painted=6680 heap_used=0 traj_bytes=4000 rx_ring=127 line_buf=256
+STATS endOK RESETEVT t_us=6978565 name=fault mode=2
+[LOG] t_ms=7482 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=HOLD btn_level=1 read_err=39 samples=0 retries=83 busy_rec=5 i2c_err=0x20 load_pct=0
+[EVENT] t_ms=8498 button_level=0 mode=LIVE
+[LOG] t_ms=8498 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=49 samples=0 retries=103 busy_rec=5 i2c_err=0x20 load_pct=99
+[LOG] t_ms=9518 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=59 samples=0 retries=123 busy_rec=5 i2c_err=0x20 load_pct=99
+STATS begin fw=e92f085 t_us=10134490 period_ms=5 burn_us=0 log=1 fault=2
+STAT name=button n=1 min_us=4300 avg_us=4300 max_us=4300
+STAT name=imu n=32 min_us=99307 avg_us=99697 max_us=101432
+STAT name=adc n=32 min_us=131 avg_us=131 max_us=131
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=1168 avg_us=2489 max_us=3810
+STAT name=led n=6 min_us=17 avg_us=17 max_us=17
+STAT name=log n=3 min_us=15478 avg_us=15613 max_us=15682
+STAT name=loop n=32 min_us=99892 avg_us=101843 max_us=119682
+STAT name=i2c_read n=32 min_us=99142 avg_us=99536 max_us=101337
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=1 min_us=122004 avg_us=122004 max_us=122004
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=2 min_us=58340 avg_us=79849 max_us=101358
+JIT name=imu period_us=5000 n=31 min_us=94952 max_us=110742 missed=590 p99_le_us=4294967295 hist=0,0,0,0,0,0,0,31
+LOAD last_pct=99 max_pct=99
+UART tx_bytes=1509 tx_us=131801 max_out_us=14161
+RX bytes=15 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=1 toggles=1 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=32 retries=133 i2c_err=0x20
+MEM stack_used=552 stack_reserved=1024 painted=6680 heap_used=0 traj_bytes=4000 rx_ring=127 line_buf=256
+STATS endOK RESETEVT t_us=10463530 name=fault mode=0
+[LOG] t_ms=10519 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=66 samples=11 retries=137 busy_rec=5 i2c_err=0x20 load_pct=0
+[LOG] t_ms=11519 pitch_cdeg=2468 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=66 samples=197 retries=137 busy_rec=5 i2c_err=0x20 load_pct=65
+[LOG] t_ms=12519 pitch_cdeg=1417 roll_cdeg=0 gain_x100=50 servo_us=1542 mode=LIVE btn_level=1 read_err=66 samples=197 retries=137 busy_rec=5 i2c_err=0x20 load_pct=65
+[LOG] t_ms=13519 pitch_cdeg=26 roll_cdeg=0 gain_x100=50 servo_us=1508 mode=LIVE btn_level=1 read_err=66 samples=197 retries=137 busy_rec=5 i2c_err=0x20 load_pct=55
+[LOG] t_ms=14519 pitch_cdeg=2469 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=66 samples=197 retries=137 busy_rec=5 i2c_err=0x20 load_pct=60
+[LOG] t_ms=15519 pitch_cdeg=1417 roll_cdeg=0 gain_x100=50 servo_us=1542 mode=LIVE btn_level=1 read_err=66 samples=197 retries=137 busy_rec=5 i2c_err=0x20 load_pct=65
+[LOG] t_ms=16519 pitch_cdeg=26 roll_cdeg=0 gain_x100=50 servo_us=1508 mode=LIVE btn_level=1 read_err=66 samples=197 retries=137 busy_rec=5 i2c_err=0x20 load_pct=55
+STATS begin fw=e92f085 t_us=16864356 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=1260 min_us=2575 avg_us=3037 max_us=99430
+STAT name=adc n=65 min_us=131 avg_us=131 max_us=134
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=1168 avg_us=2539 max_us=3911
+STAT name=led n=13 min_us=17 avg_us=17 max_us=17
+STAT name=log n=7 min_us=15777 avg_us=16186 max_us=16332
+STAT name=loop n=14384 min_us=133 avg_us=417 max_us=103682
+STAT name=i2c_read n=1260 min_us=1668 avg_us=1755 max_us=99337
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=4 min_us=30175 avg_us=60175 max_us=70176
+LAT name=cmd n=2 min_us=181 avg_us=49768 max_us=99356
+JIT name=imu period_us=5000 n=1259 min_us=-849 max_us=98735 missed=39 p99_le_us=500 hist=1143,19,81,4,4,0,0,8
+LOAD last_pct=55 max_pct=65
+UART tx_bytes=2123 tx_us=185872 max_out_us=14694
+RX bytes=19 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=0 toggles=0 lost=0
+MOTION marks=4 measured=4 skipped=0
+IMU read_err=1 retries=137 i2c_err=0x20
+MEM stack_used=552 stack_reserved=1024 painted=6680 heap_used=0 traj_bytes=4000 rx_ring=127 line_buf=256
+STATS end

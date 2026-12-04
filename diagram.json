@@ -3,37 +3,187 @@
   "author": "doer00kg",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-mpu6050", "id": "imu", "top": -120, "left": 330, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot", "top": 30, "left": 330, "attrs": {} },
-    { "type": "wokwi-servo", "id": "servo", "top": 150, "left": 330, "attrs": {} },
-    { "type": "wokwi-pushbutton", "id": "btn", "top": 255, "left": 330, "attrs": { "color": "green" } },
-    { "type": "wokwi-logic-analyzer", "id": "logic", "top": 330, "left": 330, "attrs": {} }
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": -120,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": 30,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 150,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 255,
+      "left": 330,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic",
+      "top": 330,
+      "left": 330,
+      "attrs": {
+        "channelNames": "SCL,ADC,PWM,TX,BTN,P_IMU,P_REACT,P_UART",
+        "bufferSize": "8000000"
+      }
+    }
   ],
   "connections": [
-    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
-    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
-
-    [ "imu:VCC", "nucleo:3V3.2", "red", [] ],
-    [ "imu:GND", "nucleo:GND.9", "black", [] ],
-    [ "imu:SCL", "nucleo:PB8", "green", [] ],
-    [ "imu:SDA", "nucleo:PB9", "blue", [] ],
-
-    [ "pot:VCC", "nucleo:3V3.2", "red", [] ],
-    [ "pot:GND", "nucleo:GND.9", "black", [] ],
-    [ "pot:SIG", "nucleo:PA0", "orange", [] ],
-
-    [ "servo:GND", "nucleo:GND.9", "black", [] ],
-    [ "servo:PWM", "nucleo:PA6", "gold", [] ],
-
-    [ "btn:1.l", "nucleo:PC13", "green", [] ],
-    [ "btn:2.l", "nucleo:GND.9", "black", [] ],
-
-    [ "logic:GND", "nucleo:GND.9", "black", [] ],
-    [ "logic:D0", "nucleo:PB8", "green", [] ],
-    [ "logic:D1", "nucleo:PB9", "blue", [] ],
-    [ "logic:D2", "nucleo:PA6", "gold", [] ],
-    [ "logic:D3", "nucleo:PA2", "purple", [] ]
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "imu:VCC",
+      "nucleo:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "imu:GND",
+      "nucleo:GND.9",
+      "black",
+      []
+    ],
+    [
+      "imu:SCL",
+      "nucleo:PB8",
+      "green",
+      []
+    ],
+    [
+      "imu:SDA",
+      "nucleo:PB9",
+      "blue",
+      []
+    ],
+    [
+      "pot:VCC",
+      "nucleo:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "pot:GND",
+      "nucleo:GND.9",
+      "black",
+      []
+    ],
+    [
+      "pot:SIG",
+      "nucleo:PA0",
+      "orange",
+      []
+    ],
+    [
+      "servo:GND",
+      "nucleo:GND.9",
+      "black",
+      []
+    ],
+    [
+      "servo:PWM",
+      "nucleo:PA6",
+      "gold",
+      []
+    ],
+    [
+      "btn:1.l",
+      "nucleo:PC13",
+      "green",
+      []
+    ],
+    [
+      "btn:2.l",
+      "nucleo:GND.9",
+      "black",
+      []
+    ],
+    [
+      "logic:GND",
+      "nucleo:GND.9",
+      "black",
+      []
+    ],
+    [
+      "logic:D0",
+      "nucleo:PB8",
+      "green",
+      []
+    ],
+    [
+      "logic:D2",
+      "nucleo:PA6",
+      "gold",
+      []
+    ],
+    [
+      "logic:D3",
+      "nucleo:PA2",
+      "purple",
+      []
+    ],
+    [
+      "logic:D1",
+      "nucleo:PB10",
+      "orange",
+      []
+    ],
+    [
+      "logic:D4",
+      "nucleo:PC13",
+      "green",
+      []
+    ],
+    [
+      "logic:D5",
+      "nucleo:PB3",
+      "cyan",
+      []
+    ],
+    [
+      "logic:D6",
+      "nucleo:PB4",
+      "magenta",
+      []
+    ],
+    [
+      "logic:D7",
+      "nucleo:PB5",
+      "white",
+      []
+    ]
   ],
   "dependencies": {}
 }

@@ -14,6 +14,15 @@ extern uint16_t    fake_plat_servo_us;
 extern int         fake_plat_servo_calls;
 extern int         fake_plat_led_toggles;
 
+/* ЛР3 */
+extern char        fake_plat_out[16384];  /* усе, що прошивка надіслала в UART */
+extern unsigned    fake_plat_out_len;
+extern const char *fake_plat_rx;          /* що «надходить» у UART (рядок) */
+extern int         fake_plat_mark;        /* 1 = маркер '!' очікує */
+extern uint32_t    fake_plat_presses;
+extern int         fake_plat_press_pending;
+extern int         fake_plat_fault;
+
 void fake_plat_reset(fake_i2c_t *i2c);
 
 #endif

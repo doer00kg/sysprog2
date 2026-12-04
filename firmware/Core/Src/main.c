@@ -84,6 +84,7 @@ int __io_putchar(int ch)
 int main(void)
 {
   /* USER CODE BEGIN 1 */
+  platform_stack_paint(); /* ЛР3: першим рядком - заповнити вільну RAM шаблоном для виміру стека */
 
   /* USER CODE END 1 */
 
@@ -109,7 +110,6 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("STM32C031C6 ready\r\n");
   (void)app_init();
 
   /* USER CODE END 2 */

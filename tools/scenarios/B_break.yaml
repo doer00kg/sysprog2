@@ -1,0 +1,92 @@
+name: '6.2.5 break point: IMU period and extra work per sample'
+version: 1
+author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "LOG 0\n"
+  - delay: 100ms
+  - write-serial: "PERIOD 5\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "PERIOD 4\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "PERIOD 3\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "PERIOD 2\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "PERIOD 1\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "PERIOD 5\n"
+  - delay: 100ms
+  - write-serial: "BURN 1000\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "BURN 2000\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "BURN 3000\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "BURN 4000\n"
+  - delay: 100ms
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 8000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "BURN 0\n"
+  - write-serial: "LOG 1\n"

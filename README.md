@@ -19,11 +19,26 @@ powershell -ExecutionPolicy Bypass -File scripts/dev.ps1 all
 
 Після збірки: VS Code, розширення Wokwi, F1, Wokwi: Start Simulator. У терміналі буде `[SELFTEST]` і далі `[LOG]` раз на секунду.
 
+Команди в Serial Monitor (ЛР3): `HELP`, `STATS`, `RESET`, `DUMP`, `REC`/`PLAY`/`STOP`, `PING`, `MEM`, `FAULT n`, `PERIOD n`, `LOG n`.
+
+## Вимірювання (ЛР3)
+
+Сценарії проганяються автоматично через Wokwi CLI (потрібен токен з wokwi.com/dashboard/ci):
+
+```
+$env:WOKWI_CLI_TOKEN="wok_..."
+powershell -ExecutionPolicy Bypass -File tools/run_scenarios.ps1
+```
+
+Логи - `docs/metrics/logs/`, таблиці - `docs/metrics/results.md`, звіт - `docs/lab3-report.md`,
+реєстр обмежень - `docs/limitations.md`, базова лінія для ЛР4 - `docs/baseline-lab4.md`.
+
 ## Папки
 
 - `firmware/`: Core, Drivers, Platform, Devices, App
 - `tests/`: тести на хості
 - `scripts/`: допоміжні скрипти
+- `tools/`: сценарії Wokwi CLI, запуск і аналіз логів/VCD (ЛР3)
 - `docs/`: PRD, pinout, architecture, звіт
 - `diagram.json`: схема Wokwi
 

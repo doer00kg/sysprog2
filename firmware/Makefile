@@ -59,6 +59,11 @@ OWN_PURE_SOURCES = \
 Devices/mpu6050.c \
 App/motion.c \
 App/debounce.c \
+App/fmt.c \
+App/out.c \
+App/metrics.c \
+App/cmd.c \
+App/traj.c \
 App/app.c
 
 C_SOURCES += $(OWN_PLATFORM_SOURCES) $(OWN_PURE_SOURCES)
@@ -120,10 +125,13 @@ endif
 
 CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)"
 
+# ЛР3: статична оцінка стека - файл .su з розміром кадру кожної функції (поруч з .o)
+CFLAGS += -fstack-usage
+
 # Own code is built with -Wextra; Devices/ and App/ also with -Werror (no warnings allowed).
 OWN_PURE_OBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(OWN_PURE_SOURCES:.c=.o)))
 OWN_PLATFORM_OBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(OWN_PLATFORM_SOURCES:.c=.o)))
-$(OWN_PURE_OBJECTS): CFLAGS += -Wextra -Werror
+$(OWN_PURE_OBJECTS): CFLAGS += -Wextra -Werror -Wstack-usage=512
 $(OWN_PLATFORM_OBJECTS): CFLAGS += -Wextra
 
 #######################################
@@ -132,7 +140,14 @@ $(OWN_PLATFORM_OBJECTS): CFLAGS += -Wextra
 LDSCRIPT = STM32C031C6Tx_FLASH.ld
 LIBS = -lc -lm -lnosys
 LIBDIR =
-LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
+LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections -Wl,--print-memory-usage
+
+#######################################
+# ЛР3: версія збірки (git-хеш) у прошивці: firmware/build/version.c
+#######################################
+GIT_HASH := $(shell git -c safe.directory='*' describe --always --dirty --abbrev=7 2>/dev/null || echo unknown)
+VERSION_SRC = $(BUILD_DIR)/version.c
+OBJECTS_EXTRA = $(BUILD_DIR)/version.o
 
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
@@ -150,8 +165,17 @@ $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
 
-$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) Makefile
-	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
+.PHONY: FORCE
+$(VERSION_SRC): FORCE | $(BUILD_DIR)
+	@echo 'const char g_fw_version[] = "$(GIT_HASH)";' > $@.tmp
+	@cmp -s $@.tmp $@ || cp $@.tmp $@
+	@rm -f $@.tmp
+
+$(BUILD_DIR)/version.o: $(VERSION_SRC)
+	$(CC) -c $(CFLAGS) $< -o $@
+
+$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) $(OBJECTS_EXTRA) Makefile
+	@$(CC) $(OBJECTS) $(OBJECTS_EXTRA) $(LDFLAGS) -o $@ > $(BUILD_DIR)/link.txt 2>&1; st=$$?; cat $(BUILD_DIR)/link.txt; exit $$st
 	$(SZ) $@
 
 $(BUILD_DIR)/%.hex: $(BUILD_DIR)/%.elf | $(BUILD_DIR)

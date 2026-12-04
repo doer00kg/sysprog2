@@ -1,0 +1,73 @@
+name: '6.2.3 command stream without pauses (with and without DUMP)'
+version: 1
+author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 2000ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 2000ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 2000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "DUMP\n"
+  - delay: 50ms
+  - write-serial: "PING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\nPING\n"
+  - delay: 1532ms
+  - delay: 1500ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'
