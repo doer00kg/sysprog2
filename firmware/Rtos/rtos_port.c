@@ -11,6 +11,7 @@
 #include "platform.h"
 #include "fmt.h"
 #include "metrics.h"
+#include "rtos_debug.h"
 
 volatile uint32_t g_rtos_switches;
 extern perf_stat_t g_rtos_tick;
@@ -21,6 +22,7 @@ void vApplicationTickHook(void)
 {
     uint32_t dt = SysTick->LOAD - SysTick->VAL;
     perf_add(&g_rtos_tick, dt, 48U);
+    rtos_ready_check();
 }
 
 void vApplicationStackOverflowHook(TaskHandle_t t, char *name)

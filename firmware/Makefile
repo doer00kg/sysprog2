@@ -196,7 +196,7 @@ OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.s=.o)))
 # FreeRTOSConfig.h підключається з системного заголовка FreeRTOS.h, тому -MMD його не бачить:
 # без явної залежності зміна конфігурації не перезбирає ядро.
 ifeq ($(VARIANT),freertos)
-$(filter %.o,$(OBJECTS)): Rtos/FreeRTOSConfig.h
+$(filter %.o,$(OBJECTS)): Rtos/FreeRTOSConfig.h Rtos/rtos_debug.h
 $(BUILD_DIR)/tasks.o: Rtos/freertos_tasks_c_additions.h Rtos/rtos_debug.h
 endif
 vpath %.s $(sort $(dir $(ASM_SOURCES)))

@@ -194,7 +194,9 @@ static void task_btn(void *arg)
         s_btn_stage = 2U;
         vTaskDelay(pdMS_TO_TICKS(BTN_SETTLE_MS) ? pdMS_TO_TICKS(BTN_SETTLE_MS) : 1U);
         s_btn_stage = 3U;
-        if (ulTaskNotifyTake(pdTRUE, 0) != 0U) {
+        /* Скидання лічильника без ulTaskNotifyTake(..., 0): та з нульовим тайм-аутом
+         * ставить задачі стан "чекає сповіщення", хоча задача виконується. */
+        if (ulTaskNotifyValueClear(NULL, 0xFFFFFFFFU) != 0U) {
             s_btn_extra++; /* ще одне сповіщення за час паузи */
         }
         if (s_csw_t0 == 0U) {
@@ -475,11 +477,12 @@ void app_sched_stats_extra(void)
         rtos_where_t w;
         rtos_task_where(s_h_btn, &w);
         out("BTNTCB hooks=%lu stage=%u list=%c rp=%u ev=%c prio=%u base=%u top=%u rlen=%u plen=%u "
-            "nst=%u nval=%lu item=%lu tick=%lu next=%lu susp=%u cur=%u\r\n",
+            "nst=%u nval=%lu item=%lu tick=%lu next=%lu susp=%u cur=%u topfix=%lu topfix_prio=%u\r\n",
             (unsigned long)s_btn_hooks, s_btn_stage, w.list, w.ready_prio, w.event, w.prio,
             w.base_prio, w.top_ready, w.ready_len, w.pending_len, w.notify_state,
             (unsigned long)w.notify_value, (unsigned long)w.item_value, (unsigned long)w.tick,
-            (unsigned long)w.next_unblock, w.suspended, w.is_current);
+            (unsigned long)w.next_unblock, w.suspended, w.is_current,
+            (unsigned long)g_rtos_top_fix, g_rtos_top_fix_prio);
     }
     out("QUEUE name=log len=%u sent=%lu lost=%lu max_used=%lu\r\n", LOGQ_LEN,
         (unsigned long)s_q_sent, (unsigned long)s_q_lost, (unsigned long)s_q_max);

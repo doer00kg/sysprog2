@@ -20,4 +20,9 @@ typedef struct {
 
 void rtos_task_where(TaskHandle_t h, rtos_where_t *w);
 
+/* Перевірка uxTopReadyPriority з хука тіку; лічильник виправлень і останній пріоритет. */
+void rtos_ready_check(void);
+extern volatile uint32_t g_rtos_top_fix;
+extern volatile uint8_t  g_rtos_top_fix_prio;
+
 #endif

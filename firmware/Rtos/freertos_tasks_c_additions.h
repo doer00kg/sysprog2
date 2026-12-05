@@ -46,3 +46,24 @@ void rtos_task_where(TaskHandle_t h, rtos_where_t *w)
     w->is_current = (uint8_t)(pxCurrentTCB == t);
     taskEXIT_CRITICAL();
 }
+
+/* Захист від аномалії, знайденої в E_events/S3 (Wokwi, FreeRTOS V11.1.0, порт ARM_CM0):
+ * задача btn стоїть у ready-списку пріоритету 7, а uxTopReadyPriority менший, тож
+ * планувальник її більше не обирає. Викликається з хука тіку (переривання заборонені):
+ * якщо вищий ready-список не порожній, піднімає uxTopReadyPriority і просить перемикання. */
+volatile uint32_t g_rtos_top_fix;
+volatile uint8_t  g_rtos_top_fix_prio;
+
+void rtos_ready_check(void)
+{
+    UBaseType_t p;
+    for (p = (UBaseType_t)(configMAX_PRIORITIES - 1); p > uxTopReadyPriority; p--) {
+        if (listCURRENT_LIST_LENGTH(&pxReadyTasksLists[p]) > 0U) {
+            uxTopReadyPriority = p;
+            xYieldPendings[0] = pdTRUE;
+            g_rtos_top_fix++;
+            g_rtos_top_fix_prio = (uint8_t)p;
+            break;
+        }
+    }
+}
