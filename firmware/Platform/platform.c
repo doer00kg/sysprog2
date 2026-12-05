@@ -616,6 +616,7 @@ int platform_button_take_press(uint32_t *t_cycles)
 
 uint32_t platform_button_presses(void) { return (s_btn_bursts + 1U) / 2U; }
 uint32_t platform_button_bursts(void) { return s_btn_bursts; }
+uint32_t platform_button_burst_time(void) { return s_btn_t_burst; }
 
 /* ---- Службові піни ---------------------------------------------------------------------- */
 static const uint16_t k_probe_pins[4] = {

@@ -93,6 +93,8 @@ int platform_button_take_press(uint32_t *t_cycles);
 uint32_t platform_button_presses(void);
 /** Кількість пачок фронтів від старту: непарна - натискання, парна - відпускання. */
 uint32_t platform_button_bursts(void);
+/** Такти на початку останньої пачки фронтів (діагностика). */
+uint32_t platform_button_burst_time(void);
 
 /* ---- ЛР4: виклики з переривань для варіанта з ОС (у super loop - порожні) -------------
  * Викликаються в контексті переривання; реалізація може лише розбудити задачу (FromISR). */

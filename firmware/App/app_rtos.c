@@ -67,6 +67,7 @@ static perf_stat_t s_csw      = { .name = "csw" };
 static perf_stat_t s_hk_stat  = { .name = "hk" };
 static uint32_t    s_bus_timeouts;
 static uint32_t    s_imu_overruns;
+static uint32_t    s_btn_wakes, s_btn_released, s_btn_extra, s_btn_settle_max; /* діагностика btn */
 static volatile uint32_t s_csw_t0;
 static uint32_t    s_q_sent, s_q_lost, s_q_max;
 static uint32_t    s_idle_last, s_win_t0;
@@ -184,10 +185,19 @@ static void task_btn(void *arg)
             s_csw_t0 = 0U;
             continue;
         }
+        s_btn_wakes++;
         vTaskDelay(pdMS_TO_TICKS(BTN_SETTLE_MS) ? pdMS_TO_TICKS(BTN_SETTLE_MS) : 1U);
-        (void)ulTaskNotifyTake(pdTRUE, 0); /* фронти дребезгу за час паузи - та сама пачка */
+        if (ulTaskNotifyTake(pdTRUE, 0) != 0U) {
+            s_btn_extra++; /* ще одне сповіщення за час паузи */
+        }
         if (s_csw_t0 == 0U) {
-            (void)app_run_task(T_BTN, app_button_burst, platform_millis());
+            uint32_t since = platform_cycles() - platform_button_burst_time();
+            if (since > s_btn_settle_max) {
+                s_btn_settle_max = since;
+            }
+            if (app_run_task(T_BTN, app_button_burst, platform_millis()) == 0U) {
+                s_btn_released++;
+            }
         }
     }
 }
@@ -450,6 +460,9 @@ void app_sched_stats_extra(void)
     stat("STAT", &g_rtos_tick);
     out("BUS lock=%s timeouts=%lu hold_us=%lu hog_us=%lu\r\n", s_lock_sem ? "semaphore" : "mutex",
         (unsigned long)s_bus_timeouts, (unsigned long)s_hold_us, (unsigned long)s_hog_us);
+    out("BTNRT wakes=%lu released_at_check=%lu extra_notify=%lu settle_max_us=%lu\r\n",
+        (unsigned long)s_btn_wakes, (unsigned long)s_btn_released, (unsigned long)s_btn_extra,
+        (unsigned long)(s_btn_settle_max / g_app_cpu));
     out("QUEUE name=log len=%u sent=%lu lost=%lu max_used=%lu\r\n", LOGQ_LEN,
         (unsigned long)s_q_sent, (unsigned long)s_q_lost, (unsigned long)s_q_max);
 }
