@@ -1,6 +1,6 @@
 
-BOOT fw=b505d09 cpu_mhz=48 variant=freertos
-EVT t_us=5883 name=boot
+BOOT fw=86cb011-dirty cpu_mhz=48 variant=freertos
+EVT t_us=6450 name=boot
 [SELFTEST] begin
 [SELFTEST] uart baud=115200 result=OK
 [SELFTEST] platform adc_pwm_init err=0x00 result=OK
@@ -11,15 +11,15 @@ EVT t_us=5883 name=boot
 [SELFTEST] servo pulse_us=1500 result=OK
 [SELFTEST] button idle_level=1 pressed=0 result=OK
 [SELFTEST] summary pass=8 fail=0
-EVT t_us=324658 name=selftest_done
-READYOK RESETEVT t_us=342311 name=first_sample
-[LOG] t_ms=1347 pitch_cdeg=156 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=205 retries=6 busy_rec=0 i2c_err=0x04 load_pct=61
+EVT t_us=324650 name=selftest_done
+READYOK RESETEVT t_us=342300 name=first_sample
+[LOG] t_ms=1347 pitch_cdeg=156 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=205 retries=6 busy_rec=0 i2c_err=0x04 load_pct=62
 [EVENT] t_ms=2353 button_level=0 mode=HOLD
 [LOG] t_ms=2368 pitch_cdeg=2613 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=0 read_err=0 samples=189 retries=6 busy_rec=0 i2c_err=0x04 load_pct=74
-[LOG] t_ms=3428 pitch_cdeg=2656 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=200 retries=7 busy_rec=0 i2c_err=0x01 load_pct=74
-[EVENT] t_ms=3501 button_level=0 mode=LIVE
-[LOG] t_ms=4521 pitch_cdeg=2656 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=0 samples=207 retries=8 busy_rec=0 i2c_err=0x01 load_pct=75
-EVT t_us=4652010 name=dump_start
+[LOG] t_ms=3429 pitch_cdeg=2656 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=200 retries=7 busy_rec=0 i2c_err=0x01 load_pct=74
+[EVENT] t_ms=3503 button_level=0 mode=LIVE
+[LOG] t_ms=4523 pitch_cdeg=2656 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=0 samples=206 retries=8 busy_rec=0 i2c_err=0x01 load_pct=75
+EVT t_us=4648376 name=dump_start
 DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
@@ -33,7 +33,7 @@ DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-[EVENT] t_ms=4953 button_level=0 mode=HOLD
+[EVENT] t_ms=4951 button_level=0 mode=HOLD
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
@@ -63,8 +63,8 @@ DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=5579 pitch_cdeg=1571 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=198 retries=9 busy_rec=0 i2c_err=0x01 load_pct=87
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-[LOG] t_ms=5580 pitch_cdeg=1571 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=199 retries=8 busy_rec=0 i2c_err=0x01 load_pct=87
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
@@ -127,9 +127,9 @@ DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=6625 pitch_cdeg=23 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=200 retries=9 busy_rec=0 i2c_err=0x01 load_pct=100
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-[LOG] t_ms=6624 pitch_cdeg=23 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=200 retries=8 busy_rec=0 i2c_err=0x01 load_pct=100
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
@@ -152,10 +152,10 @@ DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[EVENT] t_ms=7050 button_level=0 mode=LIVE
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-[EVENT] t_ms=7052 button_level=0 mode=LIVE
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
@@ -189,11 +189,11 @@ DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=7680 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=201 retries=9 busy_rec=0 i2c_err=0x01 load_pct=100
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-[LOG] t_ms=7676 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=202 retries=8 busy_rec=0 i2c_err=0x01 load_pct=100
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
@@ -212,54 +212,44 @@ DUMP begin n=2000 valid=0
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
 1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
-STATS begin fw=b505d09 t_us=8197281 period_ms=5 burn_us=0 log=1 fault=0
-STAT name=button n=4 min_us=139 avg_us=142 max_us=146
-STAT name=imu n=1578 min_us=2623 avg_us=3020 max_us=6525
+STATS begin fw=86cb011-dirty t_us=8200407 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=4 min_us=139 avg_us=141 max_us=146
+STAT name=imu n=1578 min_us=1773 avg_us=3026 max_us=6597
 STAT name=adc n=78 min_us=78 avg_us=78 max_us=82
 STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
-STAT name=cmd n=2 min_us=208 avg_us=6451 max_us=12694
+STAT name=cmd n=2 min_us=209 avg_us=6453 max_us=12697
 STAT name=led n=14 min_us=15 avg_us=15 max_us=15
-STAT name=log n=7 min_us=41237 avg_us=55161 max_us=74766
+STAT name=log n=7 min_us=45901 avg_us=71619 max_us=145981
 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
-STAT name=i2c_read n=1597 min_us=1614 avg_us=1621 max_us=4845
+STAT name=i2c_read n=1597 min_us=1614 avg_us=1623 max_us=5005
 STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
-LAT name=btn n=4 min_us=3995 avg_us=5473 max_us=6031
-LAT name=motion n=1 min_us=46957 avg_us=46957 max_us=46957
-LAT name=cmd n=2 min_us=198 avg_us=205 max_us=213
-JIT name=imu period_us=5000 n=1610 min_us=-2033 max_us=2195 missed=0 p99_le_us=100 hist=1592,3,1,3,2,6,3,0
-LOAD last_pct=100 max_pct=100
-UART tx_bytes=12373 tx_us=3180711 max_out_us=55101
+LAT name=btn n=4 min_us=3886 avg_us=4956 max_us=6033
+LAT name=motion n=1 min_us=47511 avg_us=47511 max_us=47511
+LAT name=cmd n=2 min_us=188 avg_us=1761 max_us=3334
+JIT name=imu period_us=5000 n=1611 min_us=-2025 max_us=2378 missed=0 p99_le_us=50 hist=1596,3,0,2,4,4,2,0
+LOAD last_pct=96 max_pct=100
+UART tx_bytes=11819 tx_us=3111420 max_out_us=59102
 RX bytes=14 dropped=0 overruns=0 lines=2 unknown=0
-BTN presses=4 toggles=4 lost=0
+BTN presses=5 toggles=4 lost=1
 MOTION marks=2 measured=1 skipped=0
-IMU read_err=0 retries=8 i2c_err=0x01
-TASK name=cmd prio=5 state=X run_us=124506 pct_x10=15 stack_free_w=111 stack_w=224
-TASK name=traj prio=4 state=R run_us=73466 pct_x10=9 stack_free_w=80 stack_w=112
-TASK name=hog prio=3 state=R run_us=17546 pct_x10=2 stack_free_w=57 stack_w=80
-TASK name=log prio=2 state=R run_us=167751 pct_x10=20 stack_free_w=75 stack_w=176
-TASK name=dump prio=1 state=R run_us=1253994 pct_x10=153 stack_free_w=67 stack_w=160
-TASK name=hk prio=1 state=R run_us=8842 pct_x10=1 stack_free_w=80 stack_w=112
-TASK name=IDLE prio=0 state=R run_us=1238301 pct_x10=151 stack_free_w=75 stack_w=96
-TASK name=imu prio=6 state=B run_us=5270740 pct_x10=645 stack_free_w=71 stack_w=160
-TASK name=btn prio=7 state=B run_us=6271 pct_x10=0 stack_free_w=60 stack_w=112
-OS tick_hz=1000 switches=4187 window_us=8159788 imu_overruns=4 create_fail=0
+IMU read_err=0 retries=9 i2c_err=0x01
+TASK name=cmd prio=5 state=X run_us=126827 pct_x10=15 stack_free_w=112 stack_w=224
+TASK name=traj prio=4 state=R run_us=72300 pct_x10=8 stack_free_w=80 stack_w=112
+TASK name=hog prio=3 state=R run_us=17735 pct_x10=2 stack_free_w=57 stack_w=80
+TASK name=log prio=2 state=R run_us=170536 pct_x10=20 stack_free_w=75 stack_w=176
+TASK name=dump prio=1 state=R run_us=1207901 pct_x10=148 stack_free_w=67 stack_w=160
+TASK name=IDLE prio=0 state=R run_us=1262353 pct_x10=154 stack_free_w=75 stack_w=96
+TASK name=imu prio=6 state=B run_us=5293953 pct_x10=648 stack_free_w=71 stack_w=160
+TASK name=btn prio=7 state=B run_us=5290 pct_x10=0 stack_free_w=58 stack_w=112
+OS tick_hz=1000 switches=4295 window_us=8160412 imu_overruns=5 create_fail=0
 HEAP free=544 min_ever_free=544 total=6656
-LAT name=bus_wait n=1676 min_us=31 avg_us=31 max_us=31
+LAT name=bus_wait n=1674 min_us=31 avg_us=31 max_us=34
 LAT name=csw n=0 min_us=0 avg_us=0 max_us=0
 STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
-STAT name=tick n=8421 min_us=5 avg_us=18 max_us=768
+STAT name=tick n=8417 min_us=5 avg_us=16 max_us=673
 BUS lock=mutex timeouts=0 hold_us=0 hog_us=0
+BTNRT wakes=8 released_at_check=4 extra_notify=1 settle_max_us=5993
+BTNTCB hooks=9 stage=1 list=O rp=255 ev=N prio=7 base=7 top=5 rlen=0 plen=0 nst=1 nval=0 item=6863 tick=8459 next=8460 susp=0 cur=0 topfix=0 topfix_prio=0
 QUEUE name=log len=8 sent=4 lost=0 max_used=1
-MEM stack_used=320 stack_reserved=1024 painted=1528 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+MEM stack_used=312 stack_reserved=1024 painted=1496 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
 STATS end

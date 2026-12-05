@@ -1,1 +1,1 @@
-variant=freertos_nosc
+variant=freertos
