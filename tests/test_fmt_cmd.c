@@ -119,16 +119,16 @@ static void test_traj_record_and_play(void)
     uint16_t us;
     int i;
     traj_init(&t);
-    CHECK_EQ(t.buf[0], TRAJ_FILL_US);
+    CHECK_EQ(traj_get(&t, 0), TRAJ_FILL_US);
     CHECK_EQ(traj_play_start(&t), 0);  /* нічого не записано */
     traj_rec_start(&t);
-    CHECK_EQ(traj_rec_push(&t, 1600), 1);
+    CHECK_EQ(traj_rec_push(&t, 1604), 1);
     CHECK_EQ(traj_rec_push(&t, 1700), 1);
     traj_stop(&t);
     CHECK_EQ(traj_rec_push(&t, 1800), 0); /* після STOP запис не йде */
     CHECK_EQ(traj_play_start(&t), 1);
     CHECK_EQ(traj_play_next(&t, &us), 1);
-    CHECK_EQ(us, 1600);
+    CHECK_EQ(us, 1604);
     CHECK_EQ(traj_play_next(&t, &us), 1);
     CHECK_EQ(us, 1700);
     CHECK_EQ(traj_play_next(&t, &us), 0);

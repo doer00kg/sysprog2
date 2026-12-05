@@ -9,6 +9,20 @@
 TARGET = firmware
 
 ######################################
+# ЛР4: модель виконання і параметри сценаріїв ОС
+#   make                      - FreeRTOS (ЛР4)
+#   make VARIANT=superloop    - super loop (ЛР3) на тому самому платформному шарі
+#   make TICK_HZ=100          - частота тіку FreeRTOS (сценарій «вплив частоти тіку»)
+#   make RTOS_HEAP=3000       - розмір heap ОС (сценарій «вичерпання heap»)
+#   make STACK_CHECK=0        - без контролю переповнення стека
+# Кожна комбінація збирається у свій каталог build/<варіант>, а результат копіюється в
+# build/firmware.elf і build/firmware.hex - їх запускає Wokwi (wokwi.toml).
+######################################
+VARIANT ?= freertos
+TICK_HZ ?= 1000
+OPTS_TAG = $(if $(filter-out 1000,$(TICK_HZ)),_t$(TICK_HZ))$(if $(RTOS_HEAP),_h$(RTOS_HEAP))$(if $(filter 0,$(STACK_CHECK)),_nosc)
+
+######################################
 # building variables
 ######################################
 # debug build?
@@ -19,7 +33,8 @@ OPT = -Os
 #######################################
 # paths
 #######################################
-BUILD_DIR = build
+OUT_DIR = build
+BUILD_DIR = $(OUT_DIR)/$(VARIANT)$(OPTS_TAG)
 
 ######################################
 # source
@@ -34,23 +49,12 @@ Core/Src/sysmem.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.c \
-Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.c \
 Core/Src/system_stm32c0xx.c
 
 # Own code: layers Platform -> Devices / App
@@ -65,6 +69,23 @@ App/metrics.c \
 App/cmd.c \
 App/traj.c \
 App/app.c
+
+ifeq ($(VARIANT),superloop)
+OWN_PURE_SOURCES += App/app_loop.c
+else ifeq ($(VARIANT),freertos)
+OWN_PURE_SOURCES += App/app_rtos.c
+RTOS_DIR = Middlewares/FreeRTOS
+C_SOURCES += \
+$(RTOS_DIR)/tasks.c \
+$(RTOS_DIR)/queue.c \
+$(RTOS_DIR)/list.c \
+$(RTOS_DIR)/portable/GCC/ARM_CM0/port.c \
+$(RTOS_DIR)/portable/GCC/ARM_CM0/portasm.c \
+$(RTOS_DIR)/portable/MemMang/heap_1.c \
+Rtos/rtos_port.c
+else
+$(error VARIANT must be superloop or freertos)
+endif
 
 C_SOURCES += $(OWN_PLATFORM_SOURCES) $(OWN_PURE_SOURCES)
 
@@ -115,6 +136,17 @@ C_INCLUDES =  \
 -IDevices \
 -IApp
 
+ifeq ($(VARIANT),freertos)
+C_DEFS += -DAPP_RTOS -DTICK_HZ=$(TICK_HZ)
+ifdef RTOS_HEAP
+C_DEFS += -DRTOS_HEAP=$(RTOS_HEAP)
+endif
+ifdef STACK_CHECK
+C_DEFS += -DSTACK_CHECK=$(STACK_CHECK)
+endif
+C_INCLUDES += -IRtos -isystem $(RTOS_DIR)/include -isystem $(RTOS_DIR)/portable/GCC/ARM_CM0
+endif
+
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
 
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
@@ -145,11 +177,15 @@ LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BU
 #######################################
 # ЛР3: версія збірки (git-хеш) у прошивці: firmware/build/version.c
 #######################################
-GIT_HASH := $(shell git -c safe.directory='*' describe --always --dirty --abbrev=7 2>/dev/null || echo unknown)
+# -dirty лише за змін у firmware/: логи вимірювань у docs/ на прошивку не впливають
+GIT_HASH := $(shell git -c safe.directory='*' describe --always --abbrev=7 2>/dev/null || echo unknown)$(shell git -c safe.directory='*' diff --quiet HEAD -- . 2>/dev/null || echo -dirty)
 VERSION_SRC = $(BUILD_DIR)/version.c
 OBJECTS_EXTRA = $(BUILD_DIR)/version.o
 
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
+	@cp $(BUILD_DIR)/$(TARGET).hex $(OUT_DIR)/$(TARGET).hex
+	@cp $(BUILD_DIR)/$(TARGET).elf $(OUT_DIR)/$(TARGET).elf
+	@echo "Wokwi runs: $(VARIANT)$(OPTS_TAG)"
 
 #######################################
 # build the application
@@ -157,6 +193,13 @@ all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET
 OBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))
 vpath %.c $(sort $(dir $(C_SOURCES)))
 OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.s=.o)))
+
+# FreeRTOSConfig.h підключається з системного заголовка FreeRTOS.h, тому -MMD його не бачить:
+# без явної залежності зміна конфігурації не перезбирає ядро.
+ifeq ($(VARIANT),freertos)
+$(filter %.o,$(OBJECTS)): Rtos/FreeRTOSConfig.h Rtos/rtos_debug.h
+$(BUILD_DIR)/tasks.o: Rtos/freertos_tasks_c_additions.h Rtos/rtos_debug.h
+endif
 vpath %.s $(sort $(dir $(ASM_SOURCES)))
 
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
@@ -177,6 +220,8 @@ $(BUILD_DIR)/version.o: $(VERSION_SRC)
 $(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) $(OBJECTS_EXTRA) Makefile
 	@$(CC) $(OBJECTS) $(OBJECTS_EXTRA) $(LDFLAGS) -o $@ > $(BUILD_DIR)/link.txt 2>&1; st=$$?; cat $(BUILD_DIR)/link.txt; exit $$st
 	$(SZ) $@
+	@cp $@ $(OUT_DIR)/$(TARGET).elf
+	@echo "variant=$(VARIANT)$(OPTS_TAG)" > $(OUT_DIR)/variant.txt
 
 $(BUILD_DIR)/%.hex: $(BUILD_DIR)/%.elf | $(BUILD_DIR)
 	$(HEX) $< $@
@@ -191,7 +236,7 @@ $(BUILD_DIR):
 # clean up
 #######################################
 clean:
-	-rm -fR $(BUILD_DIR)
+	-rm -fR $(OUT_DIR)
 
 #######################################
 # dependencies

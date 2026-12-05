@@ -1,0 +1,14 @@
+name: '7.2.3 starvation: cmd (prio 5) busy-waits 3 s'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 2000ms
+  - write-serial: "STARVE 3000\n"
+  - delay: 4000ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'

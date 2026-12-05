@@ -1,13 +1,14 @@
 #!/bin/sh
 # Звіт про пам'ять прошивки (ЛР3, п. 5.4). Запуск у Docker-образі після збірки:
-#   scripts/dev.ps1 mem      або      make mem
-# Результат: docs/metrics/memory.md
+#   sh tools/mem_report.sh [варіант]       (варіант: freertos або superloop, ЛР4)
+# Результат: docs/metrics/lab4/memory_<варіант>.md
 set -e
-B=firmware/build
-OUT=docs/metrics/memory.md
-mkdir -p docs/metrics
+V=${1:-freertos}
+B=firmware/build/$V
+OUT=docs/metrics/lab4/memory_$V.md
+mkdir -p docs/metrics/lab4
 {
-  echo "# Пам'ять прошивки (збірка $(cat $B/version.c 2>/dev/null | sed 's/.*= "\(.*\)";/\1/'))"
+  echo "# Пам'ять прошивки, варіант $V (збірка $(cat $B/version.c 2>/dev/null | sed 's/.*= "\(.*\)";/\1/'))"
   echo
   echo "STM32C031C6: flash 32 КБ, RAM 12 КБ. Згенеровано tools/mem_report.sh."
   echo

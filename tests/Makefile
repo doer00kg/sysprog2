@@ -27,7 +27,7 @@ $(BUILD)/test_debounce: test_debounce.c $(SRC_APP)/debounce.c | $(BUILD)
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 
 $(BUILD)/test_app: test_app.c fakes/fake_i2c.c fakes/fake_platform.c \
-                   $(SRC_APP)/app.c $(SRC_APP)/motion.c $(SRC_APP)/debounce.c $(SRC_DEV)/mpu6050.c \
+                   $(SRC_APP)/app.c $(SRC_APP)/app_loop.c $(SRC_APP)/motion.c $(SRC_APP)/debounce.c $(SRC_DEV)/mpu6050.c \
                    $(APP_LR3) | $(BUILD)
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 

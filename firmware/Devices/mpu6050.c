@@ -76,6 +76,17 @@ mpu6050_status_t mpu6050_init(mpu6050_t *dev, const i2c_bus_t *bus, uint8_t addr
     dev->retries = 0;
 
     st = mpu6050_read_who_am_i(dev, &id);
+    dev->first_id = id;
+    /* ЛР4: у Wokwi з драйвером I2C на регістрах перше читання після старту повертало не 0x68,
+     * а наступне - правильне значення. Неправильний ідентифікатор теж повторюємо. */
+    {
+        unsigned attempt;
+        for (attempt = 0; st == MPU6050_OK && id != MPU6050_WHO_AM_I_VALUE &&
+                          attempt < MPU6050_BUS_RETRIES; attempt++) {
+            dev->retries++;
+            st = mpu6050_read_who_am_i(dev, &id);
+        }
+    }
     if (st != MPU6050_OK) {
         dev->fail_step = MPU6050_STEP_WHO_AM_I;
         return st;

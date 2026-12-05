@@ -40,14 +40,26 @@
 #define BOARD_PROBE2_PIN            GPIO_PIN_5   /* вивід UART */
 #define BOARD_PROBE3_PIN            GPIO_PIN_10  /* АЦП */
 
-/* ЛР3: пріоритети переривань (Cortex-M0+: 0 - найвищий, 3 - найнижчий).
- * EXTI кнопки = 0 (задав CubeMX), прийом UART = 1, SysTick = 3 (TICK_INT_PRIORITY). */
-#define BOARD_UART_RX_IRQ_PRIO      1U
+/* Пріоритети переривань (Cortex-M0+: 0 - найвищий, 3 - найнижчий).
+ * ЛР4: часова база TIM14 = 0, EXTI кнопки = 1, прийом UART = 2; SysTick і PendSV = 3
+ * (у варіанті FreeRTOS їх налаштовує порт ядра). */
+#define BOARD_TIMEBASE_IRQ_PRIO     0U
+#define BOARD_BTN_IRQ_PRIO          1U
+#define BOARD_UART_RX_IRQ_PRIO      2U
 
 /* ЛР3: кільцевий буфер прийому UART, байт */
 #define BOARD_UART_RX_RING          128U
 
 /* ЛР3: блокування дребезгу в перериванні кнопки для підрахунку натискань, мс */
 #define BOARD_BTN_LOCKOUT_MS        30U
+
+/* ЛР4: налаштування піна без HAL_GPIO_Init (економія flash). mode - значення поля MODER. */
+#define PLATFORM_GPIO_IN      0U
+#define PLATFORM_GPIO_OUT     1U
+#define PLATFORM_GPIO_AF      2U
+#define PLATFORM_GPIO_ANALOG  3U
+#define PLATFORM_GPIO_AF_OD   0x12U  /* альтернативна функція, відкритий стік (I2C) */
+#define PLATFORM_PULL_UP      1U
+void platform_gpio_config(GPIO_TypeDef *port, uint32_t pin, uint32_t mode, uint32_t af, uint32_t pull);
 
 #endif /* BOARD_H */

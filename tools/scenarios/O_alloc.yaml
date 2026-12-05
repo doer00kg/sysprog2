@@ -1,0 +1,23 @@
+name: '7.2.5 OS heap exhaustion at run time (heap_1)'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - delay: 500ms
+  - write-serial: "HEAP\n"
+  - delay: 200ms
+  - write-serial: "ALLOC 128\n"
+  - delay: 200ms
+  - write-serial: "ALLOC 128\n"
+  - delay: 200ms
+  - write-serial: "ALLOC 128\n"
+  - delay: 200ms
+  - write-serial: "ALLOC 128\n"
+  - delay: 200ms
+  - write-serial: "ALLOC 128\n"
+  - delay: 200ms
+  - write-serial: "ALLOC 128\n"
+  - delay: 200ms
+  - write-serial: "HEAP\n"
+  - delay: 200ms
+  - delay: 1000ms

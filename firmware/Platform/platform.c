@@ -7,36 +7,115 @@
 #include "board.h"
 #include <stddef.h>
 
-extern I2C_HandleTypeDef hi2c1; /* створюється кодом CubeMX у Core/Src/main.c */
-
-static ADC_HandleTypeDef hadc1;
-static TIM_HandleTypeDef htim3;
 static i2c_bus_t s_bus;
 static uint32_t s_i2c_last_error;
 static uint32_t s_busy_recoveries;
 static int s_button_idle_level;
+static int s_fault;
 
-/* ---- I2C ------------------------------------------------------------- */
+/* ---- I2C1 (PB8 SCL, PB9 SDA), 100 кГц, опитування ------------------------------------
+ * ЛР4: власний драйвер на регістрах замість HAL I2C (~2 КБ flash). Логіка та сама, що в HAL:
+ * обмін з AUTOEND (START, адреса, NBYTES байтів, STOP), очікування прапорців з тайм-аутом
+ * BOARD_I2C_TIMEOUT_MS, при NACK - помилка AF. Коди помилок ті самі, що HAL_I2C_ERROR_*. */
+#define I2C_ERR_BERR     0x01U   /* HAL_I2C_ERROR_BERR: передчасний STOP або помилка шини */
+#define I2C_ERR_AF       0x04U   /* HAL_I2C_ERROR_AF: NACK */
+#define I2C_ERR_TIMEOUT  0x20U   /* HAL_I2C_ERROR_TIMEOUT */
+#define I2C_TIMING       0x20303E5DU /* 100 кГц при PCLK 48 МГц (значення CubeMX) */
 
-/* Якщо прапорець BUSY лишився встановленим (після збою або, як спостерігається у Wokwi,
- * навіть після успішної транзакції), HAL чекає на його скидання до тайм-ауту і повертає
- * помилку. Перезапуск периферії I2C1 (DeInit/Init) скидає її автомат. Викликається і
- * перед транзакцією, щоб не чекати марно, і після збою. */
-static void i2c_recover_if_busy(I2C_HandleTypeDef *h)
+void platform_i2c_init(void)
 {
-    if (__HAL_I2C_GET_FLAG(h, I2C_FLAG_BUSY)) {
-        s_busy_recoveries++;
-        (void)HAL_I2C_DeInit(h);
-        (void)HAL_I2C_Init(h);
-        (void)HAL_I2CEx_ConfigAnalogFilter(h, I2C_ANALOGFILTER_ENABLE);
-        (void)HAL_I2CEx_ConfigDigitalFilter(h, 0);
+    RCC->IOPENR |= RCC_IOPENR_GPIOBEN;
+    platform_gpio_config(GPIOB, GPIO_PIN_8, PLATFORM_GPIO_AF_OD, 6U, 0U);
+    platform_gpio_config(GPIOB, GPIO_PIN_9, PLATFORM_GPIO_AF_OD, 6U, 0U);
+    RCC->APBENR1 |= RCC_APBENR1_I2C1EN; /* джерело тактування після скидання - PCLK */
+    I2C1->CR1 = 0;
+    I2C1->TIMINGR = I2C_TIMING;
+    I2C1->CR1 = I2C_CR1_PE;             /* аналоговий фільтр увімкнений, цифровий вимкнений */
+}
+
+/* Скидання автомата I2C (PE = 0 щонайменше 3 такти APB). У Wokwi прапорець BUSY зрідка
+ * лишається встановленим і після успішного обміну (див. журнал ЛР2/ЛР3). */
+static void i2c_reset(void)
+{
+    volatile int d;
+    I2C1->CR1 &= ~I2C_CR1_PE;
+    for (d = 0; d < 4; d++) {
+    }
+    I2C1->CR1 |= I2C_CR1_PE;
+}
+
+/* Чекати, доки в ISR з'явиться будь-який біт з mask. NACK завершує очікування помилкою. */
+static int i2c_wait(uint32_t mask, uint32_t t0)
+{
+    for (;;) {
+        uint32_t isr = I2C1->ISR;
+        if ((isr & mask) != 0U) {
+            return 0;
+        }
+        if ((mask & I2C_ISR_STOPF) == 0U) {
+            /* Обмін завершився раніше, ніж прийшов потрібний байт: NACK або STOP/помилка шини.
+             * HAL робить так само (I2C_IsErrorOccurred і перевірка STOPF в очікуванні RXNE);
+             * без цього очікування тривало до тайм-ауту 50 мс (журнал ЛР4, проблема 11). */
+            if ((isr & I2C_ISR_NACKF) != 0U) {
+                s_i2c_last_error = I2C_ERR_AF;
+                return -1;
+            }
+            if ((isr & (I2C_ISR_STOPF | I2C_ISR_BERR | I2C_ISR_ARLO)) != 0U) {
+                s_i2c_last_error = I2C_ERR_BERR;
+                return -1;
+            }
+        }
+        if ((HAL_GetTick() - t0) >= BOARD_I2C_TIMEOUT_MS) {
+            s_i2c_last_error = I2C_ERR_TIMEOUT;
+            return -1;
+        }
     }
 }
 
-static int s_fault;
+static int i2c_xfer(uint8_t addr7, uint8_t *data, uint16_t len, int rd)
+{
+    uint32_t t0 = HAL_GetTick();
+    uint16_t i;
+    int err = 0;
+
+    if ((I2C1->ISR & I2C_ISR_BUSY) != 0U) {
+        s_busy_recoveries++;
+        i2c_reset();
+    }
+    I2C1->ICR = I2C_ICR_NACKCF | I2C_ICR_STOPCF | I2C_ICR_BERRCF | I2C_ICR_ARLOCF;
+    I2C1->CR2 = ((uint32_t)addr7 << 1) | ((uint32_t)len << I2C_CR2_NBYTES_Pos) | I2C_CR2_AUTOEND |
+                (rd ? I2C_CR2_RD_WRN : 0U) | I2C_CR2_START;
+    for (i = 0; i < len && err == 0; i++) {
+        if (rd) {
+            err = i2c_wait(I2C_ISR_RXNE, t0);
+            if (err == 0) {
+                data[i] = (uint8_t)I2C1->RXDR;
+            }
+        } else {
+            err = i2c_wait(I2C_ISR_TXIS, t0);
+            if (err == 0) {
+                I2C1->TXDR = data[i];
+            }
+        }
+    }
+    /* Після NACK апаратура сама формує STOP (AUTOEND); чекаємо його і в разі помилки. */
+    if (i2c_wait(I2C_ISR_STOPF, t0) != 0 && err == 0) {
+        err = -1;
+    }
+    if (err == 0 && (I2C1->ISR & I2C_ISR_NACKF) != 0U) {
+        s_i2c_last_error = I2C_ERR_AF;
+        err = -1;
+    }
+    I2C1->ICR = I2C_ICR_NACKCF | I2C_ICR_STOPCF | I2C_ICR_BERRCF | I2C_ICR_ARLOCF;
+    I2C1->CR2 = 0;
+    if (err != 0) {
+        i2c_reset();
+    }
+    return err;
+}
 
 /* ЛР3: емуляція відмови. NACK - звертаємось до сусідньої адреси, якої на шині немає;
- * TIMEOUT - відтворюємо поведінку HAL при «зависанні» шини: чекаємо повний тайм-аут. */
+ * TIMEOUT - відтворюємо «зависання» шини: чекаємо повний тайм-аут. */
 static int fault_apply(uint8_t *addr7)
 {
     if (s_fault == PLATFORM_FAULT_NACK) {
@@ -45,7 +124,7 @@ static int fault_apply(uint8_t *addr7)
         uint32_t t0 = HAL_GetTick();
         while ((HAL_GetTick() - t0) < BOARD_I2C_TIMEOUT_MS) {
         }
-        s_i2c_last_error = HAL_I2C_ERROR_TIMEOUT;
+        s_i2c_last_error = I2C_ERR_TIMEOUT;
         return -1;
     }
     return 0;
@@ -63,142 +142,125 @@ int platform_i2c_fault(void)
 
 static int bus_write(void *ctx, uint8_t addr7, const uint8_t *data, uint16_t len)
 {
-    I2C_HandleTypeDef *h = (I2C_HandleTypeDef *)ctx;
-    HAL_StatusTypeDef r;
+    (void)ctx;
     if (fault_apply(&addr7) != 0) {
         return -1;
     }
-    i2c_recover_if_busy(h);
-    r = HAL_I2C_Master_Transmit(h, (uint16_t)(addr7 << 1),
-                                                  (uint8_t *)data, len, BOARD_I2C_TIMEOUT_MS);
-    if (r != HAL_OK) {
-        s_i2c_last_error = HAL_I2C_GetError(h);
-        i2c_recover_if_busy(h);
-        return -1;
-    }
-    return 0;
+    return i2c_xfer(addr7, (uint8_t *)data, len, 0);
 }
 
 static int bus_read(void *ctx, uint8_t addr7, uint8_t *data, uint16_t len)
 {
-    I2C_HandleTypeDef *h = (I2C_HandleTypeDef *)ctx;
-    HAL_StatusTypeDef r;
+    (void)ctx;
     if (fault_apply(&addr7) != 0) {
         return -1;
     }
-    i2c_recover_if_busy(h);
-    r = HAL_I2C_Master_Receive(h, (uint16_t)(addr7 << 1),
-                                                 data, len, BOARD_I2C_TIMEOUT_MS);
-    if (r != HAL_OK) {
-        s_i2c_last_error = HAL_I2C_GetError(h);
-        i2c_recover_if_busy(h);
-        return -1;
-    }
-    return 0;
+    return i2c_xfer(addr7, data, len, 1);
 }
 
 const i2c_bus_t *platform_i2c_bus(void)
 {
     s_bus.write = bus_write;
     s_bus.read = bus_read;
-    s_bus.ctx = &hi2c1;
+    s_bus.ctx = 0;
     return &s_bus;
 }
 
 int platform_i2c_probe(uint8_t addr7)
 {
-    return HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(addr7 << 1), 1, 5) == HAL_OK;
+    return i2c_xfer(addr7, 0, 0, 0) == 0;
+}
+
+/* ---- Мінімальні драйвери на регістрах ----------------------------------------------------
+ * ЛР4: HAL ADC, TIM, UART і RCC займали ~6 КБ flash із 32 КБ; без цього місця FreeRTOS не
+ * вміщується. Тут лише те, що потрібно продукту: ті самі налаштування, що робив HAL.  */
+
+void platform_gpio_config(GPIO_TypeDef *port, uint32_t pin, uint32_t mode, uint32_t af, uint32_t pull)
+{
+    uint32_t n = 0;
+    while (((pin >> n) & 1U) == 0U) {
+        n++;
+    }
+    if (mode == PLATFORM_GPIO_AF || mode == PLATFORM_GPIO_AF_OD) {
+        volatile uint32_t *afr = &port->AFR[n >> 3];
+        uint32_t sh = (n & 7U) * 4U;
+        *afr = (*afr & ~(0xFUL << sh)) | (af << sh);
+    }
+    if (mode == PLATFORM_GPIO_AF_OD) {
+        port->OTYPER |= pin;
+        mode = PLATFORM_GPIO_AF;
+    } else {
+        port->OTYPER &= ~pin;
+    }
+    port->OSPEEDR |= (3UL << (n * 2U));
+    port->PUPDR = (port->PUPDR & ~(3UL << (n * 2U))) | (pull << (n * 2U));
+    port->MODER = (port->MODER & ~(3UL << (n * 2U))) | (mode << (n * 2U));
+}
+
+/* Час очікування в циклах з обмеженням, щоб збій периферії (або симулятора) не завісив МК. */
+static int wait_set(volatile uint32_t *reg, uint32_t mask)
+{
+    uint32_t n = 100000U;
+    while ((*reg & mask) == 0U) {
+        if (--n == 0U) {
+            return -1;
+        }
+    }
+    return 0;
 }
 
 /* ---- ADC1 IN0 (PA0) --------------------------------------------------- */
 
 static int adc_init(void)
 {
-    GPIO_InitTypeDef gpio = {0};
-    ADC_ChannelConfTypeDef ch = {0};
+    volatile uint32_t d;
 
-    __HAL_RCC_ADC_CLK_ENABLE();
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    gpio.Pin = BOARD_POT_PIN;
-    gpio.Mode = GPIO_MODE_ANALOG;
-    gpio.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(BOARD_POT_PORT, &gpio);
+    RCC->IOPENR |= RCC_IOPENR_GPIOAEN;
+    RCC->APBENR2 |= RCC_APBENR2_ADCEN;
+    platform_gpio_config(BOARD_POT_PORT, BOARD_POT_PIN, PLATFORM_GPIO_ANALOG, 0, 0);
 
-    hadc1.Instance = ADC1;
-    hadc1.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV2;
-    hadc1.Init.Resolution = ADC_RESOLUTION_12B;
-    hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
-    hadc1.Init.ScanConvMode = ADC_SCAN_SEQ_FIXED;
-    hadc1.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
-    hadc1.Init.LowPowerAutoWait = DISABLE;
-    hadc1.Init.LowPowerAutoPowerOff = DISABLE;
-    hadc1.Init.ContinuousConvMode = DISABLE;
-    hadc1.Init.NbrOfConversion = 1;
-    hadc1.Init.DiscontinuousConvMode = DISABLE;
-    hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-    hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
-    hadc1.Init.DMAContinuousRequests = DISABLE;
-    hadc1.Init.Overrun = ADC_OVR_DATA_PRESERVED;
-    hadc1.Init.SamplingTimeCommon1 = ADC_SAMPLETIME_12CYCLES_5;
-    hadc1.Init.SamplingTimeCommon2 = ADC_SAMPLETIME_12CYCLES_5;
-    hadc1.Init.OversamplingMode = DISABLE;
-    hadc1.Init.TriggerFrequencyMode = ADC_TRIGGER_FREQ_HIGH;
-    if (HAL_ADC_Init(&hadc1) != HAL_OK) {
-        return -1;
+    ADC1->CFGR2 = ADC_CFGR2_CKMODE_0;          /* тактування PCLK/2, як ADC_CLOCK_SYNC_PCLK_DIV2 */
+    ADC1->CR = ADC_CR_ADVREGEN;                /* регулятор: tADCVREG_STUP = 20 мкс */
+    for (d = 0; d < 400U; d++) {
     }
-
-    ch.Channel = ADC_CHANNEL_0;
-    ch.Rank = ADC_REGULAR_RANK_1;
-    ch.SamplingTime = ADC_SAMPLINGTIME_COMMON_1;
-    return (HAL_ADC_ConfigChannel(&hadc1, &ch) == HAL_OK) ? 0 : -1;
+    ADC1->CFGR1 = 0;                           /* 12 біт, праве вирівнювання, одиночне, програмний старт */
+    ADC1->SMPR = ADC_SMPR_SMP1_1 | ADC_SMPR_SMP1_0; /* 12,5 такту */
+    ADC1->ISR = ADC_ISR_CCRDY;
+    ADC1->CHSELR = ADC_CHSELR_CHSEL0;          /* канал 0 = PA0 */
+    (void)wait_set(&ADC1->ISR, ADC_ISR_CCRDY);
+    ADC1->ISR = ADC_ISR_ADRDY;
+    ADC1->CR |= ADC_CR_ADEN;
+    return wait_set(&ADC1->ISR, ADC_ISR_ADRDY);
 }
 
 uint16_t platform_adc_read(void)
 {
-    uint16_t v = 0;
-    if (HAL_ADC_Start(&hadc1) == HAL_OK) {
-        if (HAL_ADC_PollForConversion(&hadc1, 20) == HAL_OK) {
-            v = (uint16_t)HAL_ADC_GetValue(&hadc1);
-        }
-        (void)HAL_ADC_Stop(&hadc1);
+    ADC1->ISR = ADC_ISR_EOC | ADC_ISR_EOS | ADC_ISR_OVR;
+    ADC1->CR |= ADC_CR_ADSTART;
+    if (wait_set(&ADC1->ISR, ADC_ISR_EOC) != 0) {
+        return 0;
     }
-    return v;
+    return (uint16_t)ADC1->DR;
 }
 
 /* ---- TIM3 CH1 (PA6): PWM для серво ------------------------------------ */
 
 static int pwm_init(void)
 {
-    GPIO_InitTypeDef gpio = {0};
-    TIM_OC_InitTypeDef oc = {0};
+    RCC->IOPENR |= RCC_IOPENR_GPIOAEN;
+    RCC->APBENR1 |= RCC_APBENR1_TIM3EN;
+    platform_gpio_config(BOARD_SERVO_PORT, BOARD_SERVO_PIN, PLATFORM_GPIO_AF, BOARD_SERVO_AF, 0);
 
-    __HAL_RCC_TIM3_CLK_ENABLE();
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    gpio.Pin = BOARD_SERVO_PIN;
-    gpio.Mode = GPIO_MODE_AF_PP;
-    gpio.Pull = GPIO_NOPULL;
-    gpio.Speed = GPIO_SPEED_FREQ_LOW;
-    gpio.Alternate = BOARD_SERVO_AF;
-    HAL_GPIO_Init(BOARD_SERVO_PORT, &gpio);
-
-    htim3.Instance = TIM3;
-    htim3.Init.Prescaler = BOARD_SERVO_TIM_PRESCALER;
-    htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-    htim3.Init.Period = BOARD_SERVO_TIM_PERIOD;
-    htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-    htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-    if (HAL_TIM_PWM_Init(&htim3) != HAL_OK) {
-        return -1;
-    }
-
-    oc.OCMode = TIM_OCMODE_PWM1;
-    oc.Pulse = 1500;
-    oc.OCPolarity = TIM_OCPOLARITY_HIGH;
-    oc.OCFastMode = TIM_OCFAST_DISABLE;
-    if (HAL_TIM_PWM_ConfigChannel(&htim3, &oc, TIM_CHANNEL_1) != HAL_OK) {
-        return -1;
-    }
-    return (HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1) == HAL_OK) ? 0 : -1;
+    TIM3->CR1 = 0;
+    TIM3->PSC = BOARD_SERVO_TIM_PRESCALER;      /* тік 1 мкс */
+    TIM3->ARR = BOARD_SERVO_TIM_PERIOD;         /* 20 мс */
+    TIM3->CCR1 = 1500U;
+    /* PWM1 з preload регістра порівняння (OC1PE): нове значення діє з наступного періоду */
+    TIM3->CCMR1 = TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1 | TIM_CCMR1_OC1PE;
+    TIM3->CCER = TIM_CCER_CC1E;
+    TIM3->EGR = TIM_EGR_UG;
+    TIM3->CR1 = TIM_CR1_CEN;
+    return 0;
 }
 
 void platform_servo_set_us(uint16_t us)
@@ -209,21 +271,77 @@ void platform_servo_set_us(uint16_t us)
     if (us > 2500U) {
         us = 2500U;
     }
-    __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, us); /* тік = 1 мкс */
+    TIM3->CCR1 = us; /* тік = 1 мкс */
 }
 
 uint32_t platform_servo_update_wait_us(void)
 {
-    /* Регістр порівняння має preload (OC1PE, ставить HAL_TIM_PWM_ConfigChannel):
-     * нове значення діє з наступної події оновлення, тобто з початку наступного періоду. */
-    return (BOARD_SERVO_TIM_PERIOD + 1U) - __HAL_TIM_GET_COUNTER(&htim3);
+    /* Регістр порівняння має preload (OC1PE): нове значення ширини діє з наступної події
+     * оновлення, тобто з початку наступного періоду. */
+    return (BOARD_SERVO_TIM_PERIOD + 1U) - TIM3->CNT;
+}
+
+/* ---- USART2: 115200 8N1 (PA2 TX, PA3 RX) ------------------------------ */
+
+void platform_uart_init(void)
+{
+    RCC->IOPENR |= RCC_IOPENR_GPIOAEN;
+    RCC->APBENR1 |= RCC_APBENR1_USART2EN;
+    platform_gpio_config(GPIOA, GPIO_PIN_2, PLATFORM_GPIO_AF, 1U, 0);
+    platform_gpio_config(GPIOA, GPIO_PIN_3, PLATFORM_GPIO_AF, 1U, 0);
+    USART2->CR1 = 0;
+    USART2->BRR = (SystemCoreClock + 115200U / 2U) / 115200U;
+    USART2->CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_UE;
+}
+
+/* ---- Тактування: HSI 48 МГц без дільника ------------------------------ */
+
+void platform_clock_init(void)
+{
+    /* Після скидання HSISYS = HSI48 / 4 = 12 МГц. Для 48 МГц flash потрібна 1 затримка. */
+    FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | FLASH_ACR_LATENCY_0;
+    while ((FLASH->ACR & FLASH_ACR_LATENCY) != FLASH_ACR_LATENCY_0) {
+    }
+    RCC->CR &= ~RCC_CR_HSIDIV;
+    (void)wait_set(&RCC->CR, RCC_CR_HSIRDY);
+    SystemCoreClockUpdate();
+    (void)HAL_InitTick(TICK_INT_PRIORITY);
+}
+
+/* ---- Часова база HAL на TIM14 ------------------------------------------
+ * ЛР4: SysTick забирає FreeRTOS, тому HAL_GetTick() і лічильник тактів для вимірювань
+ * переведено на TIM14 в обох варіантах прошивки (super loop і FreeRTOS), щоб вимірювальний
+ * код був однаковий. TIM14 рахує такти ядра 0 ... 47999 і раз на 1 мс викликає HAL_IncTick().
+ * Пріоритет 0 (найвищий): переривання часу витісняє всі інші, тому uwTick завжди актуальний,
+ * крім ділянок із забороненими перериваннями (див. time_parts). */
+HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
+{
+    (void)TickPriority;
+    RCC->APBENR2 |= RCC_APBENR2_TIM14EN;
+    TIM14->CR1 = 0;
+    TIM14->PSC = 0;
+    TIM14->ARR = (SystemCoreClock / 1000U) - 1U;
+    TIM14->EGR = TIM_EGR_UG;
+    TIM14->SR = 0;
+    TIM14->DIER = TIM_DIER_UIE;
+    NVIC_SetPriority(TIM14_IRQn, BOARD_TIMEBASE_IRQ_PRIO);
+    NVIC_EnableIRQ(TIM14_IRQn);
+    TIM14->CR1 = TIM_CR1_CEN;
+    uwTickPrio = BOARD_TIMEBASE_IRQ_PRIO;
+    return HAL_OK;
+}
+
+void TIM14_IRQHandler(void)
+{
+    TIM14->SR = ~TIM_SR_UIF;
+    HAL_IncTick();
 }
 
 /* ---- Кнопка, LED, час ------------------------------------------------- */
 
 int platform_button_level(void)
 {
-    return HAL_GPIO_ReadPin(User_Button_GPIO_Port, User_Button_Pin) == GPIO_PIN_SET;
+    return (User_Button_GPIO_Port->IDR & User_Button_Pin) != 0U;
 }
 
 int platform_button_pressed(void)
@@ -244,7 +362,7 @@ uint32_t platform_i2c_busy_recoveries(void)
 
 void platform_led_toggle(void)
 {
-    HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
+    Led_GPIO_Port->ODR ^= Led_Pin;
 }
 
 uint32_t platform_millis(void)
@@ -254,54 +372,42 @@ uint32_t platform_millis(void)
 
 /* ======================= ЛР3: час, UART, EXTI, службові піни, пам'ять ======================= */
 
-/* ---- Лічильник тактів на SysTick --------------------------------------------------------
- * SysTick лічить униз від LOAD (47999) до 0 і перезавантажується раз на 1 мс; обробник
- * переривання збільшує uwTick. Час = uwTick * (LOAD + 1) + (LOAD - VAL).
- * Гонка: якщо SysTick уже перезавантажився, а переривання ще не оброблене (ми всередині
- * обробника з вищим пріоритетом або переривання заборонені), uwTick відстає на 1 мс.
- * Це видно за прапорцем PENDSTSET: тоді беремо VAL заново і додаємо одну мілісекунду. */
+/* ---- Лічильник тактів на TIM14 --------------------------------------------------------
+ * TIM14 лічить угору 0 ... 47999 і перезапускається раз на 1 мс; обробник збільшує uwTick.
+ * Час (такти) = uwTick * (ARR + 1) + CNT. 32 біти переповнюються раз на ~89,5 с.
+ * ЛР3 використовувала SysTick; у ЛР4 SysTick належить FreeRTOS (див. HAL_InitTick вище). */
 static volatile uint32_t s_last_cycles; /* останнє видане значення, для захисту в ISR */
 
 static void time_parts(uint32_t *ms, uint32_t *sub)
 {
     uint32_t m;
-    uint32_t v;
     uint32_t c;
-    uint32_t tick = SysTick->LOAD + 1U;
+    uint32_t tick = TIM14->ARR + 1U;
 
-    if (__get_IPSR() == 0U && __get_PRIMASK() == 0U) {
-        /* Звичайний контекст: SysTick може перервати нас у будь-який момент. Якщо між
-         * читанням uwTick і VAL стався перезапуск, обробник уже збільшив uwTick - повторюємо.
-         * (Перша версія покладалась лише на PENDSTSET; у Wokwi лічильник зрідка йшов назад
-         * на 1 мс, і різниця «кінець - початок» ставала ~89 с. Див. журнал проблем.) */
+    if (__get_PRIMASK() == 0U) {
+        /* Переривання дозволені: TIM14 (найвищий пріоритет) обробляється одразу після
+         * перезапуску, тож якщо між читаннями uwTick і CNT він стався, uwTick уже інший. */
         do {
             m = uwTick;
-            v = SysTick->VAL;
+            c = TIM14->CNT;
         } while (m != uwTick);
     } else {
-        /* Обробник переривання з вищим пріоритетом або заборонені переривання: SysTick
-         * не може виконатись, тож перезапуск видно лише за прапорцем PENDSTSET. */
-        uint32_t primask = __get_PRIMASK();
-        __disable_irq();
+        /* Переривання заборонені (критична секція FreeRTOS, PendSV, SysTick): перезапуск
+         * видно лише за прапорцем UIF, який скидає обробник TIM14. */
         m = uwTick;
-        v = SysTick->VAL;
-        if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) != 0U) {
-            v = SysTick->VAL;
+        c = TIM14->CNT;
+        if ((TIM14->SR & TIM_SR_UIF) != 0U) {
+            c = TIM14->CNT;
             m++;
         }
-        __set_PRIMASK(primask);
-        /* У Wokwi PENDSTSET не встановлюється, а серія переривань (дребезг кнопки - до 190
-         * фронтів за 2 мс) не дає SysTick виконатись: uwTick відстає, і час «стрибає» назад.
-         * Час не може зменшуватись, тож додаємо пропущені мілісекунди. */
-        c = m * tick + (SysTick->LOAD - v);
-        while ((int32_t)(c - s_last_cycles) < 0) {
+        /* Час не може зменшуватись (захист, як у ЛР3). */
+        while ((int32_t)((m * tick + c) - s_last_cycles) < 0) {
             m++;
-            c += tick;
         }
     }
     *ms = m;
-    *sub = SysTick->LOAD - v;
-    s_last_cycles = m * tick + *sub;
+    *sub = c;
+    s_last_cycles = m * tick + c;
 }
 
 uint32_t platform_cycles(void)
@@ -309,7 +415,7 @@ uint32_t platform_cycles(void)
     uint32_t ms;
     uint32_t sub;
     time_parts(&ms, &sub);
-    return ms * (SysTick->LOAD + 1U) + sub;
+    return ms * (TIM14->ARR + 1U) + sub;
 }
 
 uint32_t platform_cycles_per_us(void)
@@ -341,8 +447,8 @@ static volatile uint8_t  s_mark_pending;
 static void uart_rx_init(void)
 {
     USART2->CR1 |= USART_CR1_RXNEIE_RXFNEIE;
-    HAL_NVIC_SetPriority(USART2_IRQn, BOARD_UART_RX_IRQ_PRIO, 0);
-    HAL_NVIC_EnableIRQ(USART2_IRQn);
+    NVIC_SetPriority(USART2_IRQn, BOARD_UART_RX_IRQ_PRIO);
+    NVIC_EnableIRQ(USART2_IRQn);
 }
 
 /* Один виробник (переривання) і один споживач (цикл): кожен індекс пише лише одна сторона,
@@ -388,6 +494,7 @@ void USART2_IRQHandler(void)
                 s_eol_t[s_eol_head] = platform_cycles();
                 s_eol_head = n;
             }
+            platform_uart_line_hook();
         }
     }
 }
@@ -464,6 +571,19 @@ static void button_edge(void)
         s_btn_bursts++;
         s_btn_t_burst = t;
         s_btn_pending = 1U;
+        platform_button_hook();
+    }
+}
+
+__attribute__((weak)) void platform_button_hook(void) {}
+__attribute__((weak)) void platform_uart_line_hook(void) {}
+
+void platform_uart_puts_raw(const char *s)
+{
+    while (*s != '\0') {
+        while ((USART2->ISR & USART_ISR_TXE_TXFNF) == 0U) {
+        }
+        USART2->TDR = (uint8_t)*s++;
     }
 }
 
@@ -495,6 +615,8 @@ int platform_button_take_press(uint32_t *t_cycles)
 }
 
 uint32_t platform_button_presses(void) { return (s_btn_bursts + 1U) / 2U; }
+uint32_t platform_button_bursts(void) { return s_btn_bursts; }
+uint32_t platform_button_burst_time(void) { return s_btn_t_burst; }
 
 /* ---- Службові піни ---------------------------------------------------------------------- */
 static const uint16_t k_probe_pins[4] = {
@@ -503,14 +625,12 @@ static const uint16_t k_probe_pins[4] = {
 
 static void probes_init(void)
 {
-    GPIO_InitTypeDef gpio = {0};
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-    gpio.Pin = BOARD_PROBE0_PIN | BOARD_PROBE1_PIN | BOARD_PROBE2_PIN | BOARD_PROBE3_PIN;
-    gpio.Mode = GPIO_MODE_OUTPUT_PP;
-    gpio.Pull = GPIO_NOPULL;
-    gpio.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(BOARD_PROBE_PORT, &gpio);
-    BOARD_PROBE_PORT->BRR = gpio.Pin;
+    unsigned i;
+    RCC->IOPENR |= RCC_IOPENR_GPIOBEN;
+    BOARD_PROBE_PORT->BRR = BOARD_PROBE0_PIN | BOARD_PROBE1_PIN | BOARD_PROBE2_PIN | BOARD_PROBE3_PIN;
+    for (i = 0; i < 4U; i++) {
+        platform_gpio_config(BOARD_PROBE_PORT, k_probe_pins[i], PLATFORM_GPIO_OUT, 0, 0);
+    }
 }
 
 void platform_probe(unsigned n, int on)
@@ -559,16 +679,21 @@ uint32_t platform_heap_used(void) { return (uint32_t)heap_top() - (uint32_t)&_en
 
 int platform_init(void)
 {
-    GPIO_InitTypeDef gpio = {0};
     int err = 0;
 
-    /* Кнопка B1 читається опитуванням (антидребезг у шарі App).
-     * Кнопка підключається між PC13 і GND (у Wokwi - компонент wokwi-pushbutton), тому
-     * потрібна внутрішня підтяжка; полярність все одно визначаємо за станом у спокої. */
-    gpio.Pin = User_Button_Pin;
-    gpio.Mode = GPIO_MODE_IT_RISING_FALLING; /* ЛР3: обидва фронти - мітка часу в EXTI */
-    gpio.Pull = GPIO_PULLUP;
-    HAL_GPIO_Init(User_Button_GPIO_Port, &gpio);
+    /* Кнопка B1 (PC13) підключається між піном і GND (у Wokwi - wokwi-pushbutton), тому
+     * потрібна внутрішня підтяжка; полярність все одно визначаємо за станом у спокої.
+     * EXTI на обох фронтах (ЛР3): мітка часу натискання в перериванні. */
+    RCC->IOPENR |= RCC_IOPENR_GPIOCEN;
+    platform_gpio_config(User_Button_GPIO_Port, User_Button_Pin, PLATFORM_GPIO_IN, 0, PLATFORM_PULL_UP);
+    EXTI->EXTICR[3] = (EXTI->EXTICR[3] & ~(0xFFUL << 8)) | (0x02UL << 8); /* лінія 13 <- порт C */
+    EXTI->RTSR1 |= User_Button_Pin;
+    EXTI->FTSR1 |= User_Button_Pin;
+    EXTI->RPR1 = User_Button_Pin;
+    EXTI->FPR1 = User_Button_Pin;
+    EXTI->IMR1 |= User_Button_Pin;
+    NVIC_SetPriority(EXTI4_15_IRQn, BOARD_BTN_IRQ_PRIO);
+    NVIC_EnableIRQ(EXTI4_15_IRQn);
     s_button_idle_level = platform_button_level();
 
     probes_init();

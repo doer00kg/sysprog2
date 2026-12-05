@@ -72,7 +72,7 @@ def stats(xs, unit=1000.0):
 
 def fmt(s, u="мкс"):
     if not s:
-        return "—"
+        return "-"
     return f"n={s['n']}, min {s['min']:.1f}, avg {s['avg']:.1f}, max {s['max']:.1f} {u}"
 
 
@@ -179,25 +179,27 @@ def main():
     fw = fw_stats(log)
     if fw:
         def f(key, field):
-            return fw.get(key, {}).get(field, "—")
+            return fw.get(key, {}).get(field, "-")
         out += ["## Порівняння двох способів", "",
                 "| Метрика | Лічильник прошивки (STATS) | Логічний аналізатор (VCD) |", "|---|---|---|",
                 f"| Час задачі IMU, avg / max | {f('STAT:imu', 'avg_us')} / {f('STAT:imu', 'max_us')} мкс | "
-                + (f"{statistics.mean(widths) / 1e3:.1f} / {max(widths) / 1e3:.1f} мкс |" if widths else "— |"),
+                + (f"{statistics.mean(widths) / 1e3:.1f} / {max(widths) / 1e3:.1f} мкс |" if widths else "- |"),
                 f"| Джитер IMU, max | {f('JIT:imu', 'max_us')} мкс | "
-                + (f"{(max(periods) - 5e6) / 1e3:.1f} мкс |" if periods else "— |"),
+                + (f"{(max(periods) - 5e6) / 1e3:.1f} мкс |" if periods else "- |"),
                 f"| Реакція на кнопку, avg / max | {f('LAT:btn', 'avg_us')} / {f('LAT:btn', 'max_us')} мкс | "
-                + (f"{statistics.mean(lat) / 1e3:.1f} / {max(lat) / 1e3:.1f} мкс |" if lat else "— |"),
+                + (f"{statistics.mean(lat) / 1e3:.1f} / {max(lat) / 1e3:.1f} мкс |" if lat else "- |"),
                 "",
                 "Звідки різниця: прошивка ставить мітку натискання в обробнику EXTI (після затримки входу в "
                 "переривання), а фронт P_REACT піднімається на кілька інструкцій раніше, ніж рахується LAT; "
                 "ширина P_IMU включає виклики platform_probe і перевірку маркера, яких немає в STAT imu "
                 "(і навпаки, STAT imu включає вимір часу). Період у VCD рахується між фронтами, у прошивці - між "
                 "мітками на початку задачі.", ""]
-    dst = ROOT / "docs" / "metrics" / "vcd_vs_fw.md"
+    # ЛР4: результат поруч з логом варіанта (docs/metrics/lab4/<варіант>/vcd_vs_fw.md)
+    dst = (pathlib.Path(log).resolve().parent / "vcd_vs_fw.md") if len(sys.argv) > 2 \
+        else ROOT / "docs" / "metrics" / "vcd_vs_fw.md"
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"Записано {dst.relative_to(ROOT)}")
+    print(f"Записано {dst}")
 
 
 if __name__ == "__main__":

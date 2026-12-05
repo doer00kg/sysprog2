@@ -21,6 +21,13 @@ int platform_init(void);
 
 uint32_t platform_millis(void);
 
+/** ЛР4: тактування 48 МГц і часова база TIM14 (замість HAL RCC); викликати після HAL_Init(). */
+void platform_clock_init(void);
+/** ЛР4: I2C1 100 кГц на регістрах (замість HAL I2C). */
+void platform_i2c_init(void);
+/** ЛР4: USART2 115200 8N1 на регістрах (замість HAL UART). */
+void platform_uart_init(void);
+
 /** I2C-шина до датчиків (для драйверів у шарі Devices). */
 const i2c_bus_t *platform_i2c_bus(void);
 
@@ -45,7 +52,7 @@ int platform_button_pressed(void);
 /** Сирий рівень піна кнопки (0/1), для діагностики. */
 int platform_button_level(void);
 
-/** Код помилки I2C (HAL_I2C_ERROR_*) останньої невдалої транзакції, 0 якщо збоїв не було. */
+/** Код помилки I2C (значення як HAL_I2C_ERROR_*: 0x04 NACK, 0x20 тайм-аут) останньої невдалої транзакції, 0 якщо збоїв не було. */
 uint32_t platform_i2c_last_error(void);
 
 /** Скільки разів довелось примусово скидати I2C через стале прапорець BUSY. */
@@ -84,6 +91,17 @@ uint32_t platform_uart_rx_capacity(void); /**< розмір кільцевого
 int platform_button_take_press(uint32_t *t_cycles);
 /** Кількість натискань, побачених перериванням: пачки фронтів / 2 (натиснули + відпустили). */
 uint32_t platform_button_presses(void);
+/** Кількість пачок фронтів від старту: непарна - натискання, парна - відпускання. */
+uint32_t platform_button_bursts(void);
+/** Такти на початку останньої пачки фронтів (діагностика). */
+uint32_t platform_button_burst_time(void);
+
+/* ---- ЛР4: виклики з переривань для варіанта з ОС (у super loop - порожні) -------------
+ * Викликаються в контексті переривання; реалізація може лише розбудити задачу (FromISR). */
+void platform_button_hook(void);   /**< почалась нова пачка фронтів кнопки */
+void platform_uart_line_hook(void); /**< прийнято кінець рядка або байт-маркер */
+/** Вивести рядок напряму в UART (без блокувань ОС): аварійні повідомлення з хуків. */
+void platform_uart_puts_raw(const char *s);
 
 /* ---- ЛР3: службові піни для логічного аналізатора --------------------------------- */
 #define PLATFORM_PROBE_IMU    0u  /* PB3, аналізатор D5: задача IMU */

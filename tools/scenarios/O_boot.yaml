@@ -1,0 +1,5 @@
+name: 'boot only (heap exhaustion at start: make RTOS_HEAP=...)'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - delay: 3000ms

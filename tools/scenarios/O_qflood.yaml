@@ -1,0 +1,14 @@
+name: '7.2.4 queue exhaustion: 20 events into log queue of 8'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 1000ms
+  - write-serial: "QFLOOD 20\n"
+  - delay: 1500ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'

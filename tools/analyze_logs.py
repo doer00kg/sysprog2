@@ -21,6 +21,16 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOGS = ROOT / "docs" / "metrics" / "logs"
+SCEN = ROOT / "tools" / "scenarios"
+
+
+def scen_presses(name):
+    """Скільки натискань кнопки робить сценарій (з YAML). Лічильник прошивки BTN presses
+    рахує пачки фронтів і може дати +1 від дребезгу, тож втрати рахуємо від сценарію."""
+    f = SCEN / f"{name}.yaml"
+    if not f.exists():
+        return None
+    return len(re.findall(r"part-id: btn\s+control: pressed\s+value: 1", f.read_text(encoding="utf-8")))
 OUT_MD = ROOT / "docs" / "metrics" / "results.md"
 OUT_JSON = ROOT / "docs" / "metrics" / "results.json"
 
@@ -100,7 +110,7 @@ def g(st, kind, name, field):
 
 def fmt_us(v):
     if v is None:
-        return "—"
+        return "-"
     if isinstance(v, str):
         return v
     if v >= 10000:
@@ -130,7 +140,7 @@ def verdict(ok):
 def table(rows, head):
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
-        out.append("| " + " | ".join("—" if c is None else str(c) for c in r) + " |")
+        out.append("| " + " | ".join("-" if c is None else str(c) for c in r) + " |")
     return "\n".join(out)
 
 
@@ -169,17 +179,21 @@ def scenario_detail(r):
 
 
 def main():
+    global OUT_MD, OUT_JSON
     logdir = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else LOGS
+    if len(sys.argv) > 2:   # ЛР4: результати поруч з логами варіанта
+        OUT_MD = pathlib.Path(sys.argv[2]).resolve()
+        OUT_JSON = OUT_MD.with_suffix(".json")
     runs = {p.stem: parse_log(p) for p in sorted(logdir.glob("*.log"))}
     if not runs:
         print(f"Немає логів у {logdir}")
         return 1
-    md = ["# Результати вимірювань ЛР3 (super loop)", "",
+    md = [f"# Результати вимірювань: {logdir.name}", "",
           "Згенеровано `tools/analyze_logs.py` з логів `docs/metrics/logs/`. Усі часові значення отримано "
-          "**в симуляторі Wokwi** (форма B), лічильником тактів прошивки (SysTick + HAL-тік, 48 МГц).", ""]
+          "**в симуляторі Wokwi** (форма B), лічильником тактів прошивки (ЛР3: SysTick + HAL-тік; ЛР4: TIM14 + HAL-тік; 48 МГц).", ""]
     fws = sorted({str(r["fw"]) for r in runs.values()})
     md.append(f"Збірки в логах: {', '.join('`' + f + '`' for f in fws)}"
-              + (" — **увага: різні збірки!**" if len(fws) > 1 else " (одна збірка для всіх сценаріїв)."))
+              + (" - **увага: різні збірки!**" if len(fws) > 1 else " (одна збірка для всіх сценаріїв)."))
     md.append("")
 
     # ---- Зведена таблиця S1/S2/S3 ----
@@ -204,7 +218,7 @@ def main():
         row("Пропущені опитування IMU", lambda s, r: s.get("JIT", {}).get("missed"), req_txt="0 (NFR-01)"),
         row("Опитувань/с, min з [LOG]", lambda s, r: samples_min(r)[0], req_txt="≥ 190 (FR-03)"),
         row("Реакція на кнопку, затримка max", lambda s, r: g(s, "LAT", "btn", "max_us"), req_txt="≤ 50 мс (NFR-02)", is_time=True),
-        row("Натискань: побачено / оброблено", lambda s, r: f"{s.get('BTN', {}).get('presses')} / {s.get('BTN', {}).get('toggles')}",
+        row("Натискань: у сценарії / оброблено", lambda s, r: f"{scen_presses(r['name'])} / {s.get('BTN', {}).get('toggles')}",
             req_txt="без втрат (FR-08)"),
         row("Рух → PWM, затримка max", lambda s, r: g(s, "LAT", "motion", "max_us"), req_txt="< 50 мс (FR-10)", is_time=True),
         row("Команда → відповідь, затримка max", lambda s, r: g(s, "LAT", "cmd", "max_us"), req_txt="≤ 100 мс (NFR-03)", is_time=True),
@@ -231,7 +245,8 @@ def main():
         add("NFR-01", "інтервал IMU, max", fmt_us(gap1), fmt_us(gap3),
             gap3 is not None and gap3 <= REQ["imu_gap_max_us"], gap1 is not None and gap1 <= REQ["imu_gap_max_us"])
         b1, b3 = g(s1, "LAT", "btn", "max_us"), g(s3, "LAT", "btn", "max_us")
-        lost3 = s3.get("BTN", {}).get("presses", 0) - s3.get("BTN", {}).get("toggles", 0)
+        sp3 = scen_presses("S3_worst")
+        lost3 = max(0, (sp3 if sp3 is not None else s3.get("BTN", {}).get("presses", 0)) - s3.get("BTN", {}).get("toggles", 0))
         add("NFR-02 / FR-08", "кнопка: затримка max, втрати", fmt_us(b1), f"{fmt_us(b3)}, втрачено {lost3}",
             b3 is not None and b3 <= REQ["btn_lat_max_us"] and lost3 <= 0, b1 is None or b1 <= REQ["btn_lat_max_us"])
         m1, m3 = g(s1, "LAT", "motion", "max_us"), g(s3, "LAT", "motion", "max_us")
@@ -327,7 +342,7 @@ def main():
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
     OUT_JSON.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Записано {OUT_MD.relative_to(ROOT)} і {OUT_JSON.relative_to(ROOT)} ({len(runs)} логів)")
+    print(f"Записано {OUT_MD} і {OUT_JSON} ({len(runs)} логів)")
     return 0
 
 

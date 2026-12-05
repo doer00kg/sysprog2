@@ -1,6 +1,6 @@
 name: '6.2.5 break point: IMU period and extra work per sample'
 version: 1
-author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
 steps:
   - wait-serial: 'READY'
   - write-serial: "LOG 0\n"

@@ -96,7 +96,7 @@ class Scenario:
         return self.delay(max(0, total_ms - (self.est_ms - self._dump_t0)))
 
     def render(self):
-        head = [f"name: '{self.title}'", "version: 1", "author: 'Motion-Mirror LR3 (tools/gen_scenarios.py)'", "steps:"]
+        head = [f"name: '{self.title}'", "version: 1", "author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'", "steps:"]
         return "\n".join(head + self.steps) + "\n"
 
 
@@ -185,6 +185,9 @@ def f_fault():
     for _ in range(4):
         s.tilt().delay(1500)
     s.stats()
+    # ЛР4: у FreeRTOS при FAULT 2 задача imu займає CPU майже повністю, і STATS друкується
+    # повільно (перший прогін не вклався в тайм-аут). Запас лише для тайм-ауту, сценарій той самий.
+    s.extra_timeout_ms = 90000
     return s
 
 
@@ -230,17 +233,85 @@ def t_long(minutes):
     return s
 
 
+# ---- ЛР4: сценарії, специфічні для ОС (п. 7.2 методички; лише VARIANT=freertos) ----------
+
+def o_inversion():
+    s = Scenario("O_inversion", "7.2.1 priority inversion: bus mutex vs binary semaphore")
+    s.boot().cmd("LOG 0").delay(100)
+    # hk (пріоритет 1) тримає шину I2C 20 мс роботи CPU кожні 100 мс; imu (6) чекає шину;
+    # hog (3) займає CPU 30 мс з паузами 2 мс.
+    for title, cmds in (("base", ["HOLD 0", "HOG 0", "LOCK 0"]),
+                        ("hold", ["HOLD 20", "HOG 0", "LOCK 0"]),
+                        ("mutex", ["HOLD 20", "HOG 30", "LOCK 0"]),
+                        ("sem", ["HOLD 20", "HOG 30", "LOCK 1"])):
+        for c in cmds:
+            s.cmd(c).delay(50)
+        s.cmd(f"PING").delay(100).reset().delay(8000).stats()
+    for c in ("HOG 0", "HOLD 0", "LOCK 0", "LOG 1"):
+        s.cmd(c).delay(50)
+    return s
+
+
+def o_starve():
+    s = Scenario("O_starve", "7.2.3 starvation: cmd (prio 5) busy-waits 3 s")
+    s.boot().reset().delay(2000).cmd("STARVE 3000").delay(4000).stats()
+    return s
+
+
+def o_qflood():
+    s = Scenario("O_qflood", "7.2.4 queue exhaustion: 20 events into log queue of 8")
+    s.boot().reset().delay(1000).cmd("QFLOOD 20").delay(1500).stats()
+    return s
+
+
+def o_csw():
+    s = Scenario("O_csw", "6.5 OS cost: context switch, tick, tasks, stacks, heap")
+    s.boot().reset().delay(5000).cmd("CSW").delay(300).cmd("TASKS").delay(300)
+    s.cmd("STACK").delay(300).cmd("HEAP").delay(200).stats()
+    return s
+
+
+def o_alloc():
+    s = Scenario("O_alloc", "7.2.5 OS heap exhaustion at run time (heap_1)")
+    s.boot().delay(500).cmd("HEAP").delay(200)
+    for _ in range(6):
+        s.cmd("ALLOC 128").delay(200)
+    s.cmd("HEAP").delay(200).delay(1000)
+    return s
+
+
+def o_ovf():
+    s = Scenario("O_ovf", "7.2.2 stack overflow of task cmd (run last: firmware stops)")
+    # Переповнення поступово, кроком 40 байт: перше переповнення мале, тож хук встигає
+    # спрацювати до того, як зіпсовано структури ядра сусідньої задачі. (Перший прогін з
+    # OVF 2000 одразу руйнував TCB задачі imu, і Wokwi зупиняв МК на невирівняному читанні.)
+    s.boot().delay(500).cmd("STACK").delay(300)
+    for n in range(400, 1001, 40):
+        s.cmd(f"OVF {n}").delay(150)
+    s.delay(2000)
+    return s
+
+
+def o_boot():
+    s = Scenario("O_boot", "boot only (heap exhaustion at start: make RTOS_HEAP=...)")
+    # Без очікування READY: при нестачі heap прошивка до READY не доходить.
+    s.delay(3000)
+    return s
+
+
 def main():
     rng = random.Random(SEED)
     OUT.mkdir(exist_ok=True)
     scenarios = [s1_idle(), s2_nominal(rng), s3_worst(rng), l_longop(), e_events(rng),
-                 u_flood(), f_fault(), b_break(), v_capture(), t_long(60)]
+                 u_flood(), f_fault(), b_break(), v_capture(), t_long(60),
+                 o_inversion(), o_starve(), o_qflood(), o_csw(), o_alloc(), o_ovf(), o_boot()]
     manifest = {}
     for s in scenarios:
         (OUT / f"{s.name}.yaml").write_text(s.render(), encoding="utf-8")
         # Тайм-аут у часі симуляції: оцінка * 1,5 + 30 с запасу
+        extra = getattr(s, "extra_timeout_ms", 0)
         manifest[s.name] = {"title": s.title, "est_ms": int(s.est_ms),
-                            "timeout_ms": int(s.est_ms * 1.5) + 30000}
+                            "timeout_ms": int(s.est_ms * 1.5) + 30000 + extra}
         print(f"{s.name:12s} ~{s.est_ms / 1000:7.1f} s  {s.title}")
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
                                        encoding="utf-8")

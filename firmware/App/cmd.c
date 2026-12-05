@@ -39,6 +39,10 @@ static const struct {
     { "BURN", CMD_BURN },   { "FAULT", CMD_FAULT }, { "REC", CMD_REC },
     { "PLAY", CMD_PLAY },   { "STOP", CMD_STOP },   { "DUMP", CMD_DUMP },
     { "PING", CMD_PING },   { "HELP", CMD_HELP },
+    { "TASKS", CMD_TASKS }, { "STACK", CMD_STACK }, { "HEAP", CMD_HEAP },
+    { "HOLD", CMD_HOLD },   { "HOG", CMD_HOG },     { "LOCK", CMD_LOCK },
+    { "STARVE", CMD_STARVE }, { "QFLOOD", CMD_QFLOOD }, { "ALLOC", CMD_ALLOC },
+    { "OVF", CMD_OVF },     { "CSW", CMD_CSW },
 };
 
 cmd_t cmd_parse(const char *line)

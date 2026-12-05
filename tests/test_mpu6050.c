@@ -46,7 +46,9 @@ static void test_init_wrong_id_does_not_wake(void)
     CHECK_EQ(mpu6050_init(&dev, &bus, MPU6050_ADDR_AD0_LOW), MPU6050_ERR_ID);
     /* Чужий чип не чіпаємо: PWR_MGMT_1 лишається без змін, записів не було */
     CHECK_EQ(fake.regs[MPU6050_REG_PWR_MGMT_1], 0x40);
-    CHECK_EQ(fake.log_count, 2);
+    /* ЛР4: неправильний ідентифікатор читається ще раз (2 обміни на читання, 2 читання) */
+    CHECK_EQ(fake.log_count, 4);
+    CHECK_EQ(dev.first_id, 0x70);
 }
 
 static void test_init_nack_wrong_address(void)

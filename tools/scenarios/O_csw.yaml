@@ -1,0 +1,20 @@
+name: '6.5 OS cost: context switch, tick, tasks, stacks, heap'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 5000ms
+  - write-serial: "CSW\n"
+  - delay: 300ms
+  - write-serial: "TASKS\n"
+  - delay: 300ms
+  - write-serial: "STACK\n"
+  - delay: 300ms
+  - write-serial: "HEAP\n"
+  - delay: 200ms
+  - write-serial: "\n"
+  - write-serial: "STATS\n"
+  - wait-serial: 'STATS end'

@@ -1,12 +1,12 @@
 /**
  * @file app.c
- * @brief Motion-Mirror, ЛР3: продукт у моделі super loop з вимірювальним кодом.
+ * @brief Motion-Mirror: логіка продукту і вимірювальний код, спільні для super loop (ЛР3)
+ *        і FreeRTOS (ЛР4).
  *
- * Головний цикл (app_step) по черзі викликає задачі. Кожна задача сама перевіряє, чи
- * настав її час, і повертає 1, якщо виконала роботу. Обгортка run_task вимірює час
- * виконання (лічильник тактів платформи) і рахує завантаження CPU лише за задачами,
- * що працювали. Переривання використовуються тільки там, де без них не обійтись:
- * SysTick (час), прийом UART (кільцевий буфер), EXTI кнопки (мітка часу натискання).
+ * Тут кожна частина продукту ("задача": imu, button, adc, traj, cmd, led, log) - функція,
+ * яка робить свою роботу і повертає 1, якщо працювала. Хто і коли її викликає, вирішує
+ * модель виконання: app_loop.c (super loop) або app_rtos.c (задачі FreeRTOS), див. app_sched.h.
+ * Обгортка app_run_task вимірює час виконання однаково в обох моделях.
  *
  * Лог пишеться цілими числами (key=value), щоб його було просто розбирати скриптом:
  *   _mg - тисячні частки g, _cdeg - соті частки градуса, _us - мікросекунди.
@@ -22,6 +22,7 @@
 #include "metrics.h"
 #include "cmd.h"
 #include "traj.h"
+#include "app_sched.h"
 
 /* Генерується під час збірки (firmware/build/version.c): git-хеш збірки. */
 extern const char g_fw_version[];
@@ -40,14 +41,14 @@ extern const char g_fw_version[];
 #define MOTION_TIMEOUT_MS  3000U  /* маркер без реакції довше - не рахуємо */
 #define DUMP_PER_LINE      10U
 
-/* ---- Задачі та їхні метрики ------------------------------------------------------------- */
-enum { T_BTN, T_IMU, T_ADC, T_TRAJ, T_CMD, T_LED, T_LOG, T_COUNT };
-
-static perf_stat_t s_task[T_COUNT] = {
+/* ---- Частини продукту та їхні метрики ------------------------------------------------------ */
+perf_stat_t g_app_task[T_COUNT] = {
     { .name = "button" }, { .name = "imu" }, { .name = "adc" }, { .name = "traj" },
     { .name = "cmd" },    { .name = "led" }, { .name = "log" },
 };
-static perf_stat_t s_loop       = { .name = "loop" };
+perf_stat_t g_app_loop = { .name = "loop" };
+uint32_t    g_app_load_last, g_app_load_max;
+uint32_t    g_app_cpu = 48; /* тактів на мкс */
 static perf_stat_t s_i2c        = { .name = "i2c_read" };
 static perf_stat_t s_dump       = { .name = "dump" };
 static perf_stat_t s_lat_btn    = { .name = "btn" };
@@ -72,7 +73,6 @@ static uint32_t        s_samples;          /* за останню секунду
 static int             s_pass, s_fail;
 
 /* ---- Стан вимірювань -------------------------------------------------------------------- */
-static uint32_t s_cpu = 48;                /* тактів на мкс */
 static uint32_t s_period_ms = SAMPLE_PERIOD_MS;
 static uint32_t s_burn_us;
 static int      s_log_on = 1;
@@ -81,7 +81,6 @@ static int      s_imu_have_prev;
 static int      s_first_sample_seen;
 static uint32_t s_first_sample_us;
 static int      s_first_sample_printed;
-static uint32_t s_busy, s_win_start, s_load_last, s_load_max;
 static uint32_t s_toggles, s_presses_base;
 static int      s_motion_pending;
 static uint32_t s_t_mark, s_marks, s_motion_skipped;
@@ -108,16 +107,16 @@ static long to_mg(float g)
 
 static uint32_t cyc_to_us(uint32_t cyc)
 {
-    return cyc / s_cpu;
+    return cyc / g_app_cpu;
 }
 
 static void reset_metrics(void)
 {
     unsigned i;
     for (i = 0; i < T_COUNT; i++) {
-        perf_reset(&s_task[i]);
+        perf_reset(&g_app_task[i]);
     }
-    perf_reset(&s_loop);
+    perf_reset(&g_app_loop);
     perf_reset(&s_i2c);
     perf_reset(&s_dump);
     perf_reset(&s_lat_btn);
@@ -125,10 +124,8 @@ static void reset_metrics(void)
     perf_reset(&s_lat_cmd);
     jitter_reset(&s_jit);
     s_imu_have_prev = 0;
-    s_busy = 0;
-    s_win_start = platform_cycles();
-    s_load_last = 0;
-    s_load_max = 0;
+    g_app_load_last = 0;
+    g_app_load_max = 0;
     s_toggles = 0;
     s_presses_base = platform_button_presses();
     s_motion_pending = 0;
@@ -141,6 +138,7 @@ static void reset_metrics(void)
     s_rx_ovr_base = platform_uart_rx_overruns();
     s_err_base = s_read_errors;
     out_reset();
+    app_sched_reset();
 }
 
 int app_init(void)
@@ -162,15 +160,16 @@ int app_init(void)
     s_log_on = 1;
     s_first_sample_seen = 0;
     s_first_sample_printed = 0;
-    s_cpu = platform_cycles_per_us();
-    if (s_cpu == 0U) {
-        s_cpu = 1U;
+    g_app_cpu = platform_cycles_per_us();
+    if (g_app_cpu == 0U) {
+        g_app_cpu = 1U;
     }
     cmd_line_init(&s_line);
     traj_init(&s_traj);
 
     /* Перший рядок логу - версія збірки, щоб результат можна було пов'язати з комітом. */
-    out("\r\nBOOT fw=%s cpu_mhz=%lu\r\n", g_fw_version, (unsigned long)s_cpu);
+    out("\r\nBOOT fw=%s cpu_mhz=%lu variant=%s\r\n", g_fw_version, (unsigned long)g_app_cpu,
+        app_sched_name());
     out("EVT t_us=%lu name=boot\r\n", (unsigned long)platform_time_us());
     out("[SELFTEST] begin\r\n");
 
@@ -183,9 +182,9 @@ int app_init(void)
 
     st = mpu6050_init(&s_imu, platform_i2c_bus(), MPU6050_ADDR_AD0_LOW);
     (void)mpu6050_read_who_am_i(&s_imu, &id);
-    out("[SELFTEST] mpu6050 status=%d who_am_i=0x%02X fail_step=%u retries=%u busy_rec=%lu i2c_err=0x%02lX ",
+    out("[SELFTEST] mpu6050 status=%d who_am_i=0x%02X fail_step=%u retries=%u busy_rec=%lu i2c_err=0x%02lX first_id=0x%02X ",
         (int)st, id, s_imu.fail_step, s_imu.retries, (unsigned long)platform_i2c_busy_recoveries(),
-        (unsigned long)platform_i2c_last_error());
+        (unsigned long)platform_i2c_last_error(), s_imu.first_id);
     s_sensor_ok = (st == MPU6050_OK);
     report(s_sensor_ok);
 
@@ -244,7 +243,7 @@ int app_init(void)
     debounce_init(&s_button, platform_button_pressed(), platform_millis());
     s_last_sample = s_last_adc = s_last_log = s_last_led = s_last_traj = platform_millis();
     reset_metrics();
-    out("READY\r\n"); /* сценарії Wokwi чекають саме цей рядок */
+    app_sched_ready(); /* рядок READY: сценарії Wokwi чекають саме його */
     return s_fail;
 }
 
@@ -253,7 +252,7 @@ int app_init(void)
 static void burn(uint32_t us)
 {
     uint32_t t0 = platform_cycles();
-    uint32_t n = us * s_cpu;
+    uint32_t n = us * g_app_cpu;
     while ((platform_cycles() - t0) < n) {
     }
 }
@@ -279,9 +278,14 @@ static void sample_imu(uint32_t now)
     if (!s_sensor_ok) {
         return; /* FR-02: при помилці датчика серво лишається в нейтралі */
     }
+    if (!app_sched_bus_take()) {
+        s_read_errors++; /* шина зайнята довше за тайм-аут: відлік пропущено */
+        return;
+    }
     t0 = platform_cycles();
     r = (mpu6050_read_raw(&s_imu, &raw) == MPU6050_OK);
-    perf_add(&s_i2c, platform_cycles() - t0, s_cpu);
+    perf_add(&s_i2c, platform_cycles() - t0, g_app_cpu);
+    app_sched_bus_give();
     if (!r) {
         s_read_errors++;
         s_servo_us = SERVO_NEUTRAL_US;
@@ -303,8 +307,8 @@ static void sample_imu(uint32_t now)
         uint16_t us = servo_cmd_update(&s_servo, s_filter.pitch_deg * s_gain);
         if (us != s_servo_us && s_motion_pending) {
             /* FR-10: від маркера руху до моменту, коли нова ширина з'явиться на виході PWM */
-            uint32_t lat = platform_cycles() - s_t_mark + platform_servo_update_wait_us() * s_cpu;
-            perf_add(&s_lat_motion, lat, s_cpu);
+            uint32_t lat = platform_cycles() - s_t_mark + platform_servo_update_wait_us() * g_app_cpu;
+            perf_add(&s_lat_motion, lat, g_app_cpu);
             s_motion_pending = 0;
         }
         s_servo_us = us;
@@ -312,14 +316,21 @@ static void sample_imu(uint32_t now)
     }
 }
 
-static int task_imu(uint32_t now)
+int app_imu_due(uint32_t now)
+{
+    return (now - s_last_sample) >= s_period_ms;
+}
+
+uint32_t app_period_ms(void)
+{
+    return s_period_ms;
+}
+
+int app_imu_run(uint32_t now)
 {
     uint32_t t;
     uint32_t t_mark;
 
-    if ((now - s_last_sample) < s_period_ms) {
-        return 0;
-    }
     t = platform_cycles();
     if (s_imu_have_prev) {
         jitter_add(&s_jit, cyc_to_us(t - s_imu_prev_start), s_period_ms * 1000U);
@@ -335,7 +346,7 @@ static int task_imu(uint32_t now)
         s_motion_pending = 1;
         s_t_mark = t_mark;
         s_marks++;
-    } else if (s_motion_pending && (t - s_t_mark) > MOTION_TIMEOUT_MS * 1000U * s_cpu) {
+    } else if (s_motion_pending && (t - s_t_mark) > MOTION_TIMEOUT_MS * 1000U * g_app_cpu) {
         s_motion_pending = 0;
         s_motion_skipped++;
     }
@@ -351,29 +362,75 @@ static int task_imu(uint32_t now)
 
 /* ---- Кнопка (FR-08) --------------------------------------------------------------------- */
 
-static int task_button(uint32_t now)
+static void button_toggle(uint32_t now)
 {
     uint32_t t_press;
+    app_event_t e;
 
-    if (!debounce_update(&s_button, platform_button_pressed(), now)) {
-        return 0;
-    }
     platform_probe(PLATFORM_PROBE_REACT, 1);
     s_hold = !s_hold;
     s_toggles++;
     if (platform_button_take_press(&t_press)) {
-        perf_add(&s_lat_btn, platform_cycles() - t_press, s_cpu);
+        perf_add(&s_lat_btn, platform_cycles() - t_press, g_app_cpu);
     }
     s_motion_pending = 0; /* зміна режиму робить вимір FR-10 некоректним */
     platform_probe(PLATFORM_PROBE_REACT, 0);
-    out("[EVENT] t_ms=%lu button_level=%d mode=%s\r\n", (unsigned long)now,
-        platform_button_level(), s_hold ? "HOLD" : "LIVE");
+    e.kind = EV_BUTTON;
+    e.t = now;
+    e.a = (uint16_t)platform_button_level();
+    e.b = (uint8_t)s_hold;
+    app_sched_event(&e);
+}
+
+/* Super loop: опитування рівня з антидребезгом. */
+int app_button_poll(uint32_t now)
+{
+    if (!debounce_update(&s_button, platform_button_pressed(), now)) {
+        return 0;
+    }
+    button_toggle(now);
     return 1;
+}
+
+/* FreeRTOS: переривання розбудило задачу на початку пачки фронтів. */
+int app_button_burst(uint32_t now)
+{
+    /* Викликається після паузи на дребезг (задача btn чекає BTN_SETTLE_MS): рівень уже
+     * стабільний. Натиснуто - це натискання; ні - відпускання, на яке не реагуємо.
+     * Парність пачок фронтів (перша версія) збивалась, коли дребезг давав зайву пачку. */
+    if (!platform_button_pressed()) {
+        uint32_t t;
+        (void)platform_button_take_press(&t); /* відпускання: мітку часу відкидаємо */
+        return 0;
+    }
+    button_toggle(now);
+    return 1;
+}
+
+void app_print_event(const app_event_t *e)
+{
+    switch (e->kind) {
+    case EV_BUTTON:
+        out("[EVENT] t_ms=%lu button_level=%u mode=%s\r\n", (unsigned long)e->t, e->a,
+            e->b ? "HOLD" : "LIVE");
+        break;
+    case EV_REC_FULL:
+        out("EVT t_us=%lu name=rec_full n=%u\r\n", (unsigned long)e->t, e->a);
+        break;
+    case EV_PLAY_DONE:
+        out("EVT t_us=%lu name=play_done\r\n", (unsigned long)e->t);
+        break;
+    case EV_QTEST:
+        out("EVT t_us=%lu name=qtest seq=%u\r\n", (unsigned long)e->t, e->a);
+        break;
+    default:
+        break;
+    }
 }
 
 /* ---- Потенціометр (FR-07) --------------------------------------------------------------- */
 
-static int task_adc(uint32_t now)
+int app_adc_poll(uint32_t now)
 {
     if ((now - s_last_adc) < ADC_PERIOD_MS) {
         return 0;
@@ -387,9 +444,10 @@ static int task_adc(uint32_t now)
 
 /* ---- Запис / відтворення траєкторії (FR-11, FR-12) -------------------------------------- */
 
-static int task_traj(uint32_t now)
+int app_traj_poll(uint32_t now)
 {
     uint16_t us;
+    app_event_t e = { 0, 0, 0, 0 };
 
     if (s_traj.mode == TRAJ_IDLE || (now - s_last_traj) < TRAJ_PERIOD_MS) {
         return 0;
@@ -397,19 +455,24 @@ static int task_traj(uint32_t now)
     s_last_traj = now;
     if (s_traj.mode == TRAJ_REC) {
         if (!traj_rec_push(&s_traj, s_servo_us)) {
-            out("EVT t_us=%lu name=rec_full n=%u\r\n", (unsigned long)platform_time_us(), s_traj.count);
+            e.kind = EV_REC_FULL;
+            e.t = platform_time_us();
+            e.a = s_traj.count;
+            app_sched_event(&e);
         }
     } else if (traj_play_next(&s_traj, &us)) {
         platform_servo_set_us(us);
     } else {
-        out("EVT t_us=%lu name=play_done\r\n", (unsigned long)platform_time_us());
+        e.kind = EV_PLAY_DONE;
+        e.t = platform_time_us();
+        app_sched_event(&e);
     }
     return 1;
 }
 
 /* ---- Довга операція: вивантаження траєкторії (FR-13) ------------------------------------ */
 
-static void do_dump(void)
+void app_dump(void)
 {
     char line[80];
     uint32_t t0 = platform_cycles();
@@ -425,14 +488,14 @@ static void do_dump(void)
         int n = 0;
         for (k = 0; k < DUMP_PER_LINE && i + k < TRAJ_CAP; k++) {
             n += fmt_snprintf(line + n, sizeof line - (unsigned)n, (k == 0U) ? "%u" : ",%u",
-                              s_traj.buf[i + k]);
+                              traj_get(&s_traj, i + k));
         }
         out("%s\r\n", line);
     }
     out("DUMP end\r\n");
     dt = platform_cycles() - t0;
     bytes = out_bytes() - b0;
-    perf_add(&s_dump, dt, s_cpu);
+    perf_add(&s_dump, dt, g_app_cpu);
     /* Розрахунок для порівняння: 8N1 = 10 біт на байт, 115200 біт/с -> 86,8 мкс на байт */
     out("EVT t_us=%lu name=dump_done dur_us=%lu bytes=%lu calc_us=%lu\r\n",
         (unsigned long)platform_time_us(), (unsigned long)cyc_to_us(dt), (unsigned long)bytes,
@@ -458,9 +521,9 @@ static void print_stats(void)
         (unsigned long)platform_time_us(), (unsigned long)s_period_ms, (unsigned long)s_burn_us,
         s_log_on, platform_i2c_fault());
     for (i = 0; i < T_COUNT; i++) {
-        stat_line("STAT", &s_task[i]);
+        stat_line("STAT", &g_app_task[i]);
     }
-    stat_line("STAT", &s_loop);
+    stat_line("STAT", &g_app_loop);
     stat_line("STAT", &s_i2c);
     stat_line("STAT", &s_dump);
     stat_line("LAT", &s_lat_btn);
@@ -472,7 +535,7 @@ static void print_stats(void)
         (unsigned long)s_jit.hist[0], (unsigned long)s_jit.hist[1], (unsigned long)s_jit.hist[2],
         (unsigned long)s_jit.hist[3], (unsigned long)s_jit.hist[4], (unsigned long)s_jit.hist[5],
         (unsigned long)s_jit.hist[6], (unsigned long)s_jit.hist[7]);
-    out("LOAD last_pct=%lu max_pct=%lu\r\n", (unsigned long)s_load_last, (unsigned long)s_load_max);
+    out("LOAD last_pct=%lu max_pct=%lu\r\n", (unsigned long)g_app_load_last, (unsigned long)g_app_load_max);
     out("UART tx_bytes=%lu tx_us=%lu max_out_us=%lu\r\n", (unsigned long)out_bytes(),
         (unsigned long)cyc_to_us(out_cycles()), (unsigned long)cyc_to_us(out_max_cycles()));
     out("RX bytes=%lu dropped=%lu overruns=%lu lines=%lu unknown=%lu\r\n",
@@ -486,6 +549,7 @@ static void print_stats(void)
         (unsigned long)s_lat_motion.n, (unsigned long)s_motion_skipped);
     out("IMU read_err=%lu retries=%u i2c_err=0x%02lX\r\n", (unsigned long)(s_read_errors - s_err_base),
         s_imu.retries, (unsigned long)platform_i2c_last_error());
+    app_sched_stats_extra();
     print_mem();
     out("STATS end\r\n");
 }
@@ -556,7 +620,7 @@ static void exec_cmd(cmd_t c, uint32_t now, int have_eol, uint32_t t_eol)
         out("EVT t_us=%lu name=stop n=%u\r\n", (unsigned long)platform_time_us(), s_traj.count);
         break;
     case CMD_DUMP:
-        do_dump();
+        app_sched_dump_request();
         break;
     case CMD_PING:
         out("PONG lat_us=%lu\r\n", have_eol ? (unsigned long)cyc_to_us(platform_cycles() - t_eol) : 0UL);
@@ -569,12 +633,16 @@ static void exec_cmd(cmd_t c, uint32_t now, int have_eol, uint32_t t_eol)
         out("ERR unknown\r\n");
         break;
     case CMD_NONE:
+        break;
     default:
+        if (!app_sched_cmd(&c, now)) {
+            out("ERR rtos-only\r\n");
+        }
         break;
     }
 }
 
-static int task_cmd(uint32_t now)
+int app_cmd_poll(uint32_t now)
 {
     int c;
     int have_eol = 0;
@@ -587,7 +655,7 @@ static int task_cmd(uint32_t now)
         if (cmd_feed(&s_line, (char)c)) {
             s_cmd_lines++;
             if (have_eol) {
-                perf_add(&s_lat_cmd, platform_cycles() - t_eol, s_cpu);
+                perf_add(&s_lat_cmd, platform_cycles() - t_eol, g_app_cpu);
             }
             exec_cmd(cmd_parse(s_line.buf), now, have_eol, t_eol);
             return 1; /* одна команда за прохід циклу */
@@ -598,7 +666,7 @@ static int task_cmd(uint32_t now)
 
 /* ---- Світлодіод і лог (FR-09) ----------------------------------------------------------- */
 
-static int task_led(uint32_t now)
+int app_led_poll(uint32_t now)
 {
     if ((now - s_last_led) < LED_PERIOD_MS) {
         return 0;
@@ -608,7 +676,7 @@ static int task_led(uint32_t now)
     return 1;
 }
 
-static int task_log(uint32_t now)
+int app_log_poll(uint32_t now)
 {
     if ((now - s_last_log) < LOG_PERIOD_MS) {
         return 0;
@@ -624,55 +692,21 @@ static int task_log(uint32_t now)
             lroundf(s_filter.roll_deg * 100.0f), lroundf(s_gain * 100.0f), s_servo_us,
             s_hold ? "HOLD" : "LIVE", platform_button_level(), (unsigned long)s_read_errors,
             (unsigned long)s_samples, s_imu.retries, (unsigned long)platform_i2c_busy_recoveries(),
-            (unsigned long)platform_i2c_last_error(), (unsigned long)s_load_last);
+            (unsigned long)platform_i2c_last_error(), (unsigned long)g_app_load_last);
     }
     s_samples = 0;
     return 1;
 }
 
-/* ---- Головний цикл ---------------------------------------------------------------------- */
+/* ---- Вимір часу частини ------------------------------------------------------------------- */
 
-static void run_task(unsigned id, int (*fn)(uint32_t), uint32_t now)
+uint32_t app_run_task(unsigned id, int (*fn)(uint32_t), uint32_t now)
 {
     uint32_t t0 = platform_cycles();
     if (fn(now)) {
         uint32_t dt = platform_cycles() - t0;
-        perf_add(&s_task[id], dt, s_cpu);
-        s_busy += dt; /* задача, що лише перевірила час, не вважається зайнятою */
+        perf_add(&g_app_task[id], dt, g_app_cpu);
+        return dt; /* частина, що лише перевірила час, не вважається зайнятою */
     }
-}
-
-static void load_update(void)
-{
-    uint32_t t = platform_cycles();
-    uint32_t win = t - s_win_start;
-    if (win >= s_cpu * 1000000U) {
-        uint32_t pct = s_busy / (win / 100U);
-        if (pct > 100U) {
-            pct = 100U;
-        }
-        s_load_last = pct;
-        if (pct > s_load_max) {
-            s_load_max = pct;
-        }
-        s_busy = 0;
-        s_win_start = t;
-    }
-}
-
-void app_step(void)
-{
-    uint32_t t_loop = platform_cycles();
-    uint32_t now = platform_millis();
-
-    run_task(T_BTN, task_button, now);
-    run_task(T_IMU, task_imu, now);
-    run_task(T_ADC, task_adc, now);
-    run_task(T_TRAJ, task_traj, now);
-    run_task(T_CMD, task_cmd, now);
-    run_task(T_LED, task_led, now);
-    run_task(T_LOG, task_log, now);
-
-    perf_add(&s_loop, platform_cycles() - t_loop, s_cpu);
-    load_update();
+    return 0;
 }
