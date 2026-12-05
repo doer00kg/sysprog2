@@ -1,0 +1,188 @@
+
+BOOT fw=b505d09 cpu_mhz=48 variant=freertos
+EVT t_us=5883 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=324658 name=selftest_done
+READYOK RESETEVT t_us=342311 name=first_sample
+[LOG] t_ms=1347 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=204 retries=6 busy_rec=0 i2c_err=0x04 load_pct=61
+[LOG] t_ms=2397 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=200 retries=6 busy_rec=0 i2c_err=0x04 load_pct=63
+STATS begin fw=b505d09 t_us=3351351 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=609 min_us=2623 avg_us=2725 max_us=2742
+STAT name=adc n=30 min_us=78 avg_us=78 max_us=78
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=1 min_us=12694 avg_us=12694 max_us=12694
+STAT name=led n=5 min_us=15 avg_us=15 max_us=15
+STAT name=log n=2 min_us=43852 avg_us=47092 max_us=50333
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=627 min_us=1617 avg_us=1617 max_us=1622
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=1 min_us=188 avg_us=188 max_us=188
+JIT name=imu period_us=5000 n=639 min_us=-2033 max_us=4 missed=0 p99_le_us=50 hist=637,1,0,0,0,0,1,0
+LOAD last_pct=63 max_pct=63
+UART tx_bytes=1237 tx_us=286442 max_out_us=39191
+RX bytes=7 dropped=0 overruns=0 lines=1 unknown=0
+BTN presses=0 toggles=0 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=0 retries=6 i2c_err=0x04
+TASK name=cmd prio=5 state=X run_us=120451 pct_x10=36 stack_free_w=120 stack_w=224
+TASK name=traj prio=4 state=R run_us=31148 pct_x10=9 stack_free_w=85 stack_w=112
+TASK name=hog prio=3 state=R run_us=6672 pct_x10=2 stack_free_w=57 stack_w=80
+TASK name=log prio=2 state=R run_us=47128 pct_x10=14 stack_free_w=73 stack_w=176
+TASK name=hk prio=1 state=R run_us=3375 pct_x10=1 stack_free_w=83 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=1143516 pct_x10=347 stack_free_w=75 stack_w=96
+TASK name=imu prio=6 state=B run_us=1939040 pct_x10=589 stack_free_w=80 stack_w=160
+TASK name=btn prio=7 state=B run_us=0 pct_x10=0 stack_free_w=81 stack_w=112
+TASK name=dump prio=1 state=B run_us=116 pct_x10=0 stack_free_w=131 stack_w=160
+OS tick_hz=1000 switches=1715 window_us=3287287 imu_overruns=1 create_fail=0
+HEAP free=544 min_ever_free=544 total=6656
+LAT name=bus_wait n=703 min_us=31 avg_us=31 max_us=31
+LAT name=csw n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=3552 min_us=5 avg_us=29 max_us=128
+BUS lock=mutex timeouts=0 hold_us=0 hog_us=0
+QUEUE name=log len=8 sent=0 lost=0 max_used=0
+MEM stack_used=320 stack_reserved=1024 painted=1528 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS endOK RESETEVT t_us=3969851 name=fault mode=1
+[LOG] t_ms=3979 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=2 samples=305 retries=10 busy_rec=0 i2c_err=0x04 load_pct=0
+[LOG] t_ms=4999 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=206 samples=0 retries=162 busy_rec=0 i2c_err=0x04 load_pct=19
+[EVENT] t_ms=5475 button_level=0 mode=HOLD
+[LOG] t_ms=6080 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=HOLD btn_level=1 read_err=422 samples=0 retries=82 busy_rec=0 i2c_err=0x04 load_pct=19
+[LOG] t_ms=7099 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=HOLD btn_level=1 read_err=626 samples=0 retries=234 busy_rec=0 i2c_err=0x04 load_pct=18
+STATS begin fw=b505d09 t_us=7119768 period_ms=5 burn_us=0 log=1 fault=1
+STAT name=button n=1 min_us=143 avg_us=143 max_us=143
+STAT name=imu n=635 min_us=493 avg_us=503 max_us=2731
+STAT name=adc n=32 min_us=78 avg_us=78 max_us=85
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=4683 avg_us=8194 max_us=11705
+STAT name=led n=7 min_us=15 avg_us=15 max_us=15
+STAT name=log n=4 min_us=19239 avg_us=19406 max_us=19506
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=644 min_us=286 avg_us=294 max_us=1624
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=1 min_us=6431 avg_us=6431 max_us=6431
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=2 min_us=148 avg_us=164 max_us=181
+JIT name=imu period_us=5000 n=649 min_us=-1582 max_us=1999 missed=0 p99_le_us=50 hist=645,0,2,0,0,2,0,0
+LOAD last_pct=18 max_pct=19
+UART tx_bytes=1619 tx_us=175003 max_out_us=17802
+RX bytes=15 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=1 toggles=1 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=655 retries=36 i2c_err=0x04
+TASK name=cmd prio=5 state=X run_us=120335 pct_x10=36 stack_free_w=105 stack_w=224
+TASK name=traj prio=4 state=R run_us=30999 pct_x10=9 stack_free_w=82 stack_w=112
+TASK name=hog prio=3 state=R run_us=6581 pct_x10=1 stack_free_w=57 stack_w=80
+TASK name=log prio=2 state=R run_us=81017 pct_x10=24 stack_free_w=73 stack_w=176
+TASK name=hk prio=1 state=R run_us=3727 pct_x10=1 stack_free_w=80 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=2574278 pct_x10=782 stack_free_w=75 stack_w=96
+TASK name=imu prio=6 state=B run_us=472627 pct_x10=143 stack_free_w=80 stack_w=160
+TASK name=dump prio=1 state=B run_us=0 pct_x10=0 stack_free_w=131 stack_w=160
+TASK name=btn prio=7 state=B run_us=1049 pct_x10=0 stack_free_w=60 stack_w=112
+OS tick_hz=1000 switches=1940 window_us=3290378 imu_overruns=1 create_fail=0
+HEAP free=544 min_ever_free=544 total=6656
+LAT name=bus_wait n=679 min_us=31 avg_us=31 max_us=31
+LAT name=csw n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=3414 min_us=5 avg_us=15 max_us=125
+BUS lock=mutex timeouts=0 hold_us=0 hog_us=0
+QUEUE name=log len=8 sent=1 lost=0 max_used=1
+MEM stack_used=320 stack_reserved=1024 painted=1528 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS endOK RESETEVT t_us=7413256 name=fault mode=2
+STATS begin fw=b505d09 t_us=10648645 period_ms=5 burn_us=0 log=1 fault=2
+STAT name=button n=1 min_us=120 avg_us=120 max_us=120
+STAT name=imu n=55 min_us=497 avg_us=96318 max_us=100000
+STAT name=adc n=32 min_us=78 avg_us=280 max_us=6550
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=3879 avg_us=5000 max_us=6121
+STAT name=led n=0 min_us=0 avg_us=0 max_us=0
+STAT name=log n=0 min_us=0 avg_us=0 max_us=0
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=116 min_us=290 avg_us=98013 max_us=99840
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=1 min_us=3588 avg_us=3588 max_us=3588
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=2 min_us=920 avg_us=18671 max_us=36422
+JIT name=imu period_us=5000 n=176 min_us=-2589 max_us=96037 missed=3306 p99_le_us=4294967295 hist=1,0,0,0,0,0,1,174
+LOAD last_pct=0 max_pct=0
+UART tx_bytes=938 tx_us=16352918 max_out_us=2925007
+RX bytes=15 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=1 toggles=1 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=313 retries=216 i2c_err=0x20
+TASK name=cmd prio=5 state=X run_us=148650 pct_x10=3 stack_free_w=103 stack_w=224
+TASK name=traj prio=4 state=R run_us=24426 pct_x10=0 stack_free_w=67 stack_w=112
+TASK name=hog prio=3 state=R run_us=0 pct_x10=0 stack_free_w=57 stack_w=80
+TASK name=log prio=2 state=R run_us=0 pct_x10=0 stack_free_w=73 stack_w=176
+TASK name=hk prio=1 state=R run_us=0 pct_x10=0 stack_free_w=80 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=0 pct_x10=0 stack_free_w=75 stack_w=96
+TASK name=imu prio=6 state=B run_us=39044053 pct_x10=993 stack_free_w=80 stack_w=160
+TASK name=dump prio=1 state=B run_us=0 pct_x10=0 stack_free_w=131 stack_w=160
+TASK name=btn prio=7 state=B run_us=777 pct_x10=0 stack_free_w=60 stack_w=112
+OS tick_hz=1000 switches=1553 window_us=39317826 imu_overruns=477 create_fail=0
+HEAP free=544 min_ever_free=544 total=6656
+LAT name=bus_wait n=497 min_us=31 avg_us=31 max_us=35
+LAT name=csw n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=52049 min_us=5 avg_us=10 max_us=684
+BUS lock=mutex timeouts=0 hold_us=0 hog_us=0
+QUEUE name=log len=8 sent=1 lost=0 max_used=1
+MEM stack_used=320 stack_reserved=1024 painted=1528 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS endOK RESETEVT t_us=64104671 name=fault mode=0
+[EVENT] t_ms=8915 button_level=0 mode=LIVE
+[LOG] t_ms=65399 pitch_cdeg=2585 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=1252 samples=259 retries=206 busy_rec=0 i2c_err=0x20 load_pct=100
+[LOG] t_ms=66464 pitch_cdeg=413 roll_cdeg=0 gain_x100=50 servo_us=1516 mode=LIVE btn_level=1 read_err=1252 samples=200 retries=206 busy_rec=0 i2c_err=0x20 load_pct=71
+[LOG] t_ms=67509 pitch_cdeg=59 roll_cdeg=0 gain_x100=50 servo_us=1508 mode=LIVE btn_level=1 read_err=1252 samples=200 retries=206 busy_rec=0 i2c_err=0x20 load_pct=64
+[LOG] t_ms=68574 pitch_cdeg=2621 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=1252 samples=200 retries=206 busy_rec=0 i2c_err=0x20 load_pct=73
+[LOG] t_ms=69639 pitch_cdeg=204 roll_cdeg=0 gain_x100=50 servo_us=1508 mode=LIVE btn_level=1 read_err=1252 samples=200 retries=206 busy_rec=0 i2c_err=0x20 load_pct=72
+STATS begin fw=b505d09 t_us=70504635 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=1290 min_us=2639 avg_us=3248 max_us=100059
+STAT name=adc n=64 min_us=78 avg_us=78 max_us=82
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=10062 avg_us=108176 max_us=206291
+STAT name=led n=10 min_us=15 avg_us=15 max_us=15
+STAT name=log n=5 min_us=45334 avg_us=57200 max_us=65311
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=1309 min_us=1614 avg_us=1839 max_us=99870
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=4 min_us=30570 avg_us=60570 max_us=70570
+LAT name=cmd n=2 min_us=182 avg_us=50132 max_us=100083
+JIT name=imu period_us=5000 n=1323 min_us=-61 max_us=96015 missed=57 p99_le_us=100 hist=1292,28,0,0,0,0,0,3
+LOAD last_pct=64 max_pct=100
+UART tx_bytes=1839 tx_us=590416 max_out_us=101226
+RX bytes=19 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=0 toggles=0 lost=0
+MOTION marks=4 measured=4 skipped=0
+IMU read_err=3 retries=206 i2c_err=0x20
+TASK name=cmd prio=5 state=X run_us=126342 pct_x10=18 stack_free_w=103 stack_w=224
+TASK name=traj prio=4 state=R run_us=459895 pct_x10=66 stack_free_w=67 stack_w=112
+TASK name=hog prio=3 state=R run_us=11612 pct_x10=1 stack_free_w=54 stack_w=80
+TASK name=log prio=2 state=R run_us=111386 pct_x10=16 stack_free_w=73 stack_w=176
+TASK name=hk prio=1 state=R run_us=5589 pct_x10=0 stack_free_w=80 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=1632176 pct_x10=236 stack_free_w=75 stack_w=96
+TASK name=imu prio=6 state=B run_us=4653522 pct_x10=674 stack_free_w=80 stack_w=160
+TASK name=dump prio=1 state=B run_us=0 pct_x10=0 stack_free_w=131 stack_w=160
+TASK name=btn prio=7 state=B run_us=0 pct_x10=0 stack_free_w=60 stack_w=112
+OS tick_hz=1000 switches=6144 window_us=6903970 imu_overruns=4 create_fail=0
+HEAP free=544 min_ever_free=544 total=6656
+LAT name=bus_wait n=1388 min_us=31 avg_us=31 max_us=39
+LAT name=csw n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=7273 min_us=5 avg_us=16 max_us=99
+BUS lock=mutex timeouts=0 hold_us=0 hog_us=0
+QUEUE name=log len=8 sent=0 lost=0 max_used=0
+MEM stack_used=320 stack_reserved=1024 painted=1528 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS end

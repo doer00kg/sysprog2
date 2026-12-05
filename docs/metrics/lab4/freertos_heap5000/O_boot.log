@@ -1,0 +1,18 @@
+BOOT fw=b505d09 cpu_mhz=48 variant=freertos
+EVT t_us=5883 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=324658 name=selftest_done
+EVT name=malloc_failed
+EVT name=rtos_create_failed
+EVT name=malloc_failed
+
+FATAL assert line=3753

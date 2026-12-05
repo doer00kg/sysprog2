@@ -1,0 +1,27 @@
+
+BOOT fw=b505d09 cpu_mhz=48 variant=freertos
+EVT t_us=5883 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=324658 name=selftest_done
+READYHEAP free=544 min_ever_free=544 total=6656
+ALLOC n=128 ok=1 free=416
+ALLOC n=128 ok=1 free=288
+EVT t_us=340179 name=first_sample
+[LOG] t_ms=1347 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=204 retries=6 busy_rec=0 i2c_err=0x04 load_pct=62
+ALLOC n=128 ok=1 free=160
+ALLOC n=128 ok=1 free=32
+EVT name=malloc_failed
+ALLOC n=128 ok=0 free=32
+EVT name=malloc_failed
+ALLOC n=128 ok=0 free=32
+HEAP free=32 min_ever_free=32 total=6656
+[LOG] t_ms=2397 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=200 retries=6 busy_rec=0 i2c_err=0x04 load_pct=65

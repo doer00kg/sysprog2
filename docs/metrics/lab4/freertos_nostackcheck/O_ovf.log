@@ -1,0 +1,59 @@
+
+BOOT fw=b505d09 cpu_mhz=48 variant=freertos
+EVT t_us=5883 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=324658 name=selftest_done
+READYSTACK task=cmd free_min_words=144 size_words=224
+STACK task=traj free_min_words=85 size_words=112
+STACK task=hog free_min_words=57 size_words=80
+STACK task=log free_min_words=130 size_words=176
+STACK task=hk free_min_words=83 size_words=112
+STACK task=IDLE free_min_words=75 size_words=96
+STACK task=imu free_min_words=80 size_words=160
+STACK task=btn free_min_words=81 size_words=112
+STACK task=dump free_min_words=131 size_words=160
+STACK task=MSP used=320 reserved=1024
+EVT t_us=1135199 name=ovf_start bytes=400
+OVF r=36
+EVT t_us=1285199 name=ovf_start bytes=440
+OVF r=45
+EVT t_us=340175 name=first_sample
+[LOG] t_ms=1369 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=208 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+EVT t_us=1435199 name=ovf_start bytes=480
+OVF r=55
+EVT t_us=1585199 name=ovf_start bytes=520
+OVF r=55
+EVT t_us=1735199 name=ovf_start bytes=560
+OVF r=66
+EVT t_us=1885199 name=ovf_start bytes=600
+OVF r=78
+EVT t_us=2035199 name=ovf_start bytes=640
+OVF r=91
+EVT t_us=2185200 name=ovf_start bytes=680
+OVF r=105
+EVT t_us=2335200 name=ovf_start bytes=720
+OVF r=120
+[LOG] t_ms=2419 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=200 retries=6 busy_rec=0 i2c_err=0x04 load_pct=68
+EVT t_us=2485204 name=ovf_start bytes=760
+OVF r=120
+EVT t_us=2635204 name=ovf_start bytes=800
+OVF r=136
+EVT t_us=2785203 name=ovf_start bytes=840
+OVF r=153
+EVT t_us=2935204 name=ovf_start bytes=880
+OVF r=171
+EVT t_us=3085204 name=ovf_start bytes=920
+OVF r=190
+EVT t_us=3235204 name=ovf_start bytes=960
+OVF r=210
+EVT t_us=3385331 name=ovf_start bytes=1000
+OVF r=210
