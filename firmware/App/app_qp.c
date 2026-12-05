@@ -377,6 +377,7 @@ static QState Console_active(Console * const me, QEvt const * const e)
         return Q_HANDLED();
     case LINE_SIG: {
         uint32_t now = platform_millis();
+        bsp_line_taken(); /* до розбору: рядок, що прийде під час розбору, дасть нову LINE */
         while (app_run_task(T_CMD, app_cmd_poll, now) != 0U) {
         }
         if (me->dump_req) { /* команда DUMP */

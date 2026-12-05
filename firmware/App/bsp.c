@@ -218,6 +218,13 @@ void bsp_reset_queues(void)
 /* ---- Переривання: лише FromISR-варіанти QP ---------------------------------------------- */
 extern uint32_t g_qp_isr_lost; /* події з переривань, на які не вистачило місця в черзі */
 
+/* Запас вільних місць у черзі для подій із переривань. Часові події (SETTLE, LOG_TICK,
+ * DUMP_STEP) QP публікує без запасу: якби переривання заповнили чергу до кінця, наступна
+ * часова подія викликала б Q_onError qf_port 630 (журнал ЛР5, U_flood). */
+#define ISR_MARGIN 2U
+
+static volatile uint8_t s_line_pending; /* LINE уже в черзі Console */
+
 void platform_button_hook(void)
 {
     static QEvt const k_button = QEVT_INITIALIZER(BUTTON_SIG);
@@ -225,7 +232,7 @@ void platform_button_hook(void)
     if (AO_Btn->eQueue == 0) {
         return; /* AO ще не запущено (самоперевірка) */
     }
-    if (!QACTIVE_POST_X_FROM_ISR(AO_Btn, &k_button, 0U, &woken, (void *)0)) {
+    if (!QACTIVE_POST_X_FROM_ISR(AO_Btn, &k_button, ISR_MARGIN, &woken, (void *)0)) {
         g_qp_isr_lost++;
     }
     portYIELD_FROM_ISR(woken);
@@ -238,9 +245,20 @@ void platform_uart_line_hook(void)
     if (AO_Console->eQueue == 0) {
         return;
     }
-    /* Втрата LINE не губить рядок: Console на кожну LINE розбирає всі рядки з буфера. */
-    if (!QACTIVE_POST_X_FROM_ISR(AO_Console, &k_line, 0U, &woken, (void *)0)) {
+    /* Одна LINE на всі рядки, що надійшли, поки Console її не взяла: Console на кожну LINE
+     * розбирає всі рядки з буфера, тож потік команд не заповнює її чергу. */
+    if (s_line_pending != 0U) {
+        return;
+    }
+    s_line_pending = 1U;
+    if (!QACTIVE_POST_X_FROM_ISR(AO_Console, &k_line, ISR_MARGIN, &woken, (void *)0)) {
+        s_line_pending = 0U;
         g_qp_isr_lost++;
     }
     portYIELD_FROM_ISR(woken);
+}
+
+void bsp_line_taken(void)
+{
+    s_line_pending = 0U; /* рядки, що прийдуть далі, знову дадуть LINE */
 }

@@ -22,4 +22,6 @@ void     bsp_print_stack(void);
 void     bsp_print_queues(void);                 /* QSTAT: черги AO і пули подій */
 void     bsp_reset_queues(void);
 
+void     bsp_line_taken(void); /* Console взяла LINE: наступний рядок знову публікує LINE */
+
 #endif /* BSP_H */
