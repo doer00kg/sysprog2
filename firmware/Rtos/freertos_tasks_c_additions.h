@@ -33,7 +33,11 @@ void rtos_task_where(TaskHandle_t h, rtos_where_t *w)
     c = (const List_t *)listLIST_ITEM_CONTAINER(&t->xEventListItem);
     w->event = (c == NULL) ? 'N' : ((c == &xPendingReadyList) ? 'P' : 'E');
     w->prio = (uint8_t)t->uxPriority;
+#if (configUSE_MUTEXES == 1)
     w->base_prio = (uint8_t)t->uxBasePriority;
+#else
+    w->base_prio = (uint8_t)t->uxPriority; /* без м'ютексів базового пріоритету немає */
+#endif
     w->top_ready = (uint8_t)uxTopReadyPriority;
     w->ready_len = (uint8_t)listCURRENT_LIST_LENGTH(&pxReadyTasksLists[t->uxPriority]);
     w->pending_len = (uint8_t)listCURRENT_LIST_LENGTH(&xPendingReadyList);

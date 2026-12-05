@@ -52,7 +52,9 @@ typedef enum {
     CMD_QFLOOD,
     CMD_ALLOC,
     CMD_OVF,
-    CMD_CSW
+    CMD_CSW,
+    /* ЛР5: черги і пули подій QP/C */
+    CMD_QSTAT
 } cmd_id_t;
 
 typedef struct {

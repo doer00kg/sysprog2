@@ -257,7 +257,7 @@ static void burn(uint32_t us)
     }
 }
 
-static void stat_line(const char *kind, const perf_stat_t *s)
+void app_stat_line(const char *kind, const perf_stat_t *s)
 {
     out("%s name=%s n=%lu min_us=%lu avg_us=%lu max_us=%lu\r\n", kind, s->name,
         (unsigned long)s->n, (unsigned long)cyc_to_us(s->min_cyc),
@@ -574,14 +574,14 @@ static void print_stats(void)
         (unsigned long)platform_time_us(), (unsigned long)s_period_ms, (unsigned long)s_burn_us,
         s_log_on, platform_i2c_fault());
     for (i = 0; i < T_COUNT; i++) {
-        stat_line("STAT", &g_app_task[i]);
+        app_stat_line("STAT", &g_app_task[i]);
     }
-    stat_line("STAT", &g_app_loop);
-    stat_line("STAT", &s_i2c);
-    stat_line("STAT", &s_dump);
-    stat_line("LAT", &s_lat_btn);
-    stat_line("LAT", &s_lat_motion);
-    stat_line("LAT", &s_lat_cmd);
+    app_stat_line("STAT", &g_app_loop);
+    app_stat_line("STAT", &s_i2c);
+    app_stat_line("STAT", &s_dump);
+    app_stat_line("LAT", &s_lat_btn);
+    app_stat_line("LAT", &s_lat_motion);
+    app_stat_line("LAT", &s_lat_cmd);
     out("JIT name=imu period_us=%lu n=%lu min_us=%ld max_us=%ld missed=%lu p99_le_us=%lu hist=%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu\r\n",
         (unsigned long)(s_period_ms * 1000U), (unsigned long)s_jit.n, (long)s_jit.min_us,
         (long)s_jit.max_us, (unsigned long)s_jit.missed, (unsigned long)jitter_p99_le_us(&s_jit),

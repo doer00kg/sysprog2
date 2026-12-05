@@ -29,6 +29,9 @@ extern uint32_t    g_app_cpu;           /* тактів на мкс */
 /** Виконати частину fn і виміряти її час. Повертає такти, якщо частина працювала, інакше 0. */
 uint32_t app_run_task(unsigned id, int (*fn)(uint32_t), uint32_t now);
 
+/** Рядок метрики у форматі STATS: KIND name=... n= min_us= avg_us= max_us= */
+void app_stat_line(const char *kind, const perf_stat_t *s);
+
 /* Тіла частин. Кожна сама перевіряє, чи настав її час (крім imu: час визначає викликач). */
 int  app_imu_due(uint32_t now);
 int  app_imu_run(uint32_t now);      /* super loop, FreeRTOS: увесь запуск разом */

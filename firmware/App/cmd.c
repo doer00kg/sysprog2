@@ -42,7 +42,7 @@ static const struct {
     { "TASKS", CMD_TASKS }, { "STACK", CMD_STACK }, { "HEAP", CMD_HEAP },
     { "HOLD", CMD_HOLD },   { "HOG", CMD_HOG },     { "LOCK", CMD_LOCK },
     { "STARVE", CMD_STARVE }, { "QFLOOD", CMD_QFLOOD }, { "ALLOC", CMD_ALLOC },
-    { "OVF", CMD_OVF },     { "CSW", CMD_CSW },
+    { "OVF", CMD_OVF },     { "CSW", CMD_CSW },     { "QSTAT", CMD_QSTAT },
 };
 
 cmd_t cmd_parse(const char *line)
