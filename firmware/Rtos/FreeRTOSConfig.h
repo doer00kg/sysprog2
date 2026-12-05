@@ -68,7 +68,11 @@
 #define configAPPLICATION_ALLOCATED_HEAP        0
 
 /* ---- Хуки і діагностика ---------------------------------------------------------------- */
+#ifdef APP_QP
+#define configUSE_IDLE_HOOK                     1  /* перевірка задач AO, що застрягли (App/bsp.c) */
+#else
 #define configUSE_IDLE_HOOK                     0
+#endif
 #define configUSE_TICK_HOOK                     1  /* час HAL (uwTick) і вимір вартості тіку */
 #define configCHECK_FOR_STACK_OVERFLOW          STACK_CHECK
 #ifdef APP_QP

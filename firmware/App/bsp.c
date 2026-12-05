@@ -68,16 +68,32 @@ void vApplicationGetIdleTaskMemory(StaticTask_t **tcb, StackType_t **stack, conf
 }
 
 /* Хук тіку FreeRTOS (Rtos/rtos_port.c) після виміру вартості тіку: часові події QP. */
+/* Перевірка задач AO, що застрягли (журнал ЛР5). Не в хуку тіку: кожна мікросекунда в
+ * перериванні тіку збільшує кількість помилок I2C у Wokwi (журнал ЛР4, № 11). IDLE працює,
+ * лише коли всі задачі AO заблоковані, тобто саме тоді, коли застрягла задача чекає даремно;
+ * перевірка - раз на тік. */
+void vApplicationIdleHook(void)
+{
+    static TickType_t s_last;
+    TickType_t now = xTaskGetTickCount();
+    unsigned p;
+    if (now == s_last) {
+        return;
+    }
+    s_last = now;
+    for (p = 1U; p <= QF_MAX_ACTIVE; p++) {
+        if (s_ao[p].ao != 0) {
+            taskENTER_CRITICAL();
+            rtos_wake_check(s_ao[p].ao->thread, uxQueueMessagesWaiting(s_ao[p].ao->eQueue),
+                            &s_ao[p].stuck);
+            taskEXIT_CRITICAL();
+        }
+    }
+}
+
 void bsp_tick_from_isr(void)
 {
     BaseType_t woken = pdFALSE;
-    unsigned p;
-    for (p = 1U; p <= QF_MAX_ACTIVE; p++) {
-        if (s_ao[p].ao != 0) {
-            rtos_wake_check(s_ao[p].ao->thread, uxQueueMessagesWaitingFromISR(s_ao[p].ao->eQueue),
-                            &s_ao[p].stuck);
-        }
-    }
     QTIMEEVT_TICK_FROM_ISR(0U, &woken, (void *)0);
     portYIELD_FROM_ISR(woken);
 }
