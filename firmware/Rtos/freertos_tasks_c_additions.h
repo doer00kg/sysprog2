@@ -73,25 +73,39 @@ void rtos_ready_check(void)
 }
 
 #ifdef APP_QP
-#include "fmt.h"
-#include "platform.h"
-/* ЛР5, F_fault: прошивка замовкає посеред STATS без жодного FATAL. Якщо та сама задача
- * не віддає процесор 2 с, друкуємо її ім'я і адресу, де її перервав тік (один раз). */
-void rtos_stall_check(void)
+/* ЛР5, E_events і F_fault: задача AO зрідка «застрягає» - Imu заблокована на своїй черзі,
+ * хоча подія в черзі є (IMU замовкає назавжди), або задача, перервана посеред кроку, не
+ * повертається. Та сама родина, що проблема 15 ЛР4. Викликається з хука тіку (переривання
+ * заборонені) для кожної задачі AO: якщо стан неможливий два тіки поспіль, задача
+ * повертається в ready-список. */
+volatile uint32_t g_rtos_wake_fix; /* подія в черзі, задача заблокована */
+volatile uint32_t g_rtos_lost_fix; /* задача не стоїть у жодному списку */
+
+void rtos_wake_check(TaskHandle_t h, UBaseType_t waiting, uint8_t *stuck)
 {
-    static TCB_t   *s_last;
-    static uint32_t s_same;
-    if (pxCurrentTCB != s_last) {
-        s_last = pxCurrentTCB;
-        s_same = 0U;
-    } else if (++s_same == 2000U) {
-        uint32_t *psp;
-        char line[96];
-        __asm volatile ("mrs %0, psp" : "=r" (psp));
-        (void)fmt_snprintf(line, sizeof line, "\r\nSTALL task=%s pc=%08lx lr=%08lx top=%u\r\n",
-                           pxCurrentTCB->pcTaskName, (unsigned long)psp[6],
-                           (unsigned long)psp[5], (unsigned)uxTopReadyPriority);
-        platform_uart_puts_raw(line);
+    TCB_t *t = (TCB_t *)h;
+    const List_t *c = (const List_t *)listLIST_ITEM_CONTAINER(&t->xStateListItem);
+    const List_t *e = (const List_t *)listLIST_ITEM_CONTAINER(&t->xEventListItem);
+    int lost = (c == NULL);
+    int asleep = (waiting > 0U) && (c != &pxReadyTasksLists[t->uxPriority]) &&
+                 (e != NULL) && (e != &xPendingReadyList);
+
+    if (t == pxCurrentTCB || uxSchedulerSuspended != 0U || !(lost || asleep)) {
+        *stuck = 0U;
+        return;
     }
+    if (++*stuck < 2U) {
+        return;
+    }
+    *stuck = 0U;
+    if (lost) {
+        g_rtos_lost_fix++;
+    } else {
+        g_rtos_wake_fix++;
+        (void)uxListRemove(&t->xEventListItem);
+        (void)uxListRemove(&t->xStateListItem);
+    }
+    prvAddTaskToReadyList(t);
+    xYieldPendings[0] = pdTRUE; /* планувальник сам вибере вищий пріоритет */
 }
 #endif

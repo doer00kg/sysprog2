@@ -9,6 +9,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
+#include "rtos_debug.h"
 #include "bsp.h"
 #include "app_qp.h"
 #include "app_sched.h"
@@ -23,6 +24,7 @@ typedef struct {
     uint16_t stack_words;
     uint16_t queue_len;
     uint8_t  q_max;
+    uint8_t  stuck; /* тіків поспіль у неможливому стані (rtos_wake_check) */
 } ao_info_t;
 
 #define MAX_TASKS (QF_MAX_ACTIVE + 1U)
@@ -69,6 +71,13 @@ void vApplicationGetIdleTaskMemory(StaticTask_t **tcb, StackType_t **stack, conf
 void bsp_tick_from_isr(void)
 {
     BaseType_t woken = pdFALSE;
+    unsigned p;
+    for (p = 1U; p <= QF_MAX_ACTIVE; p++) {
+        if (s_ao[p].ao != 0) {
+            rtos_wake_check(s_ao[p].ao->thread, uxQueueMessagesWaitingFromISR(s_ao[p].ao->eQueue),
+                            &s_ao[p].stuck);
+        }
+    }
     QTIMEEVT_TICK_FROM_ISR(0U, &woken, (void *)0);
     portYIELD_FROM_ISR(woken);
 }
@@ -183,9 +192,10 @@ void bsp_print_tasks(uint32_t imu_overruns)
             (unsigned long)(rt / (total / 1000U + 1U)), (unsigned)s_ts[i].usStackHighWaterMark,
             stack_words(s_ts[i].xHandle));
     }
-    out("OS tick_hz=%lu switches=%lu window_us=%lu imu_overruns=%lu create_fail=0 topfix=%lu\r\n",
+    out("OS tick_hz=%lu switches=%lu window_us=%lu imu_overruns=%lu topfix=%lu wakefix=%lu lostfix=%lu\r\n",
         (unsigned long)configTICK_RATE_HZ, (unsigned long)(g_rtos_switches - s_sw0),
-        (unsigned long)total, (unsigned long)imu_overruns, (unsigned long)g_rtos_top_fix);
+        (unsigned long)total, (unsigned long)imu_overruns, (unsigned long)g_rtos_top_fix,
+        (unsigned long)g_rtos_wake_fix, (unsigned long)g_rtos_lost_fix);
 }
 
 void bsp_print_stack(void)
