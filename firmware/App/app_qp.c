@@ -277,11 +277,13 @@ static QState Imu_serving(Imu * const me, QEvt const * const e)
         mpu6050_raw_t raw = k_raw0;
         int r = 0;
         uint32_t now = platform_millis();
+        uint32_t t0 = platform_cycles();
         app_imu_begin(now); /* джитер - на початку обробки TICK, як у ЛР4 */
         if (app_imu_sensor_ok()) {
             r = app_imu_read(&raw);
         }
         app_imu_finish(now, &raw, r);
+        perf_add(&g_app_task[T_IMU], platform_cycles() - t0, g_app_cpu);
         imu_schedule(me);
         if (r || !app_imu_sensor_ok()) {
             me->fails = 0U;
