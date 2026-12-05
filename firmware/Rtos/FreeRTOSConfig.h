@@ -58,6 +58,7 @@
 #define configUSE_TICK_HOOK                     1  /* час HAL (uwTick) і вимір вартості тіку */
 #define configCHECK_FOR_STACK_OVERFLOW          STACK_CHECK
 #define configUSE_MALLOC_FAILED_HOOK            1
+#define configINCLUDE_FREERTOS_TASK_C_ADDITIONS_H 1 /* rtos_task_where: діагностика задачі btn */
 #define configUSE_TRACE_FACILITY                1  /* uxTaskGetSystemState для TASKS і STACK */
 #define configUSE_STATS_FORMATTING_FUNCTIONS    0  /* vTaskGetRunTimeStats тягне sprintf: свій вивід */
 #define configGENERATE_RUN_TIME_STATS           1

@@ -22,6 +22,7 @@
 #include "task.h"
 #include "queue.h"
 #include "semphr.h"
+#include "rtos_debug.h"
 
 #include "app.h"
 #include "app_sched.h"
@@ -68,6 +69,8 @@ static perf_stat_t s_hk_stat  = { .name = "hk" };
 static uint32_t    s_bus_timeouts;
 static uint32_t    s_imu_overruns;
 static uint32_t    s_btn_wakes, s_btn_released, s_btn_extra, s_btn_settle_max; /* діагностика btn */
+static volatile uint32_t s_btn_hooks; /* сповіщень з переривання кнопки */
+static volatile uint8_t  s_btn_stage; /* де задача btn: 1 чекає, 2 пауза, 3 перевірка, 4 обробка */
 static volatile uint32_t s_csw_t0;
 static uint32_t    s_q_sent, s_q_lost, s_q_max;
 static uint32_t    s_idle_last, s_win_t0;
@@ -157,6 +160,7 @@ void platform_button_hook(void)
 {
     BaseType_t woken = pdFALSE;
     if (s_h_btn != 0) {
+        s_btn_hooks++;
         vTaskNotifyGiveFromISR(s_h_btn, &woken);
         portYIELD_FROM_ISR(woken);
     }
@@ -179,6 +183,7 @@ static void task_btn(void *arg)
 {
     (void)arg;
     for (;;) {
+        s_btn_stage = 1U;
         (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
         if (s_csw_t0 != 0U) {
             perf_add(&s_csw, platform_cycles() - s_csw_t0, g_app_cpu);
@@ -186,7 +191,9 @@ static void task_btn(void *arg)
             continue;
         }
         s_btn_wakes++;
+        s_btn_stage = 2U;
         vTaskDelay(pdMS_TO_TICKS(BTN_SETTLE_MS) ? pdMS_TO_TICKS(BTN_SETTLE_MS) : 1U);
+        s_btn_stage = 3U;
         if (ulTaskNotifyTake(pdTRUE, 0) != 0U) {
             s_btn_extra++; /* ще одне сповіщення за час паузи */
         }
@@ -195,6 +202,7 @@ static void task_btn(void *arg)
             if (since > s_btn_settle_max) {
                 s_btn_settle_max = since;
             }
+            s_btn_stage = 4U;
             if (app_run_task(T_BTN, app_button_burst, platform_millis()) == 0U) {
                 s_btn_released++;
             }
@@ -463,6 +471,16 @@ void app_sched_stats_extra(void)
     out("BTNRT wakes=%lu released_at_check=%lu extra_notify=%lu settle_max_us=%lu\r\n",
         (unsigned long)s_btn_wakes, (unsigned long)s_btn_released, (unsigned long)s_btn_extra,
         (unsigned long)(s_btn_settle_max / g_app_cpu));
+    {
+        rtos_where_t w;
+        rtos_task_where(s_h_btn, &w);
+        out("BTNTCB hooks=%lu stage=%u list=%c rp=%u ev=%c prio=%u base=%u top=%u rlen=%u plen=%u "
+            "nst=%u nval=%lu item=%lu tick=%lu next=%lu susp=%u cur=%u\r\n",
+            (unsigned long)s_btn_hooks, s_btn_stage, w.list, w.ready_prio, w.event, w.prio,
+            w.base_prio, w.top_ready, w.ready_len, w.pending_len, w.notify_state,
+            (unsigned long)w.notify_value, (unsigned long)w.item_value, (unsigned long)w.tick,
+            (unsigned long)w.next_unblock, w.suspended, w.is_current);
+    }
     out("QUEUE name=log len=%u sent=%lu lost=%lu max_used=%lu\r\n", LOGQ_LEN,
         (unsigned long)s_q_sent, (unsigned long)s_q_lost, (unsigned long)s_q_max);
 }
