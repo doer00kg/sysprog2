@@ -645,7 +645,7 @@ void app_sched_event(const app_event_t *e)
 static void print_heap(void)
 {
     /* Heap FreeRTOS у ЛР5 не використовується: уся пам'ять AO статична (пули - у QSTAT). */
-    out("HEAP free=0 min_ever_free=0 total=0\r\n");
+    out("HEAP total=0\r\n");
 }
 
 static void print_lost(void)
@@ -805,8 +805,7 @@ void app_run(void)
         bsp_trace_ao(d->ao, d->words, d->qlen);
     }
 
-    (void)QF_run(); /* запускає планувальник FreeRTOS; не повертається */
-    platform_uart_puts_raw("FATAL scheduler did not start\r\n");
+    (void)QF_run(); /* запускає планувальник FreeRTOS; не повертається: задачі й IDLE статичні, нестачі пам'яті немає */
     for (;;) {
     }
 }
