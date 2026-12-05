@@ -5,8 +5,9 @@
  * app.c містить усе, що робить продукт, і однаковий вимірювальний код. Як і коли ці
  * функції викликаються, вирішує один з двох файлів, що збираються на вибір:
  *   app_loop.c - super loop з ЛР3 (make VARIANT=superloop);
- *   app_rtos.c - задачі FreeRTOS (make VARIANT=freertos, за замовчуванням).
- * Обидва файли реалізують функції app_sched_* нижче.
+ *   app_rtos.c - задачі FreeRTOS (make VARIANT=freertos, за замовчуванням);
+ *   app_qp.c   - активні об'єкти QP/C поверх FreeRTOS (make VARIANT=qpc, ЛР5).
+ * Кожен з них реалізує функції app_sched_* нижче.
  */
 #ifndef APP_SCHED_H
 #define APP_SCHED_H
@@ -14,6 +15,7 @@
 #include <stdint.h>
 #include "metrics.h"
 #include "cmd.h"
+#include "mpu6050.h"
 
 /* ---- Частини продукту ("задачі"), однакові для обох моделей ---------------------------- */
 enum { T_BTN, T_IMU, T_ADC, T_TRAJ, T_CMD, T_LED, T_LOG, T_COUNT };
@@ -29,7 +31,12 @@ uint32_t app_run_task(unsigned id, int (*fn)(uint32_t), uint32_t now);
 
 /* Тіла частин. Кожна сама перевіряє, чи настав її час (крім imu: час визначає викликач). */
 int  app_imu_due(uint32_t now);
-int  app_imu_run(uint32_t now);
+int  app_imu_run(uint32_t now);      /* super loop, FreeRTOS: увесь запуск разом */
+/* ЛР5: той самий запуск частинами - читання робить AO Bus, решту AO Imu */
+void app_imu_begin(uint32_t now);
+int  app_imu_read(mpu6050_raw_t *raw);
+void app_imu_finish(uint32_t now, const mpu6050_raw_t *raw, int r);
+int  app_imu_sensor_ok(void);
 int  app_button_poll(uint32_t now);   /* super loop: опитування з антидребезгом */
 int  app_button_burst(uint32_t now);  /* FreeRTOS: реакція на початок пачки фронтів з EXTI */
 int  app_adc_poll(uint32_t now);
@@ -38,6 +45,9 @@ int  app_cmd_poll(uint32_t now);      /* одна команда за викли
 int  app_led_poll(uint32_t now);
 int  app_log_poll(uint32_t now);
 void app_dump(void);
+void app_dump_begin(void);            /* ЛР5: DUMP по рядку за крок */
+int  app_dump_step(unsigned *i);
+void app_dump_end(void);
 uint32_t app_period_ms(void);
 
 /* Події, які друкує лог (у FreeRTOS - через чергу задачі log, щоб задача-джерело не чекала UART). */
