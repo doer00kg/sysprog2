@@ -25,4 +25,6 @@ void rtos_ready_check(void);
 extern volatile uint32_t g_rtos_top_fix;
 extern volatile uint8_t  g_rtos_top_fix_prio;
 
+void rtos_stall_check(void); /* ЛР5: задача, що не віддає процесор (лише APP_QP) */
+
 #endif

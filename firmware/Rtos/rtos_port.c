@@ -27,6 +27,7 @@ void vApplicationTickHook(void)
     perf_add(&g_rtos_tick, dt, 48U);
     rtos_ready_check();
 #ifdef APP_QP
+    rtos_stall_check();
     bsp_tick_from_isr(); /* ЛР5: часові події QP (App/bsp.c) */
 #endif
 }

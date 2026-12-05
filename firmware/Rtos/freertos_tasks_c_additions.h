@@ -71,3 +71,27 @@ void rtos_ready_check(void)
         }
     }
 }
+
+#ifdef APP_QP
+#include "fmt.h"
+#include "platform.h"
+/* ЛР5, F_fault: прошивка замовкає посеред STATS без жодного FATAL. Якщо та сама задача
+ * не віддає процесор 2 с, друкуємо її ім'я і адресу, де її перервав тік (один раз). */
+void rtos_stall_check(void)
+{
+    static TCB_t   *s_last;
+    static uint32_t s_same;
+    if (pxCurrentTCB != s_last) {
+        s_last = pxCurrentTCB;
+        s_same = 0U;
+    } else if (++s_same == 2000U) {
+        uint32_t *psp;
+        char line[96];
+        __asm volatile ("mrs %0, psp" : "=r" (psp));
+        (void)fmt_snprintf(line, sizeof line, "\r\nSTALL task=%s pc=%08lx lr=%08lx top=%u\r\n",
+                           pxCurrentTCB->pcTaskName, (unsigned long)psp[6],
+                           (unsigned long)psp[5], (unsigned)uxTopReadyPriority);
+        platform_uart_puts_raw(line);
+    }
+}
+#endif
