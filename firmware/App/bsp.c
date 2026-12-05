@@ -80,6 +80,11 @@ uint32_t bsp_ms_to_ticks(uint32_t ms)
     return (t == 0U) ? 1U : t;
 }
 
+uint32_t bsp_ticks(void)
+{
+    return (uint32_t)xTaskGetTickCount();
+}
+
 int bsp_running(void)
 {
     return xTaskGetSchedulerState() == taskSCHEDULER_RUNNING;

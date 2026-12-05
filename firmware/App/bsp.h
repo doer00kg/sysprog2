@@ -12,6 +12,7 @@
 #include "qpc.h"
 
 uint32_t bsp_ms_to_ticks(uint32_t ms);           /* не менше 1 тіку */
+uint32_t bsp_ticks(void);                       /* лічильник тіків ОС */
 int      bsp_running(void);                      /* планувальник уже запущено */
 void     bsp_trace_ao(QActive *ao, uint16_t stack_words, uint16_t queue_len);
 void     bsp_snapshot_runtime(void);             /* RESET: частки TASKS від цього моменту */

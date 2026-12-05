@@ -44,7 +44,7 @@
 #define STK_HK        80U
 
 #define QLEN_BTN      6U
-#define QLEN_IMU      32U   /* FAULT 2: читання 100 мс у тайм-ауті - ~20 TICK чекають у черзі */
+#define QLEN_IMU      6U    /* TICK одноразовий: у черзі щонайбільше TICK, RETRY і запит Hk */
 #define QLEN_CONSOLE  16U
 #define QLEN_TRAJ     32U   /* STATS (~400 мс на пріоритеті 4) - ~20 TRAJ_TICK у черзі */
 #define QLEN_HK       8U
@@ -199,9 +199,7 @@ typedef struct {
     QActive  super;
     QTimeEvt tick;
     QTimeEvt retry;
-    uint32_t period;
-    uint32_t last_ms;  /* початок останнього виконаного відліку */
-    uint32_t nom_ms;   /* номінальний момент поточного TICK */
+    uint32_t nom;      /* номінальний момент наступного TICK, тіки ОС */
     uint8_t  fails;
 } Imu;
 
@@ -213,10 +211,19 @@ static QState Imu_active(Imu * const me, QEvt const * const e);
 static QState Imu_serving(Imu * const me, QEvt const * const e);
 static QState Imu_fault(Imu * const me, QEvt const * const e);
 
-static void imu_arm(Imu * const me)
+/* Наступний TICK - одноразова часова подія на номінальний момент nom = nom + період, як
+ * xTaskDelayUntil у ЛР4. Якщо відлік тривав довше за період (тайм-аут шини, HOLD, BURN),
+ * момент уже минув: період пропущено, наступний TICK - через 1 тік (як vTaskDelay(1) у ЛР4).
+ * У черзі ніколи немає більше одного TICK, тож довгі кроки не накопичують подій. */
+static void imu_schedule(Imu * const me)
 {
-    uint32_t t = bsp_ms_to_ticks(me->period);
-    QTimeEvt_armX(&me->tick, t, t);
+    uint32_t now = bsp_ticks();
+    me->nom += bsp_ms_to_ticks(app_period_ms());
+    if ((int32_t)(me->nom - now) <= 0) {
+        s_imu_overruns++;
+        me->nom = now + 1U;
+    }
+    QTimeEvt_armX(&me->tick, me->nom - now, 0U);
 }
 
 static void bus_reply(BusReqEvt const *rq, int ok, uint32_t wait)
@@ -241,33 +248,10 @@ static int bus_temp(uint32_t hold_us)
 static QState Imu_initial(Imu * const me, void const * const par)
 {
     (void)par;
-    me->period = app_period_ms();
-    me->last_ms = 0U;
-    me->nom_ms = 0U;
+    me->nom = bsp_ticks();
     me->fails = 0U;
-    imu_arm(me);
+    imu_schedule(me);
     return Q_TRAN(&Imu_serving);
-}
-
-/* Вчасний TICK? Номінальні моменти TICK ідуть рівно через period. Якщо Imu відстав від
- * номіналу на цілий період (довгий крок: тайм-аут шини, HOLD, BURN), TICK, що накопичились
- * у черзі, пропускаються без роботи - як pdFALSE від xTaskDelayUntil у ЛР4. */
-static int imu_tick_due(Imu * const me)
-{
-    uint32_t now = platform_millis();
-    if (app_period_ms() != me->period) { /* команда PERIOD */
-        me->period = app_period_ms();
-        (void)QTimeEvt_disarm(&me->tick);
-        imu_arm(me);
-        me->nom_ms = 0U;
-    }
-    me->nom_ms = (me->nom_ms == 0U) ? now : me->nom_ms + me->period;
-    if ((int32_t)(now - me->nom_ms) >= (int32_t)me->period) {
-        s_imu_overruns++;
-        return 0;
-    }
-    me->last_ms = now;
-    return 1;
 }
 
 /* Суперстан: обслуговування запитів до шини - спільне; fault його перевизначає. */
@@ -292,14 +276,13 @@ static QState Imu_serving(Imu * const me, QEvt const * const e)
     case TICK_SIG: {
         mpu6050_raw_t raw = k_raw0;
         int r = 0;
-        if (!imu_tick_due(me)) {
-            return Q_HANDLED();
-        }
-        app_imu_begin(me->last_ms); /* джитер - на початку обробки TICK, як у ЛР4 */
+        uint32_t now = platform_millis();
+        app_imu_begin(now); /* джитер - на початку обробки TICK, як у ЛР4 */
         if (app_imu_sensor_ok()) {
             r = app_imu_read(&raw);
         }
-        app_imu_finish(me->last_ms, &raw, r);
+        app_imu_finish(now, &raw, r);
+        imu_schedule(me);
         if (r || !app_imu_sensor_ok()) {
             me->fails = 0U;
         } else if (++me->fails >= BUS_FAIL_MAX) {
@@ -326,10 +309,9 @@ static QState Imu_fault(Imu * const me, QEvt const * const e)
         (void)QTimeEvt_disarm(&me->retry);
         return Q_HANDLED();
     case TICK_SIG: /* відлік без обміну: помилка, серво в нейтралі (FR-02) */
-        if (imu_tick_due(me)) {
-            app_imu_begin(me->last_ms);
-            app_imu_finish(me->last_ms, &k_raw0, -1);
-        }
+        app_imu_begin(platform_millis());
+        app_imu_finish(platform_millis(), &k_raw0, -1);
+        imu_schedule(me);
         return Q_HANDLED();
     case BUS_REQ_SIG: {
         BusReqEvt const *rq = Q_EVT_CAST(BusReqEvt);
