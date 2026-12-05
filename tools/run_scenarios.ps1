@@ -1,10 +1,11 @@
-# LR3/LR4: build one firmware variant and run Wokwi CLI scenarios on it (form B).
+# LR3/LR4/LR5: build one firmware variant and run Wokwi CLI scenarios on it (form B).
 # Run from the project root:
 #   $env:WOKWI_CLI_TOKEN = "wok_..."        # never store the token in the repository
 #   powershell -ExecutionPolicy Bypass -File tools/run_scenarios.ps1 -Variant superloop
 #   powershell -ExecutionPolicy Bypass -File tools/run_scenarios.ps1 -Variant freertos
 #   powershell -ExecutionPolicy Bypass -File tools/run_scenarios.ps1 -Variant freertos -Make "TICK_HZ=100" S3_worst
 #   powershell -ExecutionPolicy Bypass -File tools/run_scenarios.ps1 -Variant freertos T_long
+#   powershell -ExecutionPolicy Bypass -File tools/run_scenarios.ps1 -Variant qpc   (LR5: docs/metrics/lab5/)
 #
 # Steps: build firmware in Docker (make VARIANT=... plus -Make options), run every scenario with
 # wokwi-cli, write UART output to docs/metrics/lab4/<variant><options>/<name>.log, then parse
@@ -35,7 +36,8 @@ if (-not (Get-Command wokwi-cli -ErrorAction SilentlyContinue)) {
 # Folder name: variant + options, e.g. freertos_TICK_HZ=100 -> freertos_tick100
 $tag = $Variant
 if ($Make) { $tag += "_" + (($Make -replace "TICK_HZ=", "tick" -replace "RTOS_HEAP=", "heap" -replace "STACK_CHECK=0", "nostackcheck" -replace "\s+", "_").ToLower()) }
-$logDir = "docs/metrics/lab4/$tag"
+$lab = if ($Variant -eq "qpc") { "lab5" } else { "lab4" }
+$logDir = "docs/metrics/$lab/$tag"
 
 if (-not $NoBuild) {
     Write-Host "== Build: make VARIANT=$Variant $Make" -ForegroundColor Cyan
@@ -52,6 +54,9 @@ if (-not $Names -or $Names.Count -eq 0) {
     $Names = @("S1_idle", "S2_nominal", "S3_worst", "L_longop", "E_events", "U_flood", "F_fault", "B_break", "V_capture")
     if ($Variant -eq "freertos" -and -not $Make) {
         $Names += @("O_inversion", "O_starve", "O_qflood", "O_csw", "O_alloc", "O_ovf")
+    }
+    if ($Variant -eq "qpc" -and -not $Make) {
+        $Names += @("O_inversion", "O_pool", "O_ovf")
     }
 }
 

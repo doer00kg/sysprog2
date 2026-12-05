@@ -1,0 +1,29 @@
+name: 'LR5 9.3.5 event pool exhaustion: Q_NEW_X loses, Q_NEW -> Q_onError'
+version: 1
+author: 'Motion-Mirror LR3/LR4 (tools/gen_scenarios.py)'
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "\n"
+  - write-serial: "RESET\n"
+  - wait-serial: 'OK RESET'
+  - delay: 1000ms
+  - write-serial: "QSTAT\n"
+  - delay: 300ms
+  - write-serial: "ALLOC 15\n"
+  - delay: 300ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 120ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 500ms
+  - write-serial: "QSTAT\n"
+  - delay: 300ms
+  - write-serial: "ALLOC 1\n"
+  - delay: 300ms
+  - write-serial: "HOG 0\n"
+  - delay: 1500ms

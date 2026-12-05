@@ -83,5 +83,10 @@
     "title": "boot only (heap exhaustion at start: make RTOS_HEAP=...)",
     "est_ms": 3000,
     "timeout_ms": 34500
+  },
+  "O_pool": {
+    "title": "LR5 9.3.5 event pool exhaustion: Q_NEW_X loses, Q_NEW -> Q_onError",
+    "est_ms": 5873,
+    "timeout_ms": 38810
   }
 }

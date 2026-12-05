@@ -292,6 +292,16 @@ def o_ovf():
     return s
 
 
+def o_pool():
+    s = Scenario("O_pool", "LR5 9.3.5 event pool exhaustion: Q_NEW_X loses, Q_NEW -> Q_onError")
+    # Пул подій QP - 16 блоків. ALLOC 15 лишає 1: Q_NEW_X із запасом 1 (подія кнопки для
+    # журналу) уже не отримує блок - втрата з лічильником. Потім ALLOC 1 забирає останній, і
+    # Q_NEW без запасу (HOG 0 -> подія CFG) зупиняє прошивку в Q_onError (модуль qf_dyn).
+    s.boot().reset().delay(1000).cmd("QSTAT").delay(300).cmd("ALLOC 15").delay(300)
+    s.press().delay(500).cmd("QSTAT").delay(300).cmd("ALLOC 1").delay(300).cmd("HOG 0").delay(1500)
+    return s
+
+
 def o_boot():
     s = Scenario("O_boot", "boot only (heap exhaustion at start: make RTOS_HEAP=...)")
     # Без очікування READY: при нестачі heap прошивка до READY не доходить.
@@ -304,7 +314,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     scenarios = [s1_idle(), s2_nominal(rng), s3_worst(rng), l_longop(), e_events(rng),
                  u_flood(), f_fault(), b_break(), v_capture(), t_long(60),
-                 o_inversion(), o_starve(), o_qflood(), o_csw(), o_alloc(), o_ovf(), o_boot()]
+                 o_inversion(), o_starve(), o_qflood(), o_csw(), o_alloc(), o_ovf(), o_boot(), o_pool()]
     manifest = {}
     for s in scenarios:
         (OUT / f"{s.name}.yaml").write_text(s.render(), encoding="utf-8")
