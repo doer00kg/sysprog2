@@ -1,0 +1,1 @@
+QP/C 8.1.6 (https://github.com/QuantumLeaps/qpc, commit 399376b539e5eeafa7d79a44a0622d19464d8141), license GPLv3 (LICENSE.txt). Copied: include/, src/qf/, ports/freertos/.
