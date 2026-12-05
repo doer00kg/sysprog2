@@ -177,7 +177,8 @@ LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BU
 #######################################
 # ЛР3: версія збірки (git-хеш) у прошивці: firmware/build/version.c
 #######################################
-GIT_HASH := $(shell git -c safe.directory='*' describe --always --dirty --abbrev=7 2>/dev/null || echo unknown)
+# -dirty лише за змін у firmware/: логи вимірювань у docs/ на прошивку не впливають
+GIT_HASH := $(shell git -c safe.directory='*' describe --always --abbrev=7 2>/dev/null || echo unknown)$(shell git -c safe.directory='*' diff --quiet HEAD -- . 2>/dev/null || echo -dirty)
 VERSION_SRC = $(BUILD_DIR)/version.c
 OBJECTS_EXTRA = $(BUILD_DIR)/version.o
 

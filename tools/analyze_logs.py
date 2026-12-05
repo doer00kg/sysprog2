@@ -21,6 +21,16 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOGS = ROOT / "docs" / "metrics" / "logs"
+SCEN = ROOT / "tools" / "scenarios"
+
+
+def scen_presses(name):
+    """Скільки натискань кнопки робить сценарій (з YAML). Лічильник прошивки BTN presses
+    рахує пачки фронтів і може дати +1 від дребезгу, тож втрати рахуємо від сценарію."""
+    f = SCEN / f"{name}.yaml"
+    if not f.exists():
+        return None
+    return len(re.findall(r"part-id: btn\s+control: pressed\s+value: 1", f.read_text(encoding="utf-8")))
 OUT_MD = ROOT / "docs" / "metrics" / "results.md"
 OUT_JSON = ROOT / "docs" / "metrics" / "results.json"
 
@@ -208,7 +218,7 @@ def main():
         row("Пропущені опитування IMU", lambda s, r: s.get("JIT", {}).get("missed"), req_txt="0 (NFR-01)"),
         row("Опитувань/с, min з [LOG]", lambda s, r: samples_min(r)[0], req_txt="≥ 190 (FR-03)"),
         row("Реакція на кнопку, затримка max", lambda s, r: g(s, "LAT", "btn", "max_us"), req_txt="≤ 50 мс (NFR-02)", is_time=True),
-        row("Натискань: побачено / оброблено", lambda s, r: f"{s.get('BTN', {}).get('presses')} / {s.get('BTN', {}).get('toggles')}",
+        row("Натискань: у сценарії / оброблено", lambda s, r: f"{scen_presses(r['name'])} / {s.get('BTN', {}).get('toggles')}",
             req_txt="без втрат (FR-08)"),
         row("Рух → PWM, затримка max", lambda s, r: g(s, "LAT", "motion", "max_us"), req_txt="< 50 мс (FR-10)", is_time=True),
         row("Команда → відповідь, затримка max", lambda s, r: g(s, "LAT", "cmd", "max_us"), req_txt="≤ 100 мс (NFR-03)", is_time=True),
@@ -235,7 +245,8 @@ def main():
         add("NFR-01", "інтервал IMU, max", fmt_us(gap1), fmt_us(gap3),
             gap3 is not None and gap3 <= REQ["imu_gap_max_us"], gap1 is not None and gap1 <= REQ["imu_gap_max_us"])
         b1, b3 = g(s1, "LAT", "btn", "max_us"), g(s3, "LAT", "btn", "max_us")
-        lost3 = s3.get("BTN", {}).get("presses", 0) - s3.get("BTN", {}).get("toggles", 0)
+        sp3 = scen_presses("S3_worst")
+        lost3 = max(0, (sp3 if sp3 is not None else s3.get("BTN", {}).get("presses", 0)) - s3.get("BTN", {}).get("toggles", 0))
         add("NFR-02 / FR-08", "кнопка: затримка max, втрати", fmt_us(b1), f"{fmt_us(b3)}, втрачено {lost3}",
             b3 is not None and b3 <= REQ["btn_lat_max_us"] and lost3 <= 0, b1 is None or b1 <= REQ["btn_lat_max_us"])
         m1, m3 = g(s1, "LAT", "motion", "max_us"), g(s3, "LAT", "motion", "max_us")
