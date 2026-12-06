@@ -341,7 +341,6 @@ static QState Imu_fault(Imu * const me, QEvt const * const e)
 typedef struct {
     QActive  super;
     QTimeEvt log_tick;
-    QTimeEvt dump_te;  /* пауза в 1 тік між рядками DUMP */
     unsigned dump_i;
     uint8_t  dumping;
     uint8_t  dump_req;
@@ -352,6 +351,8 @@ static Console l_console;
 QActive * const AO_Console = &l_console.super;
 
 static const QEvt k_start     = QEVT_INITIALIZER(START_SIG);
+static const QEvt k_dump_step = QEVT_INITIALIZER(DUMP_STEP_SIG);
+static const QEvt k_pace      = QEVT_INITIALIZER(PACE_SIG);
 
 static QState Console_initial(Console * const me, void const * const par);
 static QState Console_active(Console * const me, QEvt const * const e);
@@ -427,18 +428,20 @@ static QState Console_dumping(Console * const me, QEvt const * const e)
         me->dumping = 1U;
         me->dump_i = 0U;
         app_dump_begin();
-        QTimeEvt_armX(&me->dump_te, 1U, 0U);
+        QACTIVE_POST(&me->super, &k_dump_step, me);
         return Q_HANDLED();
     case Q_EXIT_SIG:
         me->dumping = 0U;
-        (void)QTimeEvt_disarm(&me->dump_te);
         return Q_HANDLED();
     case DUMP_STEP_SIG:
-        /* Один рядок за крок (~4 мс блокувального виводу). Наступний крок - через тік, а не
-         * одразу: інакше Console (пріоритет 4) був би готовий увесь DUMP і Traj, Hk та IDLE
-         * не отримували б процесор (черга Traj переповнювалась - Q_onError qf_port 630). */
+        /* Один рядок за крок (~4 мс блокувального виводу). Наступний крок замовляє фоновий
+         * Hk (пріоритет 1): PACE повертається DUMP_STEP лише тоді, коли Imu, Btn, Traj і
+         * решта подій Console вже оброблені - DUMP іде у фоні, як задача dump (1) у ЛР4.
+         * Самопублікація DUMP_STEP тримала б Console (4) готовою весь DUMP і Traj не
+         * отримувала б процесор; пауза часовою подією в 1 тік давала довгі DUMP і зависання
+         * (журнал ЛР5). Команди обробляються між рядками. */
         if (app_dump_step(&me->dump_i)) {
-            QTimeEvt_armX(&me->dump_te, 1U, 0U);
+            QACTIVE_POST(AO_Hk, &k_pace, me);
             return Q_HANDLED();
         }
         app_dump_end();
@@ -544,6 +547,9 @@ static QState Hk_active(Hk * const me, QEvt const * const e)
         }
         return Q_HANDLED();
     }
+    case PACE_SIG: /* фоновий темп DUMP: Hk отримує процесор останнім серед AO */
+        QACTIVE_POST(AO_Console, &k_dump_step, me);
+        return Q_HANDLED();
     case HK_TICK_SIG: /* у waiting: попередній запит ще не виконано - лише перезапуск */
         if (me->hold_us != 0U) {
             QTimeEvt_armX(&me->te, bsp_ms_to_ticks(HK_MS), 0U);
@@ -790,7 +796,6 @@ void app_run(void)
     QF_init();
     QF_poolInit(l_pool, sizeof l_pool, sizeof l_pool[0]);
     QTimeEvt_ctorX(&l_traj.hog_te, &l_traj.super, HOG_TICK_SIG, 0U);
-    QTimeEvt_ctorX(&l_console.dump_te, &l_console.super, DUMP_STEP_SIG, 0U);
     QTimeEvt_ctorX(&l_imu.retry, &l_imu.super, RETRY_SIG, 0U);
     for (i = 0; i < sizeof k_ao / sizeof k_ao[0]; i++) {
         const ao_def_t *d = &k_ao[i];

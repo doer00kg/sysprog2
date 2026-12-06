@@ -19,7 +19,8 @@ enum AppSignals {
     START_SIG,               /* Console: перший крок після старту планувальника */
     LOG_TICK_SIG,            /* Console: 100 мс - лог, світлодіод, завантаження */
     PRINT_SIG,               /* Btn, Traj -> Console: подія для журналу */
-    DUMP_STEP_SIG,           /* Console -> Console: наступний рядок DUMP */
+    DUMP_STEP_SIG,           /* Hk -> Console: наступний рядок DUMP */
+    PACE_SIG,                /* Console -> Hk: рядок DUMP виведено, черга за фоновим AO */
     CFG_SIG,                 /* Console -> Traj, Hk: параметр сценарію інверсії */
     HOG_TICK_SIG,            /* Traj: наступна порція навантаження (HOG n) */
     HK_TICK_SIG,             /* Hk: 100 мс - службове читання шини */
