@@ -1,7 +1,7 @@
 /**
  * @file app.c
  * @brief Motion-Mirror: логіка продукту і вимірювальний код, спільні для super loop (ЛР3)
- *        і FreeRTOS (ЛР4).
+ *        і FreeRTOS (ЛР4), а також для активних об'єктів QP/C (ЛР5).
  *
  * Тут кожна частина продукту ("задача": imu, button, adc, traj, cmd, led, log) - функція,
  * яка робить свою роботу і повертає 1, якщо працювала. Хто і коли її викликає, вирішує
@@ -257,7 +257,7 @@ static void burn(uint32_t us)
     }
 }
 
-static void stat_line(const char *kind, const perf_stat_t *s)
+void app_stat_line(const char *kind, const perf_stat_t *s)
 {
     out("%s name=%s n=%lu min_us=%lu avg_us=%lu max_us=%lu\r\n", kind, s->name,
         (unsigned long)s->n, (unsigned long)cyc_to_us(s->min_cyc),
@@ -266,26 +266,34 @@ static void stat_line(const char *kind, const perf_stat_t *s)
 
 /* ---- Задача IMU: читання, фільтр, серво (FR-03...FR-06, FR-10) ---------------------------- */
 
-static void sample_imu(uint32_t now)
+/* Читання датчика по I2C з виміром часу. У ЛР5 викликає лише AO Bus - власник шини. */
+int app_imu_read(mpu6050_raw_t *raw)
 {
-    mpu6050_raw_t raw;
+    uint32_t t0 = platform_cycles();
+    int r = (mpu6050_read_raw(&s_imu, raw) == MPU6050_OK);
+    perf_add(&s_i2c, platform_cycles() - t0, g_app_cpu);
+    return r;
+}
+
+int app_imu_sensor_ok(void)
+{
+    return s_sensor_ok;
+}
+
+/* Обробка відліку: r = 1 - прочитано, 0 - помилка читання, -1 - шину не отримано. */
+static void imu_process(uint32_t now, const mpu6050_raw_t *raw, int r)
+{
     mpu6050_data_t d;
     float dt = (float)(now - s_last_sample) / 1000.0f;
-    uint32_t t0;
-    int r;
 
     s_last_sample = now;
     if (!s_sensor_ok) {
         return; /* FR-02: при помилці датчика серво лишається в нейтралі */
     }
-    if (!app_sched_bus_take()) {
+    if (r < 0) {
         s_read_errors++; /* шина зайнята довше за тайм-аут: відлік пропущено */
         return;
     }
-    t0 = platform_cycles();
-    r = (mpu6050_read_raw(&s_imu, &raw) == MPU6050_OK);
-    perf_add(&s_i2c, platform_cycles() - t0, g_app_cpu);
-    app_sched_bus_give();
     if (!r) {
         s_read_errors++;
         s_servo_us = SERVO_NEUTRAL_US;
@@ -300,7 +308,7 @@ static void sample_imu(uint32_t now)
         s_first_sample_us = platform_time_us();
     }
     s_samples++;
-    mpu6050_convert(&raw, &d);
+    mpu6050_convert(raw, &d);
     motion_filter_update(&s_filter, d.ax_g, d.ay_g, d.az_g, d.gx_dps, d.gy_dps, dt);
 
     if (!s_hold && s_traj.mode != TRAJ_PLAY) {
@@ -326,11 +334,13 @@ uint32_t app_period_ms(void)
     return s_period_ms;
 }
 
-int app_imu_run(uint32_t now)
+/* Початок запуску IMU: джитер (на самому початку) і маркер руху. */
+void app_imu_begin(uint32_t now)
 {
     uint32_t t;
     uint32_t t_mark;
 
+    (void)now;
     t = platform_cycles();
     if (s_imu_have_prev) {
         jitter_add(&s_jit, cyc_to_us(t - s_imu_prev_start), s_period_ms * 1000U);
@@ -350,13 +360,31 @@ int app_imu_run(uint32_t now)
         s_motion_pending = 0;
         s_motion_skipped++;
     }
-
     platform_probe(PLATFORM_PROBE_IMU, 1);
-    sample_imu(now);
+}
+
+/* Кінець запуску IMU: фільтр, серво, штучна робота BURN. */
+void app_imu_finish(uint32_t now, const mpu6050_raw_t *raw, int r)
+{
+    imu_process(now, raw, r);
     if (s_burn_us != 0U) {
         burn(s_burn_us);
     }
     platform_probe(PLATFORM_PROBE_IMU, 0);
+}
+
+/* Super loop і FreeRTOS: увесь запуск за один виклик, шина - через app_sched_bus_take. */
+int app_imu_run(uint32_t now)
+{
+    mpu6050_raw_t raw = { 0, 0, 0, 0, 0, 0, 0 };
+    int r = -1;
+
+    app_imu_begin(now);
+    if (s_sensor_ok && app_sched_bus_take()) {
+        r = app_imu_read(&raw);
+        app_sched_bus_give();
+    }
+    app_imu_finish(now, &raw, r);
     return 1;
 }
 
@@ -472,34 +500,59 @@ int app_traj_poll(uint32_t now)
 
 /* ---- Довга операція: вивантаження траєкторії (FR-13) ------------------------------------ */
 
-void app_dump(void)
-{
-    char line[80];
-    uint32_t t0 = platform_cycles();
-    uint32_t b0 = out_bytes();
-    uint32_t dt;
-    uint32_t bytes;
-    unsigned i;
-    unsigned k;
+static uint32_t s_dump_t0, s_dump_b0;
 
+void app_dump_begin(void)
+{
+    s_dump_t0 = platform_cycles();
+    s_dump_b0 = out_bytes();
     out("EVT t_us=%lu name=dump_start\r\n", (unsigned long)platform_time_us());
     out("DUMP begin n=%u valid=%u\r\n", TRAJ_CAP, s_traj.count);
-    for (i = 0; i < TRAJ_CAP; i += DUMP_PER_LINE) {
-        int n = 0;
-        for (k = 0; k < DUMP_PER_LINE && i + k < TRAJ_CAP; k++) {
-            n += fmt_snprintf(line + n, sizeof line - (unsigned)n, (k == 0U) ? "%u" : ",%u",
-                              traj_get(&s_traj, i + k));
-        }
-        out("%s\r\n", line);
+}
+
+/* Один рядок DUMP (DUMP_PER_LINE значень) з позиції *i. 0 - рядків більше немає. */
+int app_dump_step(unsigned *i)
+{
+    char line[80];
+    int n = 0;
+    unsigned k;
+
+    if (*i >= TRAJ_CAP) {
+        return 0;
     }
+    for (k = 0; k < DUMP_PER_LINE && *i + k < TRAJ_CAP; k++) {
+        n += fmt_snprintf(line + n, sizeof line - (unsigned)n, (k == 0U) ? "%u" : ",%u",
+                          traj_get(&s_traj, *i + k));
+    }
+    out("%s\r\n", line);
+    *i += DUMP_PER_LINE;
+    return 1;
+}
+
+void app_dump_end(void)
+{
+    uint32_t dt;
+    uint32_t bytes;
+
     out("DUMP end\r\n");
-    dt = platform_cycles() - t0;
-    bytes = out_bytes() - b0;
+    dt = platform_cycles() - s_dump_t0;
+    bytes = out_bytes() - s_dump_b0;
     perf_add(&s_dump, dt, g_app_cpu);
     /* Розрахунок для порівняння: 8N1 = 10 біт на байт, 115200 біт/с -> 86,8 мкс на байт */
     out("EVT t_us=%lu name=dump_done dur_us=%lu bytes=%lu calc_us=%lu\r\n",
         (unsigned long)platform_time_us(), (unsigned long)cyc_to_us(dt), (unsigned long)bytes,
         (unsigned long)(bytes * 3125U / 36U));
+}
+
+/* Super loop і FreeRTOS: уся довга операція за один виклик. */
+void app_dump(void)
+{
+    unsigned i = 0;
+
+    app_dump_begin();
+    while (app_dump_step(&i)) {
+    }
+    app_dump_end();
 }
 
 /* ---- Вивід метрик ----------------------------------------------------------------------- */
@@ -521,14 +574,14 @@ static void print_stats(void)
         (unsigned long)platform_time_us(), (unsigned long)s_period_ms, (unsigned long)s_burn_us,
         s_log_on, platform_i2c_fault());
     for (i = 0; i < T_COUNT; i++) {
-        stat_line("STAT", &g_app_task[i]);
+        app_stat_line("STAT", &g_app_task[i]);
     }
-    stat_line("STAT", &g_app_loop);
-    stat_line("STAT", &s_i2c);
-    stat_line("STAT", &s_dump);
-    stat_line("LAT", &s_lat_btn);
-    stat_line("LAT", &s_lat_motion);
-    stat_line("LAT", &s_lat_cmd);
+    app_stat_line("STAT", &g_app_loop);
+    app_stat_line("STAT", &s_i2c);
+    app_stat_line("STAT", &s_dump);
+    app_stat_line("LAT", &s_lat_btn);
+    app_stat_line("LAT", &s_lat_motion);
+    app_stat_line("LAT", &s_lat_cmd);
     out("JIT name=imu period_us=%lu n=%lu min_us=%ld max_us=%ld missed=%lu p99_le_us=%lu hist=%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu\r\n",
         (unsigned long)(s_period_ms * 1000U), (unsigned long)s_jit.n, (long)s_jit.min_us,
         (long)s_jit.max_us, (unsigned long)s_jit.missed, (unsigned long)jitter_p99_le_us(&s_jit),

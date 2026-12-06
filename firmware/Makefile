@@ -12,6 +12,7 @@ TARGET = firmware
 # ЛР4: модель виконання і параметри сценаріїв ОС
 #   make                      - FreeRTOS (ЛР4)
 #   make VARIANT=superloop    - super loop (ЛР3) на тому самому платформному шарі
+#   make VARIANT=qpc          - активні об'єкти QP/C поверх того самого FreeRTOS (ЛР5)
 #   make TICK_HZ=100          - частота тіку FreeRTOS (сценарій «вплив частоти тіку»)
 #   make RTOS_HEAP=3000       - розмір heap ОС (сценарій «вичерпання heap»)
 #   make STACK_CHECK=0        - без контролю переповнення стека
@@ -83,8 +84,26 @@ $(RTOS_DIR)/portable/GCC/ARM_CM0/port.c \
 $(RTOS_DIR)/portable/GCC/ARM_CM0/portasm.c \
 $(RTOS_DIR)/portable/MemMang/heap_1.c \
 Rtos/rtos_port.c
+else ifeq ($(VARIANT),qpc)
+OWN_PURE_SOURCES += App/app_qp.c App/bsp.c
+RTOS_DIR = Middlewares/FreeRTOS
+QPC_DIR = Middlewares/qpc
+C_SOURCES += \
+$(RTOS_DIR)/tasks.c \
+$(RTOS_DIR)/queue.c \
+$(RTOS_DIR)/list.c \
+$(RTOS_DIR)/portable/GCC/ARM_CM0/port.c \
+$(RTOS_DIR)/portable/GCC/ARM_CM0/portasm.c \
+Rtos/rtos_port.c \
+$(QPC_DIR)/src/qf/qep_hsm.c \
+$(QPC_DIR)/src/qf/qf_act.c \
+$(QPC_DIR)/src/qf/qf_dyn.c \
+$(QPC_DIR)/src/qf/qf_mem.c \
+$(QPC_DIR)/src/qf/qf_qact.c \
+$(QPC_DIR)/src/qf/qf_time.c \
+$(QPC_DIR)/ports/freertos/qf_port.c
 else
-$(error VARIANT must be superloop or freertos)
+$(error VARIANT must be superloop, freertos or qpc)
 endif
 
 C_SOURCES += $(OWN_PLATFORM_SOURCES) $(OWN_PURE_SOURCES)
@@ -136,8 +155,17 @@ C_INCLUDES =  \
 -IDevices \
 -IApp
 
-ifeq ($(VARIANT),freertos)
+ifneq ($(filter freertos qpc,$(VARIANT)),)
 C_DEFS += -DAPP_RTOS -DTICK_HZ=$(TICK_HZ)
+ifeq ($(VARIANT),qpc)
+C_DEFS += -DAPP_QP
+# Перевірки QP (Q_onError) лишаються там, де їх показують сценарії ЛР5: переповнення черги
+# (qf_port) і вичерпання пулу (qf_dyn). В інших модулях QP вони вимкнені: без цього прошивка
+# не вміщується в 32 КБ flash.
+QP_UNSAFE_OBJECTS = $(addprefix $(BUILD_DIR)/,qep_hsm.o qf_act.o qf_mem.o qf_qact.o qf_time.o)
+$(QP_UNSAFE_OBJECTS): CFLAGS += -DQ_UNSAFE
+C_INCLUDES += -isystem $(QPC_DIR)/include -isystem $(QPC_DIR)/ports/freertos
+endif
 ifdef RTOS_HEAP
 C_DEFS += -DRTOS_HEAP=$(RTOS_HEAP)
 endif
@@ -196,7 +224,7 @@ OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.s=.o)))
 
 # FreeRTOSConfig.h підключається з системного заголовка FreeRTOS.h, тому -MMD його не бачить:
 # без явної залежності зміна конфігурації не перезбирає ядро.
-ifeq ($(VARIANT),freertos)
+ifneq ($(filter freertos qpc,$(VARIANT)),)
 $(filter %.o,$(OBJECTS)): Rtos/FreeRTOSConfig.h Rtos/rtos_debug.h
 $(BUILD_DIR)/tasks.o: Rtos/freertos_tasks_c_additions.h Rtos/rtos_debug.h
 endif

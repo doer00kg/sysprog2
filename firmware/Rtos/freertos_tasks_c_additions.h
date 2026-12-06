@@ -33,7 +33,11 @@ void rtos_task_where(TaskHandle_t h, rtos_where_t *w)
     c = (const List_t *)listLIST_ITEM_CONTAINER(&t->xEventListItem);
     w->event = (c == NULL) ? 'N' : ((c == &xPendingReadyList) ? 'P' : 'E');
     w->prio = (uint8_t)t->uxPriority;
+#if (configUSE_MUTEXES == 1)
     w->base_prio = (uint8_t)t->uxBasePriority;
+#else
+    w->base_prio = (uint8_t)t->uxPriority; /* без м'ютексів базового пріоритету немає */
+#endif
     w->top_ready = (uint8_t)uxTopReadyPriority;
     w->ready_len = (uint8_t)listCURRENT_LIST_LENGTH(&pxReadyTasksLists[t->uxPriority]);
     w->pending_len = (uint8_t)listCURRENT_LIST_LENGTH(&xPendingReadyList);
@@ -67,3 +71,41 @@ void rtos_ready_check(void)
         }
     }
 }
+
+#ifdef APP_QP
+/* ЛР5, E_events і F_fault: задача AO зрідка «застрягає» - Imu заблокована на своїй черзі,
+ * хоча подія в черзі є (IMU замовкає назавжди), або задача, перервана посеред кроку, не
+ * повертається. Та сама родина, що проблема 15 ЛР4. Викликається з хука IDLE у критичній
+ * секції для кожної задачі AO: якщо стан неможливий два тіки поспіль, задача
+ * повертається в ready-список. */
+volatile uint32_t g_rtos_wake_fix; /* подія в черзі, задача заблокована */
+volatile uint32_t g_rtos_lost_fix; /* задача не стоїть у жодному списку */
+
+void rtos_wake_check(TaskHandle_t h, UBaseType_t waiting, uint8_t *stuck)
+{
+    TCB_t *t = (TCB_t *)h;
+    const List_t *c = (const List_t *)listLIST_ITEM_CONTAINER(&t->xStateListItem);
+    const List_t *e = (const List_t *)listLIST_ITEM_CONTAINER(&t->xEventListItem);
+    int lost = (c == NULL);
+    int asleep = (waiting > 0U) && (c != &pxReadyTasksLists[t->uxPriority]) &&
+                 (e != NULL) && (e != &xPendingReadyList);
+
+    if (t == pxCurrentTCB || uxSchedulerSuspended != 0U || !(lost || asleep)) {
+        *stuck = 0U;
+        return;
+    }
+    if (++*stuck < 2U) {
+        return;
+    }
+    *stuck = 0U;
+    if (lost) {
+        g_rtos_lost_fix++;
+    } else {
+        g_rtos_wake_fix++;
+        (void)uxListRemove(&t->xEventListItem);
+        (void)uxListRemove(&t->xStateListItem);
+    }
+    prvAddTaskToReadyList(t);
+    xYieldPendings[0] = pdTRUE; /* планувальник сам вибере вищий пріоритет */
+}
+#endif

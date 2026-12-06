@@ -1,0 +1,9049 @@
+{
+ "B_break": {
+  "name": "B_break",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339199,
+    "name": "first_sample"
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 8548673,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1609,
+      "min_us": 2635,
+      "avg_us": 2662,
+      "max_us": 2833
+     },
+     "adc": {
+      "name": "adc",
+      "n": 80,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 145
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10266,
+      "avg_us": 10266,
+      "max_us": 10266
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 1258,
+      "max_us": 9948
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1629,
+      "min_us": 1613,
+      "avg_us": 1615,
+      "max_us": 1620
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8523,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 19
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 363,
+      "avg_us": 363,
+      "max_us": 363
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1642,
+     "min_us": -1166,
+     "max_us": 1011,
+     "missed": 0,
+     "p99_le_us": 50,
+     "hist": "1632,0,0,0,5,5,0,0"
+    },
+    "LOAD": {
+     "last_pct": 65,
+     "max_pct": 66
+    },
+    "UART": {
+     "tx_bytes": 921,
+     "tx_us": 229174,
+     "max_out_us": 25607
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 400,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 17302364,
+     "period_ms": 4,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1930,
+      "min_us": 2633,
+      "avg_us": 2682,
+      "max_us": 4301
+     },
+     "adc": {
+      "name": "adc",
+      "n": 76,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 78
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10092,
+      "avg_us": 10092,
+      "max_us": 10092
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1975,
+      "min_us": 1614,
+      "avg_us": 1618,
+      "max_us": 3268
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8927,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 60
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 1183,
+      "avg_us": 1183,
+      "max_us": 1183
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 4000,
+     "n": 2006,
+     "min_us": -218,
+     "max_us": 1079,
+     "missed": 0,
+     "p99_le_us": 2000,
+     "hist": "1655,3,1,0,318,29,0,0"
+    },
+    "LOAD": {
+     "last_pct": 78,
+     "max_pct": 78
+    },
+    "UART": {
+     "tx_bytes": 889,
+     "tx_us": 385691,
+     "max_out_us": 48221
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 10,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 440,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 26562302,
+     "period_ms": 3,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 2018,
+      "min_us": 2637,
+      "avg_us": 2668,
+      "max_us": 4274
+     },
+     "adc": {
+      "name": "adc",
+      "n": 80,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 78
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10115,
+      "avg_us": 10115,
+      "max_us": 10115
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 2063,
+      "min_us": 1614,
+      "avg_us": 1616,
+      "max_us": 3234
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8925,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 10
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 383,
+      "avg_us": 383,
+      "max_us": 383
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 3000,
+     "n": 2093,
+     "min_us": 911,
+     "max_us": 1978,
+     "missed": 0,
+     "p99_le_us": 2000,
+     "hist": "0,0,0,0,1383,710,0,0"
+    },
+    "LOAD": {
+     "last_pct": 81,
+     "max_pct": 81
+    },
+    "UART": {
+     "tx_bytes": 884,
+     "tx_us": 398016,
+     "max_out_us": 48060
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 440,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 35826170,
+     "period_ms": 2,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 2020,
+      "min_us": 2630,
+      "avg_us": 2668,
+      "max_us": 2757
+     },
+     "adc": {
+      "name": "adc",
+      "n": 80,
+      "min_us": 78,
+      "avg_us": 79,
+      "max_us": 82
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10120,
+      "avg_us": 10120,
+      "max_us": 10120
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 18
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 2065,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 1621
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8943,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 19
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 3466,
+      "avg_us": 3466,
+      "max_us": 3466
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 2000,
+     "n": 2096,
+     "min_us": 1773,
+     "max_us": 2211,
+     "missed": 81,
+     "p99_le_us": 5000,
+     "hist": "0,0,0,0,0,1520,576,0"
+    },
+    "LOAD": {
+     "last_pct": 81,
+     "max_pct": 81
+    },
+    "UART": {
+     "tx_bytes": 889,
+     "tx_us": 402972,
+     "max_out_us": 48194
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 440,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 45104781,
+     "period_ms": 1,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 2019,
+      "min_us": 2634,
+      "avg_us": 2675,
+      "max_us": 2706
+     },
+     "adc": {
+      "name": "adc",
+      "n": 80,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 78
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10078,
+      "avg_us": 10078,
+      "max_us": 10078
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 20
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 2063,
+      "min_us": 1614,
+      "avg_us": 1614,
+      "max_us": 1642
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8935,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 10
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 3261,
+      "avg_us": 3261,
+      "max_us": 3261
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 1000,
+     "n": 2094,
+     "min_us": 2916,
+     "max_us": 3071,
+     "missed": 4670,
+     "p99_le_us": 5000,
+     "hist": "0,0,0,0,0,0,2094,0"
+    },
+    "LOAD": {
+     "last_pct": 81,
+     "max_pct": 81
+    },
+    "UART": {
+     "tx_bytes": 889,
+     "tx_us": 398570,
+     "max_out_us": 48190
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 448,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 54474577,
+     "period_ms": 5,
+     "burn_us": 1000,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1617,
+      "min_us": 3666,
+      "avg_us": 3672,
+      "max_us": 3803
+     },
+     "adc": {
+      "name": "adc",
+      "n": 80,
+      "min_us": 78,
+      "avg_us": 132,
+      "max_us": 4402
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 12206,
+      "avg_us": 12206,
+      "max_us": 12206
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1662,
+      "min_us": 1613,
+      "avg_us": 1615,
+      "max_us": 1621
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 9159,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 13
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 3162,
+      "avg_us": 3162,
+      "max_us": 3162
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1694,
+     "min_us": -54,
+     "max_us": 1021,
+     "missed": 0,
+     "p99_le_us": 50,
+     "hist": "1684,1,0,0,8,1,0,0"
+    },
+    "LOAD": {
+     "last_pct": 86,
+     "max_pct": 86
+    },
+    "UART": {
+     "tx_bytes": 889,
+     "tx_us": 494408,
+     "max_out_us": 59710
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 448,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 64031513,
+     "period_ms": 5,
+     "burn_us": 2000,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1353,
+      "min_us": 4654,
+      "avg_us": 4683,
+      "max_us": 4847
+     },
+     "adc": {
+      "name": "adc",
+      "n": 67,
+      "min_us": 78,
+      "avg_us": 317,
+      "max_us": 5418
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 14089,
+      "avg_us": 14089,
+      "max_us": 14089
+     },
+     "led": {
+      "name": "led",
+      "n": 15,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 7,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1403,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 1734
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 9538,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 45
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 3186,
+      "avg_us": 3186,
+      "max_us": 3186
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1438,
+     "min_us": 727,
+     "max_us": 1114,
+     "missed": 0,
+     "p99_le_us": 2000,
+     "hist": "0,0,0,0,730,708,0,0"
+    },
+    "LOAD": {
+     "last_pct": 88,
+     "max_pct": 88
+    },
+    "UART": {
+     "tx_bytes": 892,
+     "tx_us": 664586,
+     "max_out_us": 78212
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 448,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 74050245,
+     "period_ms": 5,
+     "burn_us": 3000,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1162,
+      "min_us": 5673,
+      "avg_us": 5686,
+      "max_us": 5725
+     },
+     "adc": {
+      "name": "adc",
+      "n": 77,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 78
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 16143,
+      "avg_us": 16143,
+      "max_us": 16143
+     },
+     "led": {
+      "name": "led",
+      "n": 15,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 7,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1212,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 1626
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 9789,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 65
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 235,
+      "avg_us": 235,
+      "max_us": 235
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1246,
+     "min_us": 1850,
+     "max_us": 2018,
+     "missed": 0,
+     "p99_le_us": 5000,
+     "hist": "0,0,0,0,0,787,459,0"
+    },
+    "LOAD": {
+     "last_pct": 91,
+     "max_pct": 91
+    },
+    "UART": {
+     "tx_bytes": 887,
+     "tx_us": 762714,
+     "max_out_us": 91344
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 448,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 84399047,
+     "period_ms": 5,
+     "burn_us": 4000,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1020,
+      "min_us": 6649,
+      "avg_us": 6687,
+      "max_us": 6775
+     },
+     "adc": {
+      "name": "adc",
+      "n": 67,
+      "min_us": 78,
+      "avg_us": 627,
+      "max_us": 7426
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 18042,
+      "avg_us": 18042,
+      "max_us": 18042
+     },
+     "led": {
+      "name": "led",
+      "n": 15,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 18
+     },
+     "log": {
+      "name": "log",
+      "n": 7,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 20
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1071,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 1661
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 10060,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 19
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 7214,
+      "avg_us": 7214,
+      "max_us": 7214
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1105,
+     "min_us": 2776,
+     "max_us": 3096,
+     "missed": 0,
+     "p99_le_us": 5000,
+     "hist": "0,0,0,0,0,0,1105,0"
+    },
+    "LOAD": {
+     "last_pct": 92,
+     "max_pct": 92
+    },
+    "UART": {
+     "tx_bytes": 892,
+     "tx_us": 872074,
+     "max_out_us": 111526
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 11,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 448,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [],
+  "events": 0,
+  "pong": []
+ },
+ "E_events": {
+  "name": "E_events",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 351856,
+    "name": "dump_start"
+   }
+  ],
+  "stats": [],
+  "log": [],
+  "events": 1,
+  "pong": []
+ },
+ "F_fault": {
+  "name": "F_fault",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   },
+   {
+    "t_us": 4034625,
+    "name": "fault",
+    "mode": 1
+   },
+   {
+    "t_us": 7472959,
+    "name": "fault",
+    "mode": 2
+   },
+   {
+    "t_us": 11144838,
+    "name": "fault",
+    "mode": 0
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 3377921,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 614,
+      "min_us": 2654,
+      "avg_us": 2660,
+      "max_us": 2691
+     },
+     "adc": {
+      "name": "adc",
+      "n": 29,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 82
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10540,
+      "avg_us": 10540,
+      "max_us": 10540
+     },
+     "led": {
+      "name": "led",
+      "n": 6,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 3,
+      "min_us": 45050,
+      "avg_us": 48245,
+      "max_us": 54633
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 635,
+      "min_us": 1614,
+      "avg_us": 1614,
+      "max_us": 1671
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 3553,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 67
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 26251,
+      "avg_us": 26251,
+      "max_us": 26251
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 648,
+     "min_us": -1459,
+     "max_us": 1009,
+     "missed": 0,
+     "p99_le_us": 50,
+     "hist": "643,0,1,0,1,3,0,0"
+    },
+    "LOAD": {
+     "last_pct": 67,
+     "max_pct": 67
+    },
+    "UART": {
+     "tx_bytes": 1406,
+     "tx_us": 355885,
+     "max_out_us": 40187
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 440,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 7184518,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 1
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 1,
+      "min_us": 180,
+      "avg_us": 180,
+      "max_us": 180
+     },
+     "imu": {
+      "name": "imu",
+      "n": 5,
+      "min_us": 408,
+      "avg_us": 1305,
+      "max_us": 2661
+     },
+     "adc": {
+      "name": "adc",
+      "n": 32,
+      "min_us": 78,
+      "avg_us": 245,
+      "max_us": 5433
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 4879,
+      "avg_us": 7494,
+      "max_us": 10110
+     },
+     "led": {
+      "name": "led",
+      "n": 6,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 3,
+      "min_us": 18363,
+      "avg_us": 18394,
+      "max_us": 18453
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 36,
+      "min_us": 286,
+      "avg_us": 363,
+      "max_us": 1621
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 3370,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 763
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 1,
+      "min_us": 6778,
+      "avg_us": 6778,
+      "max_us": 6778
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 298,
+      "avg_us": 303,
+      "max_us": 308
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 648,
+     "min_us": -1081,
+     "max_us": 2007,
+     "missed": 0,
+     "p99_le_us": 2000,
+     "hist": "548,0,0,31,38,30,1,0"
+    },
+    "LOAD": {
+     "last_pct": 13,
+     "max_pct": 14
+    },
+    "UART": {
+     "tx_bytes": 1463,
+     "tx_us": 150806,
+     "max_out_us": 16785
+    },
+    "RX": {
+     "bytes": 15,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 2,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 1,
+     "toggles": 1,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 654,
+     "retries": 76,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 480,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 10672779,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 2
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 1,
+      "min_us": 162,
+      "avg_us": 162,
+      "max_us": 162
+     },
+     "imu": {
+      "name": "imu",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "adc": {
+      "name": "adc",
+      "n": 17,
+      "min_us": 78,
+      "avg_us": 398,
+      "max_us": 5037
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 3369,
+      "avg_us": 3926,
+      "max_us": 4483
+     },
+     "led": {
+      "name": "led",
+      "n": 6,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 3,
+      "min_us": 17974,
+      "avg_us": 18169,
+      "max_us": 18462
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 16,
+      "min_us": 99693,
+      "avg_us": 99730,
+      "max_us": 99779
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 3618,
+      "min_us": 5,
+      "avg_us": 9,
+      "max_us": 106
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 1,
+      "min_us": 4174,
+      "avg_us": 4174,
+      "max_us": 4174
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 238,
+      "avg_us": 268,
+      "max_us": 298
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 354,
+     "min_us": -4119,
+     "max_us": 99112,
+     "missed": 323,
+     "p99_le_us": 4294967295,
+     "hist": "214,104,1,0,1,0,17,17"
+    },
+    "LOAD": {
+     "last_pct": 58,
+     "max_pct": 58
+    },
+    "UART": {
+     "tx_bytes": 1473,
+     "tx_us": 249840,
+     "max_out_us": 105592
+    },
+    "RX": {
+     "bytes": 15,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 2,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 1,
+     "toggles": 1,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 363,
+     "retries": 114,
+     "i2c_err": 32
+    },
+    "MEM": {
+     "stack_used": 480,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 17644641,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1306,
+      "min_us": 2548,
+      "avg_us": 2966,
+      "max_us": 3445
+     },
+     "adc": {
+      "name": "adc",
+      "n": 64,
+      "min_us": 78,
+      "avg_us": 233,
+      "max_us": 10001
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 4021,
+      "avg_us": 6735,
+      "max_us": 9449
+     },
+     "led": {
+      "name": "led",
+      "n": 13,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 17
+     },
+     "log": {
+      "name": "log",
+      "n": 7,
+      "min_us": 45322,
+      "avg_us": 54746,
+      "max_us": 74545
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1329,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 1664
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 7049,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 78
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 4,
+      "min_us": 30124,
+      "avg_us": 60123,
+      "max_us": 70125
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 234,
+      "avg_us": 272,
+      "max_us": 310
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1343,
+     "min_us": -1051,
+     "max_us": 1015,
+     "missed": 0,
+     "p99_le_us": 1000,
+     "hist": "1313,3,0,0,15,12,0,0"
+    },
+    "LOAD": {
+     "last_pct": 68,
+     "max_pct": 78
+    },
+    "UART": {
+     "tx_bytes": 2115,
+     "tx_us": 575375,
+     "max_out_us": 65039
+    },
+    "RX": {
+     "bytes": 19,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 2,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 4,
+     "measured": 4,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 1,
+     "retries": 116,
+     "i2c_err": 32
+    },
+    "MEM": {
+     "stack_used": 480,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [
+   {
+    "t_ms": 1332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 201,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 65
+   },
+   {
+    "t_ms": 2332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 189,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 3332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 4423,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 78,
+    "samples": 131,
+    "retries": 18,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 0
+   },
+   {
+    "t_ms": 5423,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 278,
+    "samples": 0,
+    "retries": 38,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 14
+   },
+   {
+    "t_ms": 6426,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 478,
+    "samples": 0,
+    "retries": 58,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 14
+   },
+   {
+    "t_ms": 7449,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 683,
+    "samples": 0,
+    "retries": 80,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 13
+   },
+   {
+    "t_ms": 8449,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 789,
+    "samples": 0,
+    "retries": 90,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 58
+   },
+   {
+    "t_ms": 9449,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 894,
+    "samples": 0,
+    "retries": 100,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 58
+   },
+   {
+    "t_ms": 10449,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 999,
+    "samples": 0,
+    "retries": 110,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 58
+   },
+   {
+    "t_ms": 11539,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 78,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 0
+   },
+   {
+    "t_ms": 12539,
+    "pitch_cdeg": 2585,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 191,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 73
+   },
+   {
+    "t_ms": 13539,
+    "pitch_cdeg": 537,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1516,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 185,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 14539,
+    "pitch_cdeg": 9,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1508,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 191,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 15539,
+    "pitch_cdeg": 2585,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 191,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 73
+   },
+   {
+    "t_ms": 16539,
+    "pitch_cdeg": 537,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1516,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 185,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 17539,
+    "pitch_cdeg": 9,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1508,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1081,
+    "samples": 190,
+    "retries": 116,
+    "busy_rec": 0,
+    "i2c_err": 32,
+    "load_pct": 68
+   }
+  ],
+  "events": 2,
+  "pong": []
+ },
+ "L_longop": {
+  "name": "L_longop",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 351856,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   },
+   {
+    "t_us": 4716874,
+    "name": "dump_done",
+    "dur_us": 4364979,
+    "bytes": 10949,
+    "calc_us": 950434
+   },
+   {
+    "t_us": 4741337,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 9086872,
+    "name": "dump_done",
+    "dur_us": 4348787,
+    "bytes": 10915,
+    "calc_us": 947482
+   },
+   {
+    "t_us": 9111297,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 13446611,
+    "name": "dump_done",
+    "dur_us": 4335272,
+    "bytes": 10918,
+    "calc_us": 947743
+   },
+   {
+    "t_us": 13467857,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 17825433,
+    "name": "dump_done",
+    "dur_us": 4357533,
+    "bytes": 10920,
+    "calc_us": 947916
+   },
+   {
+    "t_us": 17846646,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 22246167,
+    "name": "dump_done",
+    "dur_us": 4399480,
+    "bytes": 11082,
+    "calc_us": 961979
+   },
+   {
+    "t_us": 22267411,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 26621244,
+    "name": "dump_done",
+    "dur_us": 4353789,
+    "bytes": 10920,
+    "calc_us": 947916
+   },
+   {
+    "t_us": 26642410,
+    "name": "dump_start"
+   }
+  ],
+  "stats": [],
+  "log": [
+   {
+    "t_ms": 1381,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 211,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 2411,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 195,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 3457,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 4496,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 5541,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 6577,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 7617,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 8657,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 9702,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 10742,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 198,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 11781,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 12817,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 198,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 13856,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 14897,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 15941,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 16982,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 18026,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 19066,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 20106,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 21147,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 22191,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 23236,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 24277,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 25317,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 26361,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 27402,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 200,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 28446,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   }
+  ],
+  "events": 0,
+  "pong": []
+ },
+ "O_inversion": {
+  "name": "O_inversion",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339199,
+    "name": "first_sample"
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 8698661,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1609,
+      "min_us": 2656,
+      "avg_us": 2662,
+      "max_us": 2820
+     },
+     "adc": {
+      "name": "adc",
+      "n": 80,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 145
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10332,
+      "avg_us": 10332,
+      "max_us": 10332
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 1258,
+      "max_us": 9948
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1629,
+      "min_us": 1613,
+      "avg_us": 1615,
+      "max_us": 1732
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8522,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 13
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 292,
+      "avg_us": 292,
+      "max_us": 292
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1642,
+     "min_us": -1105,
+     "max_us": 1016,
+     "missed": 0,
+     "p99_le_us": 50,
+     "hist": "1636,0,0,0,3,3,0,0"
+    },
+    "LOAD": {
+     "last_pct": 65,
+     "max_pct": 66
+    },
+    "UART": {
+     "tx_bytes": 921,
+     "tx_us": 232381,
+     "max_out_us": 25607
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 432,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 17607308,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 0,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1045,
+      "min_us": 2637,
+      "avg_us": 2691,
+      "max_us": 2857
+     },
+     "adc": {
+      "name": "adc",
+      "n": 79,
+      "min_us": 78,
+      "avg_us": 2198,
+      "max_us": 3432
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10120,
+      "avg_us": 10120,
+      "max_us": 10120
+     },
+     "led": {
+      "name": "led",
+      "n": 16,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 15
+     },
+     "log": {
+      "name": "log",
+      "n": 8,
+      "min_us": 17,
+      "avg_us": 17,
+      "max_us": 17
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1065,
+      "min_us": 1614,
+      "avg_us": 1617,
+      "max_us": 1677
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 80,
+      "min_us": 45010,
+      "avg_us": 45370,
+      "max_us": 52403
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8546,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 59
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 3790,
+      "avg_us": 3790,
+      "max_us": 3790
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 80,
+      "min_us": 225,
+      "avg_us": 352,
+      "max_us": 3582
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 80,
+      "min_us": 44967,
+      "avg_us": 45330,
+      "max_us": 52364
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1079,
+     "min_us": -1548,
+     "max_us": 37215,
+     "missed": 553,
+     "p99_le_us": 4294967295,
+     "hist": "457,21,1,0,256,265,0,79"
+    },
+    "LOAD": {
+     "last_pct": 81,
+     "max_pct": 82
+    },
+    "UART": {
+     "tx_bytes": 905,
+     "tx_us": 228667,
+     "max_out_us": 30225
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 440,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [],
+  "events": 0,
+  "pong": [
+   464,
+   1652,
+   535
+  ]
+ },
+ "O_ovf": {
+  "name": "O_ovf",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 1140857,
+    "name": "ovf_start",
+    "bytes": 400
+   },
+   {
+    "t_us": 1290853,
+    "name": "ovf_start",
+    "bytes": 440
+   },
+   {
+    "t_us": 339220,
+    "name": "first_sample[LOG]",
+    "t_ms": 1426,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 220,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 73
+   },
+   {
+    "t_us": 1485846,
+    "name": "ovf_start",
+    "bytes": 480
+   },
+   {
+    "t_us": 1590849,
+    "name": "ovf_start",
+    "bytes": 520
+   },
+   {
+    "t_us": 1740841,
+    "name": "ovf_start",
+    "bytes": 560
+   },
+   {
+    "t_us": 1890834,
+    "name": "ovf_start",
+    "bytes": 600
+   },
+   {
+    "t_us": 2040832,
+    "name": "ovf_start",
+    "bytes": 640
+   },
+   {
+    "t_us": 2190830,
+    "name": "ovf_start",
+    "bytes": 680
+   },
+   {
+    "t_us": 2340827,
+    "name": "ovf_start",
+    "bytes": 720
+   },
+   {
+    "t_us": 2490825,
+    "name": "ovf_start",
+    "bytes": 760
+   },
+   {
+    "t_us": 2640825,
+    "name": "ovf_start",
+    "bytes": 800
+   },
+   {
+    "t_us": 2790822,
+    "name": "ovf_start",
+    "bytes": 840
+   },
+   {
+    "t_us": 2940822,
+    "name": "ovf_start",
+    "bytes": 880
+   },
+   {
+    "t_us": 3090817,
+    "name": "ovf_start",
+    "bytes": 920
+   },
+   {
+    "t_us": 3240813,
+    "name": "ovf_start",
+    "bytes": 960
+   },
+   {
+    "t_us": 3390832,
+    "name": "ovf_start",
+    "bytes": 1000
+   }
+  ],
+  "stats": [],
+  "log": [
+   {
+    "t_ms": 2426,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 188,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 71
+   },
+   {
+    "t_ms": 3426,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 72
+   },
+   {
+    "t_ms": 4426,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 5426,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   }
+  ],
+  "events": 0,
+  "pong": []
+ },
+ "O_pool": {
+  "name": "O_pool",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   }
+  ],
+  "stats": [],
+  "log": [
+   {
+    "t_ms": 1332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 201,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 65
+   },
+   {
+    "t_ms": 2362,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 195,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 70
+   }
+  ],
+  "events": 0,
+  "pong": []
+ },
+ "S1_idle": {
+  "name": "S1_idle",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 60355378,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 12010,
+      "min_us": 2654,
+      "avg_us": 2662,
+      "max_us": 2771
+     },
+     "adc": {
+      "name": "adc",
+      "n": 596,
+      "min_us": 78,
+      "avg_us": 89,
+      "max_us": 3404
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 10540,
+      "avg_us": 10540,
+      "max_us": 10540
+     },
+     "led": {
+      "name": "led",
+      "n": 119,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 18
+     },
+     "log": {
+      "name": "log",
+      "n": 59,
+      "min_us": 44870,
+      "avg_us": 45496,
+      "max_us": 54633
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 12031,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 1671
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 60534,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 88
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 1,
+      "min_us": 3711,
+      "avg_us": 3711,
+      "max_us": 3711
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 12044,
+     "min_us": -1459,
+     "max_us": 1009,
+     "missed": 0,
+     "p99_le_us": 50,
+     "hist": "11962,17,9,0,26,30,0,0"
+    },
+    "LOAD": {
+     "last_pct": 67,
+     "max_pct": 67
+    },
+    "UART": {
+     "tx_bytes": 10431,
+     "tx_us": 2629258,
+     "max_out_us": 44011
+    },
+    "RX": {
+     "bytes": 7,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 1,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 440,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [
+   {
+    "t_ms": 1332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 201,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 65
+   },
+   {
+    "t_ms": 2332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 189,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 3332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 4332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 5332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 6332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 7332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 8332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 9332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 10332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 11332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 12332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 13332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 14332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 15332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 16332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 17332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 18332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 19332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 20431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 210,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 21431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 22431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 23431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 24431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 25431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 26431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 27431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 28431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 29431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 30431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 31431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 32431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 33431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 34431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 35431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 36431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 37431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 38431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 39431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 40431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 41431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 42431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 43431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 44431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 45431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 46431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 47431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 48431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 49431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 50431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 51431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 52431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 53431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 54431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 55431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 56431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 57431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 58431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 59431,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   }
+  ],
+  "events": 0,
+  "pong": []
+ },
+ "S2_nominal": {
+  "name": "S2_nominal",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 351772,
+    "name": "rec_start"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   },
+   {
+    "t_us": 41347663,
+    "name": "rec_full",
+    "n": 2000
+   },
+   {
+    "t_us": 60351818,
+    "name": "stop",
+    "n": 2000
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 60552250,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 8,
+      "min_us": 173,
+      "avg_us": 178,
+      "max_us": 182
+     },
+     "imu": {
+      "name": "imu",
+      "n": 3615,
+      "min_us": 2675,
+      "avg_us": 2988,
+      "max_us": 5898
+     },
+     "adc": {
+      "name": "adc",
+      "n": 597,
+      "min_us": 78,
+      "avg_us": 126,
+      "max_us": 24793
+     },
+     "traj": {
+      "name": "traj",
+      "n": 2000,
+      "min_us": 34,
+      "avg_us": 37,
+      "max_us": 4967
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 8,
+      "min_us": 1881,
+      "avg_us": 6410,
+      "max_us": 15133
+     },
+     "led": {
+      "name": "led",
+      "n": 120,
+      "min_us": 14,
+      "avg_us": 15,
+      "max_us": 18
+     },
+     "log": {
+      "name": "log",
+      "n": 60,
+      "min_us": 16066,
+      "avg_us": 28966,
+      "max_us": 84935
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 3615,
+      "min_us": 1614,
+      "avg_us": 1615,
+      "max_us": 3290
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 60392,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 924
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 8,
+      "min_us": 3200,
+      "avg_us": 5337,
+      "max_us": 6620
+     },
+     "motion": {
+      "name": "motion",
+      "n": 7,
+      "min_us": 22521,
+      "avg_us": 48409,
+      "max_us": 62870
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 8,
+      "min_us": 287,
+      "avg_us": 13656,
+      "max_us": 57146
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 3614,
+     "min_us": -1459,
+     "max_us": 2043,
+     "missed": 0,
+     "p99_le_us": 1000,
+     "hist": "3546,25,2,0,16,22,3,0"
+    },
+    "LOAD": {
+     "last_pct": 5,
+     "max_pct": 79
+    },
+    "UART": {
+     "tx_bytes": 11169,
+     "tx_us": 1736752,
+     "max_out_us": 64526
+    },
+    "RX": {
+     "bytes": 61,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 8,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 9,
+     "toggles": 8,
+     "lost": 1
+    },
+    "MOTION": {
+     "marks": 7,
+     "measured": 7,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 7,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 544,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [
+   {
+    "t_ms": 1336,
+    "pitch_cdeg": 2610,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1564,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 203,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 77
+   },
+   {
+    "t_ms": 2336,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 183,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 79
+   },
+   {
+    "t_ms": 3336,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 186,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 4336,
+    "pitch_cdeg": 50,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 189,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 5336,
+    "pitch_cdeg": 1,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 6336,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 7336,
+    "pitch_cdeg": 2607,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1564,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 187,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 8338,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 186,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 9343,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 187,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 10343,
+    "pitch_cdeg": 49,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 70
+   },
+   {
+    "t_ms": 11343,
+    "pitch_cdeg": 1,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 12343,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 13343,
+    "pitch_cdeg": 2608,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1564,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 187,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 76
+   },
+   {
+    "t_ms": 14343,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 186,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 15343,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 186,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 79
+   },
+   {
+    "t_ms": 16343,
+    "pitch_cdeg": 49,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 189,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 70
+   },
+   {
+    "t_ms": 17343,
+    "pitch_cdeg": 1,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 18343,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 19343,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 3,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 24
+   },
+   {
+    "t_ms": 20442,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 21442,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 22442,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 23443,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 6
+   },
+   {
+    "t_ms": 24444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 6
+   },
+   {
+    "t_ms": 25444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 26444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 27444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 28444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 29444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 30444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 31444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 32444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 33444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 34444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 35444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 36444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 37444,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 38445,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 39448,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 6
+   },
+   {
+    "t_ms": 40448,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 41451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 42451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 43451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 44451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 45451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 46451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 47451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 48451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 49451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 50451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 51451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 52451,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 53453,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   },
+   {
+    "t_ms": 54455,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 4
+   },
+   {
+    "t_ms": 55455,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 4
+   },
+   {
+    "t_ms": 56455,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 4
+   },
+   {
+    "t_ms": 57455,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 4
+   },
+   {
+    "t_ms": 58455,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 4
+   },
+   {
+    "t_ms": 59455,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 4
+   },
+   {
+    "t_ms": 60456,
+    "pitch_cdeg": 654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1512,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 0,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 5
+   }
+  ],
+  "events": 8,
+  "pong": [
+   49838,
+   57267,
+   473,
+   642,
+   410
+  ]
+ },
+ "S3_worst": {
+  "name": "S3_worst",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 351757,
+    "name": "rec_start"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   },
+   {
+    "t_us": 1387975,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 6776818,
+    "name": "dump_done",
+    "dur_us": 5385005,
+    "bytes": 11666,
+    "calc_us": 1012673
+   },
+   {
+    "t_us": 6807379,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 12264469,
+    "name": "dump_done",
+    "dur_us": 5457045,
+    "bytes": 11672,
+    "calc_us": 1013194
+   },
+   {
+    "t_us": 12285879,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 32993395,
+    "name": "dump_done",
+    "dur_us": 20707467,
+    "bytes": 15682,
+    "calc_us": 1361284
+   },
+   {
+    "t_us": 33024177,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 52338362,
+    "name": "rec_full",
+    "n": 2000
+   },
+   {
+    "t_us": 55592919,
+    "name": "dump_done",
+    "dur_us": 22568692,
+    "bytes": 16081,
+    "calc_us": 1395920
+   },
+   {
+    "t_us": 55623710,
+    "name": "dump_start"
+   }
+  ],
+  "stats": [],
+  "log": [
+   {
+    "t_ms": 1332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 201,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 66
+   },
+   {
+    "t_ms": 2340,
+    "pitch_cdeg": 1850,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 3362,
+    "pitch_cdeg": 2643,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1573,
+    "mode": "LIVE",
+    "btn_level": 0,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 4424,
+    "pitch_cdeg": 84,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 198,
+    "retries": 8,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 5476,
+    "pitch_cdeg": 1,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "HOLD",
+    "btn_level": 0,
+    "read_err": 0,
+    "samples": 201,
+    "retries": 9,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 6497,
+    "pitch_cdeg": 2556,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 194,
+    "retries": 9,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 7537,
+    "pitch_cdeg": 594,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1521,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 194,
+    "retries": 10,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 8597,
+    "pitch_cdeg": 8,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 203,
+    "retries": 10,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 9653,
+    "pitch_cdeg": 2536,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 1,
+    "samples": 201,
+    "retries": 13,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 10699,
+    "pitch_cdeg": 2655,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 1,
+    "samples": 196,
+    "retries": 13,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 11769,
+    "pitch_cdeg": 359,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1514,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1,
+    "samples": 199,
+    "retries": 14,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 12820,
+    "pitch_cdeg": 5,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 1,
+    "samples": 200,
+    "retries": 14,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 13885,
+    "pitch_cdeg": 2613,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 1,
+    "samples": 204,
+    "retries": 14,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 14922,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1574,
+    "mode": "LIVE",
+    "btn_level": 0,
+    "read_err": 1,
+    "samples": 195,
+    "retries": 14,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 16030,
+    "pitch_cdeg": 41,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 1,
+    "samples": 205,
+    "retries": 14,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 17061,
+    "pitch_cdeg": 1085,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 195,
+    "retries": 17,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 76
+   },
+   {
+    "t_ms": 18082,
+    "pitch_cdeg": 2632,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 192,
+    "retries": 17,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 19087,
+    "pitch_cdeg": 431,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1514,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 186,
+    "retries": 17,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 86
+   },
+   {
+    "t_ms": 20167,
+    "pitch_cdeg": 5,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 206,
+    "retries": 17,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 74
+   },
+   {
+    "t_ms": 21243,
+    "pitch_cdeg": 2526,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 206,
+    "retries": 18,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 22263,
+    "pitch_cdeg": 2654,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 191,
+    "retries": 18,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 82
+   },
+   {
+    "t_ms": 23379,
+    "pitch_cdeg": 148,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 208,
+    "retries": 19,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 85
+   },
+   {
+    "t_ms": 24457,
+    "pitch_cdeg": 2,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 204,
+    "retries": 20,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 74
+   },
+   {
+    "t_ms": 25521,
+    "pitch_cdeg": 2621,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 2,
+    "samples": 199,
+    "retries": 20,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 26626,
+    "pitch_cdeg": 226,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1514,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 3,
+    "samples": 206,
+    "retries": 23,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 27694,
+    "pitch_cdeg": 3,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 3,
+    "samples": 203,
+    "retries": 23,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 74
+   },
+   {
+    "t_ms": 28708,
+    "pitch_cdeg": 2318,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 3,
+    "samples": 193,
+    "retries": 24,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 29719,
+    "pitch_cdeg": 2651,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1574,
+    "mode": "LIVE",
+    "btn_level": 0,
+    "read_err": 3,
+    "samples": 188,
+    "retries": 24,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 82
+   },
+   {
+    "t_ms": 30826,
+    "pitch_cdeg": 99,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 3,
+    "samples": 206,
+    "retries": 25,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 31869,
+    "pitch_cdeg": 2097,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 3,
+    "samples": 200,
+    "retries": 26,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 76
+   },
+   {
+    "t_ms": 32889,
+    "pitch_cdeg": 2647,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 3,
+    "samples": 191,
+    "retries": 26,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 33990,
+    "pitch_cdeg": 1137,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1539,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 205,
+    "retries": 29,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 35070,
+    "pitch_cdeg": 14,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 205,
+    "retries": 29,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 73
+   },
+   {
+    "t_ms": 36104,
+    "pitch_cdeg": 2536,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 197,
+    "retries": 29,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 37132,
+    "pitch_cdeg": 1736,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1548,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 191,
+    "retries": 30,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 38208,
+    "pitch_cdeg": 23,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 205,
+    "retries": 30,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 77
+   },
+   {
+    "t_ms": 39329,
+    "pitch_cdeg": 2085,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 214,
+    "retries": 30,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 75
+   },
+   {
+    "t_ms": 40348,
+    "pitch_cdeg": 2647,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 190,
+    "retries": 30,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 85
+   },
+   {
+    "t_ms": 41381,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1574,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 193,
+    "retries": 31,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 42457,
+    "pitch_cdeg": 62,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 0,
+    "read_err": 4,
+    "samples": 200,
+    "retries": 31,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 43535,
+    "pitch_cdeg": 2584,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 207,
+    "retries": 32,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 80
+   },
+   {
+    "t_ms": 44554,
+    "pitch_cdeg": 2655,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 190,
+    "retries": 32,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 82
+   },
+   {
+    "t_ms": 45653,
+    "pitch_cdeg": 97,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 205,
+    "retries": 34,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 85
+   },
+   {
+    "t_ms": 46730,
+    "pitch_cdeg": 1,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 4,
+    "samples": 206,
+    "retries": 34,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 74
+   },
+   {
+    "t_ms": 47746,
+    "pitch_cdeg": 2456,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 5,
+    "samples": 193,
+    "retries": 38,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 75
+   },
+   {
+    "t_ms": 48760,
+    "pitch_cdeg": 1024,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1529,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 5,
+    "samples": 188,
+    "retries": 38,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 49843,
+    "pitch_cdeg": 13,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 5,
+    "samples": 207,
+    "retries": 38,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 72
+   },
+   {
+    "t_ms": 50880,
+    "pitch_cdeg": 2011,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 6,
+    "samples": 198,
+    "retries": 41,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 79
+   },
+   {
+    "t_ms": 51899,
+    "pitch_cdeg": 2646,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 6,
+    "samples": 191,
+    "retries": 41,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 53002,
+    "pitch_cdeg": 136,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1504,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 6,
+    "samples": 206,
+    "retries": 42,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 54109,
+    "pitch_cdeg": 1708,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 7,
+    "samples": 211,
+    "retries": 45,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 75
+   },
+   {
+    "t_ms": 55128,
+    "pitch_cdeg": 2641,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 7,
+    "samples": 190,
+    "retries": 45,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 56209,
+    "pitch_cdeg": 1810,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1557,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 8,
+    "samples": 201,
+    "retries": 49,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 57289,
+    "pitch_cdeg": 24,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 8,
+    "samples": 205,
+    "retries": 49,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 82
+   },
+   {
+    "t_ms": 58345,
+    "pitch_cdeg": 2325,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 8,
+    "samples": 202,
+    "retries": 50,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 74
+   },
+   {
+    "t_ms": 59355,
+    "pitch_cdeg": 2651,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 8,
+    "samples": 189,
+    "retries": 50,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 60399,
+    "pitch_cdeg": 431,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1514,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 9,
+    "samples": 193,
+    "retries": 53,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 81
+   },
+   {
+    "t_ms": 61474,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 204,
+    "retries": 57,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 75
+   },
+   {
+    "t_ms": 62550,
+    "pitch_cdeg": 2613,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 207,
+    "retries": 57,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 83
+   },
+   {
+    "t_ms": 63560,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 189,
+    "retries": 57,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 82
+   },
+   {
+    "t_ms": 64570,
+    "pitch_cdeg": 109,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 186,
+    "retries": 58,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 80
+   },
+   {
+    "t_ms": 65610,
+    "pitch_cdeg": 2038,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 199,
+    "retries": 59,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 66620,
+    "pitch_cdeg": 2646,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 189,
+    "retries": 59,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 82
+   },
+   {
+    "t_ms": 67632,
+    "pitch_cdeg": 1137,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1539,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 187,
+    "retries": 61,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 84
+   },
+   {
+    "t_ms": 68715,
+    "pitch_cdeg": 14,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 206,
+    "retries": 61,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 77
+   },
+   {
+    "t_ms": 69838,
+    "pitch_cdeg": 2538,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1505,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 10,
+    "samples": 216,
+    "retries": 61,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 79
+   }
+  ],
+  "events": 36,
+  "pong": [
+   515,
+   2125,
+   15035,
+   24259,
+   29698,
+   38935,
+   48136,
+   57323,
+   1496,
+   9799,
+   11354,
+   19656,
+   24664,
+   33131,
+   38214,
+   43200,
+   24647,
+   33876,
+   39402,
+   48613,
+   57864,
+   63275,
+   72493,
+   0,
+   6311,
+   11368,
+   16369,
+   24705,
+   26404,
+   34890,
+   39950,
+   0,
+   1249,
+   10419,
+   19673,
+   25080,
+   34309,
+   43526,
+   52708,
+   58159,
+   4840,
+   9718,
+   17903,
+   22857,
+   24586,
+   33069,
+   38107,
+   0,
+   30141,
+   39425,
+   48752,
+   57954,
+   63467,
+   72683,
+   81932,
+   0,
+   32173,
+   37202,
+   42205,
+   50582,
+   52327,
+   60634,
+   69057,
+   0,
+   33385,
+   42655,
+   48229,
+   57464,
+   66711,
+   75894,
+   81431,
+   0,
+   22134,
+   30675,
+   35698,
+   40764,
+   49097,
+   54202,
+   59211,
+   0,
+   33173,
+   38610,
+   47827,
+   57054,
+   66240,
+   71702,
+   80917,
+   0,
+   6704,
+   11609,
+   16673,
+   21614,
+   30117,
+   35174,
+   40135,
+   0,
+   76372,
+   85608,
+   91173,
+   100410,
+   109699,
+   119026,
+   128302,
+   0,
+   16643,
+   24954,
+   30162,
+   38639,
+   43716,
+   48675,
+   57028,
+   0,
+   31661,
+   40899,
+   50264,
+   55675,
+   64889,
+   74117,
+   83307,
+   0,
+   21904,
+   30276,
+   35457,
+   40528,
+   45582,
+   53929,
+   58895,
+   0,
+   32772,
+   42039,
+   51416,
+   60620,
+   66083,
+   75294,
+   84532,
+   0,
+   20809,
+   29353,
+   34421,
+   39466,
+   44498,
+   52838,
+   57807,
+   0,
+   33821,
+   43047,
+   52374,
+   61565,
+   67098,
+   76336,
+   85538,
+   0,
+   24506,
+   32922,
+   37930,
+   46329,
+   51390,
+   56362,
+   64798,
+   0,
+   31319,
+   40582,
+   49812,
+   55279,
+   64485,
+   73717,
+   79153,
+   0,
+   24123,
+   29279,
+   34305,
+   39380,
+   47711,
+   52779,
+   57739,
+   0,
+   31113,
+   40376,
+   49724,
+   55194,
+   64403,
+   73650,
+   79077,
+   0,
+   21544,
+   30120,
+   35147,
+   40243,
+   48551,
+   53623,
+   58582,
+   0,
+   33513,
+   38980,
+   48340,
+   57611,
+   66803,
+   72335,
+   81563,
+   0,
+   5306,
+   10308,
+   15312,
+   20254,
+   28564,
+   33765,
+   38771,
+   0,
+   26453,
+   31895,
+   41106,
+   50335,
+   55774,
+   64982,
+   74210,
+   0,
+   19637,
+   24607,
+   29613,
+   38181,
+   43260,
+   48216,
+   53250,
+   0,
+   30830,
+   40138,
+   49414,
+   54875,
+   64087,
+   73315,
+   78892,
+   0,
+   20217,
+   28751,
+   33767,
+   42071,
+   47127,
+   52138,
+   57169,
+   0,
+   33814,
+   43086,
+   52317,
+   57786,
+   67007,
+   76213,
+   81756,
+   0,
+   20891,
+   29355,
+   34362,
+   42830,
+   44567,
+   52871,
+   57935,
+   0,
+   33169,
+   38721,
+   48036,
+   57303,
+   66481,
+   71932,
+   81151,
+   0,
+   19401,
+   24355,
+   32749,
+   37750,
+   42807,
+   47794,
+   56111,
+   0,
+   33154,
+   38590,
+   47804,
+   57029,
+   62464,
+   71680,
+   80914,
+   0,
+   23440,
+   28644,
+   37056,
+   42184,
+   47160,
+   55493,
+   60586,
+   0,
+   10294,
+   15700,
+   24972,
+   34161,
+   43346,
+   48866,
+   58080,
+   0
+  ]
+ },
+ "U_flood": {
+  "name": "U_flood",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   },
+   {
+    "t_us": 7059118,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 11674127,
+    "name": "dump_done",
+    "dur_us": 4614970,
+    "bytes": 11755,
+    "calc_us": 1020399
+   },
+   {
+    "t_us": 22469140,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 27103059,
+    "name": "dump_done",
+    "dur_us": 4633876,
+    "bytes": 11792,
+    "calc_us": 1023611
+   },
+   {
+    "t_us": 28633321,
+    "name": "dump_start"
+   },
+   {
+    "t_us": 33267927,
+    "name": "dump_done",
+    "dur_us": 4634563,
+    "bytes": 11805,
+    "calc_us": 1024739
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 6356483,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1210,
+      "min_us": 2647,
+      "avg_us": 2662,
+      "max_us": 2862
+     },
+     "adc": {
+      "name": "adc",
+      "n": 56,
+      "min_us": 78,
+      "avg_us": 78,
+      "max_us": 82
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 86,
+      "min_us": 1363,
+      "avg_us": 5046,
+      "max_us": 10539
+     },
+     "led": {
+      "name": "led",
+      "n": 11,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 17
+     },
+     "log": {
+      "name": "log",
+      "n": 5,
+      "min_us": 44785,
+      "avg_us": 46913,
+      "max_us": 54647
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1230,
+      "min_us": 621,
+      "avg_us": 1614,
+      "max_us": 1689
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 6532,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 39
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 31,
+      "min_us": 241,
+      "avg_us": 23319,
+      "max_us": 44843
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1243,
+     "min_us": -1459,
+     "max_us": 1041,
+     "missed": 0,
+     "p99_le_us": 50,
+     "hist": "1235,0,0,0,4,4,0,0"
+    },
+    "LOAD": {
+     "last_pct": 67,
+     "max_pct": 73
+    },
+    "UART": {
+     "tx_bytes": 3098,
+     "tx_us": 755458,
+     "max_out_us": 40656
+    },
+    "RX": {
+     "bytes": 607,
+     "dropped": 174,
+     "overruns": 0,
+     "lines": 86,
+     "unknown": 5
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 460,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   },
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 37883534,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "imu": {
+      "name": "imu",
+      "n": 6174,
+      "min_us": 2649,
+      "avg_us": 2669,
+      "max_us": 2931
+     },
+     "adc": {
+      "name": "adc",
+      "n": 288,
+      "min_us": 78,
+      "avg_us": 117,
+      "max_us": 3416
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 281,
+      "min_us": 163,
+      "avg_us": 4944,
+      "max_us": 10033
+     },
+     "led": {
+      "name": "led",
+      "n": 59,
+      "min_us": 15,
+      "avg_us": 15,
+      "max_us": 18
+     },
+     "log": {
+      "name": "log",
+      "n": 30,
+      "min_us": 44935,
+      "avg_us": 46370,
+      "max_us": 49396
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 6195,
+      "min_us": 1613,
+      "avg_us": 1618,
+      "max_us": 1694
+     },
+     "dump": {
+      "name": "dump",
+      "n": 3,
+      "min_us": 4614970,
+      "avg_us": 4627803,
+      "max_us": 4634563
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 31236,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 87
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "motion": {
+      "name": "motion",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 99,
+      "min_us": 268,
+      "avg_us": 26034,
+      "max_us": 56554
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 6209,
+     "min_us": -1723,
+     "max_us": 1011,
+     "missed": 0,
+     "p99_le_us": 2000,
+     "hist": "5688,133,12,0,161,215,0,0"
+    },
+    "LOAD": {
+     "last_pct": 67,
+     "max_pct": 100
+    },
+    "UART": {
+     "tx_bytes": 41282,
+     "tx_us": 10492947,
+     "max_out_us": 44519
+    },
+    "RX": {
+     "bytes": 2057,
+     "dropped": 635,
+     "overruns": 0,
+     "lines": 281,
+     "unknown": 14
+    },
+    "BTN": {
+     "presses": 0,
+     "toggles": 0,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 0,
+     "measured": 0,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 6,
+     "i2c_err": 4
+    },
+    "MEM": {
+     "stack_used": 600,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [
+   {
+    "t_ms": 1397,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 214,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 71
+   },
+   {
+    "t_ms": 2496,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 209,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 3496,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 72
+   },
+   {
+    "t_ms": 4496,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 5497,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 73
+   },
+   {
+    "t_ms": 7002,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 292,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 8079,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 206,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 9119,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 198,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 10164,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 11168,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 12198,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 197,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 13198,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 14218,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 195,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 73
+   },
+   {
+    "t_ms": 15218,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 16218,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 17299,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 207,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 72
+   },
+   {
+    "t_ms": 18299,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 19299,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 20388,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 208,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 73
+   },
+   {
+    "t_ms": 21388,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 22388,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 23388,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 68
+   },
+   {
+    "t_ms": 24428,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 25468,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 26468,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 27493,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 195,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 94
+   },
+   {
+    "t_ms": 28493,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 29553,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 203,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 90
+   },
+   {
+    "t_ms": 30593,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 198,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 31633,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 199,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 32633,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 190,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 33658,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 195,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 34658,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 76
+   },
+   {
+    "t_ms": 35693,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 198,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 72
+   },
+   {
+    "t_ms": 36693,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   },
+   {
+    "t_ms": 37693,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 191,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 67
+   }
+  ],
+  "events": 0,
+  "pong": [
+   366,
+   9036,
+   14163,
+   19166,
+   24230,
+   29211,
+   37519,
+   42493,
+   41468,
+   41263,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   377,
+   8919,
+   14044,
+   19035,
+   24077,
+   29014,
+   33930,
+   42170,
+   40990,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5084,
+   13749,
+   18816,
+   23804,
+   28861,
+   33867,
+   42182,
+   44966,
+   41281,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   10201,
+   18638,
+   20383,
+   28661,
+   33577,
+   38646,
+   43653,
+   44535,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   23432,
+   28405,
+   33411,
+   41683,
+   46602,
+   51667,
+   56675,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1133,
+   9725,
+   14950,
+   19927,
+   24964,
+   29890,
+   38149,
+   43128,
+   41185,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3975,
+   12614,
+   17757,
+   22699,
+   27714,
+   32656,
+   37571,
+   44945,
+   41171,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1994,
+   10581,
+   15868,
+   20930,
+   25910,
+   30916,
+   39187,
+   44106,
+   41354,
+   41144,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   13582,
+   18607,
+   23628,
+   28620,
+   33664,
+   38675,
+   46987,
+   45011,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6805,
+   11944,
+   17089,
+   22128,
+   27134,
+   35412,
+   40324,
+   41481,
+   41272,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   10250,
+   15484,
+   23730,
+   25401,
+   33705,
+   38683,
+   43692,
+   41224,
+   44222,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   8550,
+   17028,
+   21935,
+   27005,
+   31979,
+   37039,
+   42052,
+   44701,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1696,
+   10341,
+   15676,
+   23927,
+   25667,
+   30614,
+   38848,
+   43764,
+   41386,
+   41093,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "V_capture": {
+  "name": "V_capture",
+  "fw": "5dfcf94",
+  "evt": [
+   {
+    "t_us": 5406,
+    "name": "boot"
+   },
+   {
+    "t_us": 323651,
+    "name": "selftest_done"
+   },
+   {
+    "t_us": 339305,
+    "name": "first_sample"
+   },
+   {
+    "t_us": 4651906,
+    "name": "dump_start"
+   }
+  ],
+  "stats": [
+   {
+    "params": {
+     "fw": "5dfcf94",
+     "t_us": 8203760,
+     "period_ms": 5,
+     "burn_us": 0,
+     "log": 1,
+     "fault": 0
+    },
+    "STAT": {
+     "button": {
+      "name": "button",
+      "n": 4,
+      "min_us": 162,
+      "avg_us": 167,
+      "max_us": 179
+     },
+     "imu": {
+      "name": "imu",
+      "n": 1577,
+      "min_us": 2597,
+      "avg_us": 2972,
+      "max_us": 6005
+     },
+     "adc": {
+      "name": "adc",
+      "n": 73,
+      "min_us": 78,
+      "avg_us": 240,
+      "max_us": 3977
+     },
+     "traj": {
+      "name": "traj",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 181,
+      "avg_us": 5360,
+      "max_us": 10540
+     },
+     "led": {
+      "name": "led",
+      "n": 15,
+      "min_us": 15,
+      "avg_us": 16,
+      "max_us": 17
+     },
+     "log": {
+      "name": "log",
+      "n": 7,
+      "min_us": 44936,
+      "avg_us": 63634,
+      "max_us": 78315
+     },
+     "loop": {
+      "name": "loop",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "i2c_read": {
+      "name": "i2c_read",
+      "n": 1598,
+      "min_us": 1614,
+      "avg_us": 1624,
+      "max_us": 4413
+     },
+     "dump": {
+      "name": "dump",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "hk": {
+      "name": "hk",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "tick": {
+      "name": "tick",
+      "n": 8402,
+      "min_us": 5,
+      "avg_us": 10,
+      "max_us": 320
+     }
+    },
+    "LAT": {
+     "btn": {
+      "name": "btn",
+      "n": 4,
+      "min_us": 4241,
+      "avg_us": 5547,
+      "max_us": 6372
+     },
+     "motion": {
+      "name": "motion",
+      "n": 1,
+      "min_us": 42871,
+      "avg_us": 42871,
+      "max_us": 42871
+     },
+     "cmd": {
+      "name": "cmd",
+      "n": 2,
+      "min_us": 288,
+      "avg_us": 1690,
+      "max_us": 3092
+     },
+     "bus_wait": {
+      "name": "bus_wait",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     },
+     "bus_rt": {
+      "name": "bus_rt",
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0
+     }
+    },
+    "JIT": {
+     "name": "imu",
+     "period_us": 5000,
+     "n": 1614,
+     "min_us": -1459,
+     "max_us": 2013,
+     "missed": 0,
+     "p99_le_us": 2000,
+     "hist": "1434,73,5,0,48,49,5,0"
+    },
+    "LOAD": {
+     "last_pct": 100,
+     "max_pct": 100
+    },
+    "UART": {
+     "tx_bytes": 10136,
+     "tx_us": 2825300,
+     "max_out_us": 66800
+    },
+    "RX": {
+     "bytes": 14,
+     "dropped": 0,
+     "overruns": 0,
+     "lines": 2,
+     "unknown": 0
+    },
+    "BTN": {
+     "presses": 4,
+     "toggles": 4,
+     "lost": 0
+    },
+    "MOTION": {
+     "marks": 2,
+     "measured": 1,
+     "skipped": 0
+    },
+    "IMU": {
+     "read_err": 0,
+     "retries": 9,
+     "i2c_err": 1
+    },
+    "MEM": {
+     "stack_used": 504,
+     "stack_reserved": 1024,
+     "painted": 3184,
+     "heap_used": 0,
+     "traj_bytes": 2000,
+     "rx_ring": 127,
+     "line_buf": 256
+    }
+   }
+  ],
+  "log": [
+   {
+    "t_ms": 1332,
+    "pitch_cdeg": 0,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 201,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 65
+   },
+   {
+    "t_ms": 2336,
+    "pitch_cdeg": 2607,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 185,
+    "retries": 6,
+    "busy_rec": 0,
+    "i2c_err": 4,
+    "load_pct": 79
+   },
+   {
+    "t_ms": 3341,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 186,
+    "retries": 7,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 4346,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 187,
+    "retries": 8,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 78
+   },
+   {
+    "t_ms": 5354,
+    "pitch_cdeg": 2656,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 187,
+    "retries": 8,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 87
+   },
+   {
+    "t_ms": 6463,
+    "pitch_cdeg": 45,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1568,
+    "mode": "HOLD",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 208,
+    "retries": 8,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   },
+   {
+    "t_ms": 7528,
+    "pitch_cdeg": 1,
+    "roll_cdeg": 0,
+    "gain_x100": 50,
+    "servo_us": 1500,
+    "mode": "LIVE",
+    "btn_level": 1,
+    "read_err": 0,
+    "samples": 204,
+    "retries": 9,
+    "busy_rec": 0,
+    "i2c_err": 1,
+    "load_pct": 100
+   }
+  ],
+  "events": 4,
+  "pong": []
+ }
+}

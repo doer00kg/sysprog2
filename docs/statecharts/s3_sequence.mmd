@@ -1,0 +1,27 @@
+%% Фрагмент S3 (S3_worst.log, хронологія за кодом і пріоритетами): DUMP по рядку за крок,
+%% відлік IMU і натискання кнопки витісняють Console посеред рядка.
+sequenceDiagram
+    autonumber
+    participant ISR as ISR (EXTI, USART2, тік)
+    participant Btn as Btn (7)
+    participant Imu as Imu (6)
+    participant Con as Console (4)
+    participant Traj as Traj (3)
+    ISR->>Con: LINE ("DUMP")
+    Con->>Con: LINE: app_cmd_poll, Q_TRAN(dumping), entry: armX(dump_te, 1 тік)
+    ISR->>Con: DUMP_STEP (через 1 тік)
+    Con->>Con: DUMP_STEP: рядок 1 (~4,3 мс виводу), armX(dump_te)
+    ISR->>Imu: TICK (часова подія, 5 мс)
+    Note over Imu,Con: Imu витісняє Console посеред рядка (2,6 мс)
+    Imu->>Imu: TICK: читання I2C, фільтр, серво, imu_schedule()
+    ISR->>Traj: TRAJ_TICK (20 мс)
+    Note over Traj,Con: Traj (3) чекає, поки Console (4) закінчить крок
+    ISR->>Con: DUMP_STEP
+    ISR->>Btn: BUTTON (EXTI, початок пачки фронтів)
+    Note over Btn,Con: Btn (7) витісняє Console посеред рядка 2
+    ISR->>Btn: SETTLE (через 4 мс)
+    Btn->>Con: PRINT (кнопка, режим HOLD)
+    Con->>Con: DUMP_STEP: рядок 2, armX(dump_te)
+    Traj->>Traj: TRAJ_TICK: запис траєкторії, АЦП (між кроками Console)
+    Con->>Con: PRINT: [EVENT] button
+    ISR->>Con: DUMP_STEP

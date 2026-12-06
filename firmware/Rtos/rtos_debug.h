@@ -25,4 +25,9 @@ void rtos_ready_check(void);
 extern volatile uint32_t g_rtos_top_fix;
 extern volatile uint8_t  g_rtos_top_fix_prio;
 
+/* ЛР5 (лише APP_QP): виправлення задачі AO, що застрягла; лічильники - у рядку OS. */
+void rtos_wake_check(TaskHandle_t h, UBaseType_t waiting, uint8_t *stuck);
+extern volatile uint32_t g_rtos_wake_fix;
+extern volatile uint32_t g_rtos_lost_fix;
+
 #endif

@@ -1,0 +1,119 @@
+
+BOOT fw=fc9aa4f cpu_mhz=48 variant=qpc
+EVT t_us=5406 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=323651 name=selftest_done
+READYOK RESETEVT t_us=339313 name=first_sample
+[LOG] t_ms=1332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=201 retries=6 busy_rec=0 i2c_err=0x04 load_pct=65
+[LOG] t_ms=2336 pitch_cdeg=2607 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=LIVE btn_level=1 read_err=0 samples=185 retries=6 busy_rec=0 i2c_err=0x04 load_pct=79
+[EVENT] t_ms=2355 button_level=0 mode=HOLD
+[LOG] t_ms=3338 pitch_cdeg=2656 roll_cdeg=0 gain_x100=50 servo_us=1568 mode=HOLD btn_level=1 read_err=0 samples=186 retries=6 busy_rec=0 i2c_err=0x04 load_pct=77
+[EVENT] t_ms=3507 button_level=0 mode=LIVE
+[LOG] t_ms=4341 pitch_cdeg=2657 roll_cdeg=0 gain_x100=50 servo_us=1574 mode=LIVE btn_level=1 read_err=1 samples=186 retries=9 busy_rec=0 i2c_err=0x01 load_pct=78
+EVT t_us=4651934 name=dump_start
+DUMP begin n=2000 valid=0
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[EVENT] t_ms=4957 button_level=0 mode=HOLD
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=5437 pitch_cdeg=2657 roll_cdeg=0 gain_x100=50 servo_us=1574 mode=HOLD btn_level=1 read_err=1 samples=205 retries=10 busy_rec=0 i2c_err=0x01 load_pct=87
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=6517 pitch_cdeg=36 roll_cdeg=0 gain_x100=50 servo_us=1574 mode=HOLD btn_level=1 read_err=1 samples=206 retries=10 busy_rec=0 i2c_err=0x01 load_pct=84
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[EVENT] t_ms=7055 button_level=0 mode=LIVE
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=7597 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=1 samples=206 retries=10 busy_rec=0 i2c_err=0x01 load_pct=71
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+STATS begin fw=fc9aa4f t_us=8221434 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=4 min_us=164 avg_us=171 max_us=179
+STAT name=imu n=1582 min_us=2596 avg_us=2961 max_us=6011
+STAT name=adc n=71 min_us=78 avg_us=79 max_us=149
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=2 min_us=187 avg_us=5366 max_us=10545
+STAT name=led n=14 min_us=15 avg_us=15 max_us=17
+STAT name=log n=7 min_us=44956 avg_us=61101 max_us=78404
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=1603 min_us=620 avg_us=1619 max_us=4357
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=4 min_us=4254 avg_us=5555 max_us=6353
+LAT name=motion n=1 min_us=42857 avg_us=42857 max_us=42857
+LAT name=cmd n=2 min_us=291 avg_us=10519 max_us=20747
+JIT name=imu period_us=5000 n=1618 min_us=-1456 max_us=2623 missed=0 p99_le_us=2000 hist=1462,57,14,0,53,29,3,0
+LOAD last_pct=74 max_pct=87
+UART tx_bytes=4780 tx_us=1517109 max_out_us=64887
+RX bytes=14 dropped=0 overruns=0 lines=2 unknown=0
+BTN presses=4 toggles=4 lost=0
+MOTION marks=2 measured=1 skipped=0
+IMU read_err=1 retries=10 i2c_err=0x01
+TASK name=Console prio=4 state=X run_us=653671 pct_x10=79 stack_free_w=92 stack_w=224
+TASK name=Traj prio=3 state=R run_us=138550 pct_x10=16 stack_free_w=50 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=1881621 pct_x10=229 stack_free_w=67 stack_w=96
+TASK name=Hk prio=1 state=B run_us=188 pct_x10=0 stack_free_w=44 stack_w=80
+TASK name=Btn prio=7 state=B run_us=10558 pct_x10=1 stack_free_w=41 stack_w=112
+TASK name=Imu prio=6 state=R run_us=5521211 pct_x10=672 stack_free_w=60 stack_w=160
+OS tick_hz=1000 switches=4077 window_us=8206362 imu_overruns=3 topfix=0 wakefix=0 lostfix=0
+HEAP total=0
+LAT name=bus_wait n=0 min_us=0 avg_us=0 max_us=0
+LAT name=bus_rt n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=8421 min_us=5 avg_us=10 max_us=263
+BUS lock=ao timeouts=0 hold_us=0 hog_us=0 fault_enter=0
+QUEUE name=Btn len=6 max_used=1
+QUEUE name=Imu len=6 max_used=1
+QUEUE name=Console len=16 max_used=2
+QUEUE name=Traj len=32 max_used=1
+QUEUE name=Hk len=8 max_used=0
+POOL n=1 block=24 min_free=15
+LOST print=0 print_sent=4 isr=0
+MEM stack_used=516 stack_reserved=1024 painted=3160 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS end
