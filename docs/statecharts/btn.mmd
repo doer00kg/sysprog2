@@ -1,0 +1,18 @@
+%% AO Btn (пріоритет 7): App/app_qp.c, Btn_*
+stateDiagram-v2
+    direction TB
+    [*] --> Btn_active
+    state Btn_active {
+        [*] --> Btn_idle
+        Btn_idle --> Btn_settling: BUTTON
+        Btn_settling --> Btn_idle: SETTLE / app_button_burst() (реакція, PRINT для Console)
+        Btn_settling --> Btn_settling: BUTTON / ігнорується (та сама пачка фронтів)
+    }
+    note right of Btn_settling
+        entry / armX(settle, 4 мс)
+        exit / disarm(settle)
+    end note
+    note left of Btn_idle
+        SETTLE в idle неможливий:
+        exit settling знімає таймер
+    end note

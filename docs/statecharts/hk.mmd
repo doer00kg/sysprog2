@@ -1,0 +1,14 @@
+%% AO Hk (пріоритет 1): клієнт шини в сценарії інверсії. App/app_qp.c, Hk_*
+stateDiagram-v2
+    direction TB
+    [*] --> Hk_active: initial / hold_us = 0
+    state Hk_active {
+        [*] --> Hk_idle
+        Hk_idle --> Hk_waiting: HK_TICK [hold_us > 0] / armX(te, 100 мс), Q_NEW(BUS_REQ) до Imu
+        Hk_waiting --> Hk_idle: BUS_DONE / bus_wait, bus_rt
+    }
+    note right of Hk_active
+        CFG(us) / hold_us = us, таймер 100 мс [us > 0]
+        HK_TICK (у waiting) / лише перезапуск таймера
+        HK_TICK [hold_us = 0] (в idle) / таймер не перезапускається
+    end note

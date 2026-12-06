@@ -1,0 +1,21 @@
+%% AO Console (пріоритет 4), власник UART TX: App/app_qp.c, Console_*
+stateDiagram-v2
+    direction TB
+    [*] --> Console_active: initial / armX(log_tick, 100 мс), POST(START) собі
+    state Console_active {
+        [*] --> Console_idle
+        Console_idle --> Console_dumping: LINE [команда DUMP]
+        Console_dumping --> Console_idle: DUMP_STEP [рядків більше немає] / app_dump_end()
+        Console_dumping --> Console_dumping: DUMP_STEP [ще рядок] / app_dump_step(), armX(dump_te, 1 тік)<br/>DUMP_STEP [кінець і dump_again] / app_dump_end(), exit + entry
+        Console_idle --> Console_idle: DUMP_STEP / ігнорується (запізнілий крок)
+    }
+    note right of Console_active
+        START / READY
+        LINE / розбір усіх рядків (app_cmd_poll); DUMP під час dumping: dump_again = 1
+        LOG_TICK / armX(log_tick, 100 мс), [LOG] раз на 1 с, LED
+        PRINT / app_print_event() (події Btn, Traj)
+    end note
+    note left of Console_dumping
+        entry / dumping = 1, app_dump_begin(), armX(dump_te, 1 тік)
+        exit / dumping = 0, disarm(dump_te)
+    end note

@@ -1,0 +1,14 @@
+%% Взаємодія AO (ЛР5, make VARIANT=qpc). Стрілка - подія; пунктир - з переривання або тіку.
+flowchart LR
+    EXTI([EXTI кнопки]) -. BUTTON .-> Btn
+    UART([ISR USART2, кінець рядка]) -. LINE .-> Console
+    TICK([тік FreeRTOS 1 кГц, хук]) -. "SETTLE, TICK, RETRY, LOG_TICK, DUMP_STEP, TRAJ_TICK, HOG_TICK, HK_TICK" .-> AOs[(часові події QTimeEvt)]
+    Btn["Btn (7)"] -- "PRINT (кнопка)" --> Console["Console (4), власник UART TX"]
+    Traj["Traj (3)"] -- "PRINT (rec_full, play_done)" --> Console
+    Hk["Hk (1)"] -- "BUS_REQ(client, t_req, hold_us)" --> Imu["Imu (6), власник I2C і датчика"]
+    Imu -- "BUS_DONE(ok, wait)" --> Hk
+    Console -- "CFG(HOG n)" --> Traj
+    Console -- "CFG(HOLD n)" --> Hk
+    Imu --- I2C[(шина I2C, MPU-6050)]
+    Imu --- SERVO[(серво PWM)]
+    Console --- TX[(UART TX)]

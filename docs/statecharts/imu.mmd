@@ -1,0 +1,20 @@
+%% AO Imu (пріоритет 6), власник шини I2C і датчика: App/app_qp.c, Imu_*
+stateDiagram-v2
+    direction TB
+    [*] --> Imu_active: initial / nom = now, imu_schedule()
+    state Imu_active {
+        [*] --> Imu_serving
+        Imu_serving --> Imu_serving: TICK / begin, read, finish, imu_schedule() [fails < 3]
+        Imu_serving --> Imu_fault: TICK [3 помилки читання поспіль]
+        Imu_fault --> Imu_serving: RETRY [читання вдалось]
+        Imu_fault --> Imu_fault: TICK / відлік без обміну, серво в нейтралі, imu_schedule()<br/>RETRY [помилка] / exit + entry (новий інтервал 100 мс)
+    }
+    note right of Imu_active
+        BUS_REQ / bus_temp(hold_us), BUS_DONE(ok, wait) клієнту
+        (успадковує serving; fault перевизначає:
+        BUS_REQ / BUS_DONE(-1) одразу, без обміну)
+    end note
+    note left of Imu_fault
+        entry / fault_enter++, armX(retry, 100 мс)
+        exit / disarm(retry)
+    end note

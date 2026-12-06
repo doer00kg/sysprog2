@@ -1,0 +1,7 @@
+%% AO Traj (пріоритет 3): App/app_qp.c, Traj_*
+%% Один стан: режими запису і відтворення (REC/PLAY/STOP) - дані продукту в app.c, як у ЛР3-ЛР4.
+%% HOG n - навантаження середнього пріоритету для сценарію інверсії.
+stateDiagram-v2
+    direction TB
+    [*] --> Traj_running: initial / armX(tick, 20 мс)
+    Traj_running --> Traj_running: TRAJ_TICK / armX(tick, 20 мс), app_traj_poll(), app_adc_poll()<br/>CFG(us) / hog_us = us, armX(hog_te, 1 тік) [us > 0]<br/>HOG_TICK [hog_us > 0] / work(hog_us), armX(hog_te, 2 мс)
