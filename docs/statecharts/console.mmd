@@ -1,15 +1,19 @@
 %% AO Console (пріоритет 4), власник UART TX: App/app_qp.c, Console_*
 stateDiagram-v2
+    %% Рядок усередині стану - внутрішній перехід (Q_HANDLED, без exit/entry);
+    %% петля - зовнішній самоперехід (Q_TRAN у той самий стан: exit + entry).
     direction TB
-    [*] --> Console_active: initial / armX(log_tick, 100 мс), POST(START) собі
+    [*] --> Console_active
     state Console_active {
+        state "Console_idle<br/>DUMP_STEP / ігнорується (запізнілий крок)" as Console_idle
         [*] --> Console_idle
+        state "Console_dumping<br/>DUMP_STEP [ще рядок] / app_dump_step(), armX(dump_te, 1 тік)" as Console_dumping
         Console_idle --> Console_dumping: LINE [команда DUMP]
         Console_dumping --> Console_idle: DUMP_STEP [рядків більше немає] / app_dump_end()
-        Console_dumping --> Console_dumping: DUMP_STEP [ще рядок] / app_dump_step(), armX(dump_te, 1 тік)<br/>DUMP_STEP [кінець і dump_again] / app_dump_end(), exit + entry
-        Console_idle --> Console_idle: DUMP_STEP / ігнорується (запізнілий крок)
+        Console_dumping --> Console_dumping: DUMP_STEP [кінець і dump_again] / app_dump_end(), exit + entry
     }
     note right of Console_active
+        initial / armX(log_tick, 100 мс), POST(START) собі
         START / READY
         LINE / розбір усіх рядків (app_cmd_poll); DUMP під час dumping: dump_again = 1
         LOG_TICK / armX(log_tick, 100 мс), [LOG] раз на 1 с, LED

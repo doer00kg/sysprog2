@@ -1,12 +1,14 @@
 %% AO Btn (пріоритет 7): App/app_qp.c, Btn_*
 stateDiagram-v2
+    %% Рядок усередині стану - внутрішній перехід (Q_HANDLED, без exit/entry);
+    %% петля - зовнішній самоперехід (Q_TRAN у той самий стан: exit + entry).
     direction TB
     [*] --> Btn_active
     state Btn_active {
         [*] --> Btn_idle
+        state "Btn_settling<br/>BUTTON / ігнорується (та сама пачка фронтів)" as Btn_settling
         Btn_idle --> Btn_settling: BUTTON
         Btn_settling --> Btn_idle: SETTLE / app_button_burst() (реакція, PRINT для Console)
-        Btn_settling --> Btn_settling: BUTTON / ігнорується (та сама пачка фронтів)
     }
     note right of Btn_settling
         entry / armX(settle, 4 мс)
