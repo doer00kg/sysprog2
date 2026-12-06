@@ -1,0 +1,60 @@
+
+BOOT fw=fc9aa4f cpu_mhz=48 variant=qpc
+EVT t_us=5406 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=323651 name=selftest_done
+READYTASK name=Console prio=4 state=X run_us=6548 pct_x10=12 stack_free_w=104 stack_w=224
+TASK name=IDLE prio=0 state=R run_us=175105 pct_x10=342 stack_free_w=71 stack_w=96
+TASK name=Btn prio=7 state=B run_us=0 pct_x10=0 stack_free_w=76 stack_w=112
+TASK name=Hk prio=1 state=B run_us=350 pct_x10=0 stack_free_w=38 stack_w=80
+TASK name=Imu prio=6 state=R run_us=311585 pct_x10=609 stack_free_w=79 stack_w=160
+TASK name=Traj prio=3 state=B run_us=12220 pct_x10=23 stack_free_w=56 stack_w=112
+OS tick_hz=1000 switches=312 window_us=510665 imu_overruns=0 topfix=0 wakefix=0 lostfix=0
+STACK task=MSP used=400 reserved=1024
+EVT t_us=1140869 name=ovf_start bytes=400
+OVF r=36
+EVT t_us=1290865 name=ovf_start bytes=440
+OVF r=45
+EVT t_us=339228 name=first_sample
+[LOG] t_ms=1420 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=218 retries=6 busy_rec=0 i2c_err=0x04 load_pct=73
+EVT t_us=1476796 name=ovf_start bytes=480
+OVF r=55
+EVT t_us=1590859 name=ovf_start bytes=520
+OVF r=55
+EVT t_us=1740854 name=ovf_start bytes=560
+OVF r=66
+EVT t_us=1890852 name=ovf_start bytes=600
+OVF r=78
+EVT t_us=2040845 name=ovf_start bytes=640
+OVF r=91
+EVT t_us=2190845 name=ovf_start bytes=680
+OVF r=105
+EVT t_us=2340837 name=ovf_start bytes=720
+OVF r=120
+[LOG] t_ms=2420 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=189 retries=6 busy_rec=0 i2c_err=0x04 load_pct=71
+EVT t_us=2490837 name=ovf_start bytes=760
+OVF r=120
+EVT t_us=2640835 name=ovf_start bytes=800
+OVF r=136
+EVT t_us=2790834 name=ovf_start bytes=840
+OVF r=153
+EVT t_us=2940826 name=ovf_start bytes=880
+OVF r=171
+EVT t_us=3090825 name=ovf_start bytes=920
+OVF r=190
+EVT t_us=3240826 name=ovf_start bytes=960
+OVF r=210
+EVT t_us=3390845 name=ovf_start bytes=1000
+OVF r=210
+[LOG] t_ms=3420 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+[LOG] t_ms=4420 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=68
+[LOG] t_ms=5420 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67

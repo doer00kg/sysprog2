@@ -1,0 +1,706 @@
+
+BOOT fw=fc9aa4f cpu_mhz=48 variant=qpc
+EVT t_us=5406 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=323651 name=selftest_done
+READYOK RESETPONG lat_us=368
+PONG lat_us=9006
+PONG lat_us=14166
+PONG lat_us=19162
+PONG lat_us=24228
+PONG lat_us=29207
+PONG lat_us=37518
+PONG lat_us=42493
+PONG lat_us=41465
+PONG lat_us=41261
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+EVT t_us=339313 name=first_sample
+[LOG] t_ms=1397 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=214 retries=6 busy_rec=0 i2c_err=0x04 load_pct=71
+PONG lat_us=376
+PONG lat_us=8913
+PONG lat_us=14040
+PONG lat_us=19034
+PONG lat_us=24079
+PONG lat_us=29011
+PONG lat_us=33927
+PONG lat_us=42166
+PONG lat_us=40986
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=2493 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=209 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=3496 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=192 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+ERR unknown
+PONG lat_us=5075
+PONG lat_us=13747
+PONG lat_us=18813
+PONG lat_us=23802
+PONG lat_us=28856
+PONG lat_us=33865
+PONG lat_us=42182
+PONG lat_us=44966
+PONG lat_us=41279
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=4496 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=5497 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=73
+ERR unknown
+STATS begin fw=fc9aa4f t_us=6356497 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=1210 min_us=2639 avg_us=2662 max_us=2860
+STAT name=adc n=56 min_us=78 avg_us=78 max_us=82
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=86 min_us=1363 avg_us=5044 max_us=10544
+STAT name=led n=11 min_us=15 avg_us=15 max_us=17
+STAT name=log n=5 min_us=41482 avg_us=46254 max_us=54648
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=1230 min_us=1612 avg_us=1615 max_us=1684
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=31 min_us=243 avg_us=23317 max_us=44843
+JIT name=imu period_us=5000 n=1243 min_us=-1456 max_us=1040 missed=0 p99_le_us=50 hist=1232,1,0,0,5,5,0,0
+LOAD last_pct=67 max_pct=73
+UART tx_bytes=3099 tx_us=758713 max_out_us=40654
+RX bytes=607 dropped=174 overruns=0 lines=86 unknown=5
+BTN presses=0 toggles=0 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=0 retries=6 i2c_err=0x04
+TASK name=Console prio=4 state=X run_us=403153 pct_x10=63 stack_free_w=92 stack_w=224
+TASK name=Traj prio=3 state=R run_us=107300 pct_x10=16 stack_free_w=54 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=1877531 pct_x10=297 stack_free_w=71 stack_w=96
+TASK name=Btn prio=7 state=B run_us=0 pct_x10=0 stack_free_w=76 stack_w=112
+TASK name=Hk prio=1 state=B run_us=188 pct_x10=0 stack_free_w=44 stack_w=80
+TASK name=Imu prio=6 state=R run_us=3932618 pct_x10=622 stack_free_w=71 stack_w=160
+OS tick_hz=1000 switches=3076 window_us=6320610 imu_overruns=0 topfix=0 wakefix=0 lostfix=0
+HEAP total=0
+LAT name=bus_wait n=0 min_us=0 avg_us=0 max_us=0
+LAT name=bus_rt n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=6532 min_us=5 avg_us=9 max_us=39
+BUS lock=ao timeouts=0 hold_us=0 hog_us=0 fault_enter=0
+QUEUE name=Btn len=6 max_used=0
+QUEUE name=Imu len=6 max_used=1
+QUEUE name=Console len=16 max_used=2
+QUEUE name=Traj len=32 max_used=1
+QUEUE name=Hk len=8 max_used=0
+POOL n=1 block=24 min_free=16
+LOST print=0 print_sent=0 isr=0
+MEM stack_used=468 stack_reserved=1024 painted=3160 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS endOK RESET[LOG] t_ms=7012 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=294 retries=6 busy_rec=0 i2c_err=0x04 load_pct=0
+EVT t_us=7058181 name=dump_start
+DUMP begin n=2000 valid=0
+PONG lat_us=18757
+PONG lat_us=23663
+PONG lat_us=28734
+PONG lat_us=33698
+PONG lat_us=38773
+PONG lat_us=43714
+PONG lat_us=51970
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=8038 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=196 retries=6 busy_rec=0 i2c_err=0x04 load_pct=100
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=9038 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=99
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=10038 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=99
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+ERR unknown
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+PONG lat_us=23063
+PONG lat_us=28200
+PONG lat_us=33133
+PONG lat_us=41370
+PONG lat_us=46293
+PONG lat_us=51300
+PONG lat_us=56220
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+[LOG] t_ms=11108 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=204 retries=6 busy_rec=0 i2c_err=0x04 load_pct=100
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+1500,1500,1500,1500,1500,1500,1500,1500,1500,1500
+DUMP end
+EVT t_us=11501562 name=dump_done dur_us=4443339 bytes=11734 calc_us=1018576
+[LOG] t_ms=12123 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=193 retries=6 busy_rec=0 i2c_err=0x04 load_pct=88
+[LOG] t_ms=13123 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=838
+PONG lat_us=9410
+PONG lat_us=14513
+PONG lat_us=19527
+PONG lat_us=24563
+PONG lat_us=29496
+PONG lat_us=34415
+PONG lat_us=42655
+PONG lat_us=41060
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=14172 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=201 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+[LOG] t_ms=15172 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=16172 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=3847
+PONG lat_us=12494
+PONG lat_us=17630
+PONG lat_us=22583
+PONG lat_us=27591
+PONG lat_us=32535
+PONG lat_us=40742
+PONG lat_us=44823
+PONG lat_us=41114
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=17252 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=207 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+[LOG] t_ms=18252 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=19252 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=1882
+PONG lat_us=10573
+PONG lat_us=15698
+PONG lat_us=20719
+PONG lat_us=25703
+PONG lat_us=30707
+PONG lat_us=38982
+PONG lat_us=43897
+PONG lat_us=41580
+PONG lat_us=41368
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=20337 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=208 retries=6 busy_rec=0 i2c_err=0x04 load_pct=73
+[LOG] t_ms=21337 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=190 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=22337 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=495
+PONG lat_us=8970
+PONG lat_us=14006
+PONG lat_us=22304
+PONG lat_us=23980
+PONG lat_us=32263
+PONG lat_us=37175
+PONG lat_us=42244
+PONG lat_us=41169
+PONG lat_us=44664
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=23417 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=207 retries=6 busy_rec=0 i2c_err=0x04 load_pct=73
+[LOG] t_ms=24417 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=25417 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=2670
+PONG lat_us=11237
+PONG lat_us=16524
+PONG lat_us=21593
+PONG lat_us=26575
+PONG lat_us=31515
+PONG lat_us=39762
+PONG lat_us=44675
+PONG lat_us=41428
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+[LOG] t_ms=26497 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=207 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+[LOG] t_ms=27497 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=28497 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=554
+PONG lat_us=9053
+PONG lat_us=14204
+PONG lat_us=19205
+PONG lat_us=24247
+PONG lat_us=29190
+PONG lat_us=34104
+PONG lat_us=42348
+PONG lat_us=41180
+PONG lat_us=40972
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=29581 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=208 retries=6 busy_rec=0 i2c_err=0x04 load_pct=71
+[LOG] t_ms=30581 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=31581 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=3595
+PONG lat_us=12207
+PONG lat_us=17309
+PONG lat_us=22256
+PONG lat_us=27265
+PONG lat_us=32215
+PONG lat_us=40416
+PONG lat_us=44938
+PONG lat_us=41221
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=32661 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=207 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+[LOG] t_ms=33661 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=34661 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+ERR unknown
+PONG lat_us=1523
+PONG lat_us=10176
+PONG lat_us=15385
+PONG lat_us=20401
+PONG lat_us=25379
+PONG lat_us=30386
+PONG lat_us=38658
+PONG lat_us=43567
+PONG lat_us=41194
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+PONG lat_us=0
+ERR unknown
+[LOG] t_ms=35746 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=208 retries=6 busy_rec=0 i2c_err=0x04 load_pct=72
+[LOG] t_ms=36746 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=37746 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+PONG lat_us=383
+STATS begin fw=fc9aa4f t_us=37838100 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=6174 min_us=2623 avg_us=2664 max_us=2937
+STAT name=adc n=289 min_us=78 avg_us=840 max_us=200558
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=283 min_us=215 avg_us=5065 max_us=10005
+STAT name=led n=60 min_us=15 avg_us=15 max_us=18
+STAT name=log n=31 min_us=44668 avg_us=45448 max_us=49006
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=6196 min_us=1610 avg_us=1616 max_us=1685
+STAT name=dump n=1 min_us=4443339 avg_us=4443339 max_us=4443339
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=101 min_us=262 avg_us=24986 max_us=56100
+JIT name=imu period_us=5000 n=6210 min_us=-1158 max_us=1014 missed=0 p99_le_us=2000 hist=5547,176,42,0,222,223,0,0
+LOAD last_pct=67 max_pct=100
+UART tx_bytes=20795 tx_us=4884225 max_out_us=43932
+RX bytes=2057 dropped=625 overruns=0 lines=283 unknown=16
+BTN presses=0 toggles=0 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=0 retries=6 i2c_err=0x04
+TASK name=Console prio=4 state=X run_us=2730049 pct_x10=87 stack_free_w=84 stack_w=224
+TASK name=Traj prio=3 state=R run_us=566060 pct_x10=18 stack_free_w=50 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=8450647 pct_x10=271 stack_free_w=67 stack_w=96
+TASK name=Btn prio=7 state=B run_us=0 pct_x10=0 stack_free_w=76 stack_w=112
+TASK name=Hk prio=1 state=B run_us=0 pct_x10=0 stack_free_w=44 stack_w=80
+TASK name=Imu prio=6 state=R run_us=19412571 pct_x10=622 stack_free_w=71 stack_w=160
+OS tick_hz=1000 switches=15153 window_us=31162375 imu_overruns=0 topfix=0 wakefix=0 lostfix=0
+HEAP total=0
+LAT name=bus_wait n=0 min_us=0 avg_us=0 max_us=0
+LAT name=bus_rt n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=31371 min_us=5 avg_us=10 max_us=85
+BUS lock=ao timeouts=0 hold_us=0 hog_us=0 fault_enter=0
+QUEUE name=Btn len=6 max_used=0
+QUEUE name=Imu len=6 max_used=1
+QUEUE name=Console len=16 max_used=3
+QUEUE name=Traj len=32 max_used=1
+QUEUE name=Hk len=8 max_used=0
+POOL n=1 block=24 min_free=16
+LOST print=0 print_sent=0 isr=0
+MEM stack_used=584 stack_reserved=1024 painted=3160 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS end

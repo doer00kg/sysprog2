@@ -1,0 +1,117 @@
+
+BOOT fw=fc9aa4f cpu_mhz=48 variant=qpc
+EVT t_us=5406 name=boot
+[SELFTEST] begin
+[SELFTEST] uart baud=115200 result=OK
+[SELFTEST] platform adc_pwm_init err=0x00 result=OK
+[SELFTEST] mpu6050 status=0 who_am_i=0x68 fail_step=0 retries=6 busy_rec=0 i2c_err=0x20 first_id=0x00 result=OK
+[SELFTEST] imu_plausibility accel_mag_mg=1000 temp_cdeg=2400 result=OK
+[SELFTEST] i2c_scan found=0x68, result=OK
+[SELFTEST] adc raw=0 gain_x100=50 result=OK
+[SELFTEST] servo pulse_us=1500 result=OK
+[SELFTEST] button idle_level=1 pressed=0 result=OK
+[SELFTEST] summary pass=8 fail=0
+EVT t_us=323651 name=selftest_done
+READYOK RESETEVT t_us=339313 name=first_sample
+[LOG] t_ms=1332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=201 retries=6 busy_rec=0 i2c_err=0x04 load_pct=65
+[LOG] t_ms=2332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=189 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=3332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=4332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=5332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=6332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=7332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=8332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=9332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=10332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=11332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=12332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=13332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=14332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=15332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=16332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=17332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=18332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=19332 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=190 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=20431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=210 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=21431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=190 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=22431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=23431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=24431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=25431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=26431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=27431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=28431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=29431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=30431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=31431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=32431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=33431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=34431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=35431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=36431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=37431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=38431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=39431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=40431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=41431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=42431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=43431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=190 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=44431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=45431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=46431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=47431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=48431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=49431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=50431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=51431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=52431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=53431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=54431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=55431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=56431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=57431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=58431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+[LOG] t_ms=59431 pitch_cdeg=0 roll_cdeg=0 gain_x100=50 servo_us=1500 mode=LIVE btn_level=1 read_err=0 samples=191 retries=6 busy_rec=0 i2c_err=0x04 load_pct=67
+STATS begin fw=fc9aa4f t_us=60355389 period_ms=5 burn_us=0 log=1 fault=0
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0
+STAT name=imu n=12010 min_us=2639 avg_us=2662 max_us=2770
+STAT name=adc n=597 min_us=78 avg_us=83 max_us=3391
+STAT name=traj n=0 min_us=0 avg_us=0 max_us=0
+STAT name=cmd n=1 min_us=10545 avg_us=10545 max_us=10545
+STAT name=led n=119 min_us=15 avg_us=15 max_us=18
+STAT name=log n=59 min_us=44871 avg_us=45442 max_us=54721
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=i2c_read n=12031 min_us=1614 avg_us=1615 max_us=1661
+STAT name=dump n=0 min_us=0 avg_us=0 max_us=0
+LAT name=btn n=0 min_us=0 avg_us=0 max_us=0
+LAT name=motion n=0 min_us=0 avg_us=0 max_us=0
+LAT name=cmd n=1 min_us=3708 avg_us=3708 max_us=3708
+JIT name=imu period_us=5000 n=12044 min_us=-1456 max_us=1009 missed=0 p99_le_us=50 hist=11965,16,9,0,26,28,0,0
+LOAD last_pct=67 max_pct=67
+UART tx_bytes=10431 tx_us=2626386 max_out_us=44015
+RX bytes=7 dropped=0 overruns=0 lines=1 unknown=0
+BTN presses=0 toggles=0 lost=0
+MOTION marks=0 measured=0 skipped=0
+IMU read_err=0 retries=6 i2c_err=0x04
+TASK name=Console prio=4 state=X run_us=1404659 pct_x10=23 stack_free_w=101 stack_w=224
+TASK name=Traj prio=3 state=R run_us=1149245 pct_x10=19 stack_free_w=54 stack_w=112
+TASK name=IDLE prio=0 state=R run_us=20252604 pct_x10=335 stack_free_w=67 stack_w=96
+TASK name=Btn prio=7 state=B run_us=0 pct_x10=0 stack_free_w=76 stack_w=112
+TASK name=Hk prio=1 state=B run_us=188 pct_x10=0 stack_free_w=44 stack_w=80
+TASK name=Imu prio=6 state=R run_us=37517971 pct_x10=621 stack_free_w=71 stack_w=160
+OS tick_hz=1000 switches=30605 window_us=60323971 imu_overruns=0 topfix=0 wakefix=0 lostfix=0
+HEAP total=0
+LAT name=bus_wait n=0 min_us=0 avg_us=0 max_us=0
+LAT name=bus_rt n=0 min_us=0 avg_us=0 max_us=0
+STAT name=hk n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tick n=60541 min_us=5 avg_us=10 max_us=88
+BUS lock=ao timeouts=0 hold_us=0 hog_us=0 fault_enter=0
+QUEUE name=Btn len=6 max_used=0
+QUEUE name=Imu len=6 max_used=1
+QUEUE name=Console len=16 max_used=1
+QUEUE name=Traj len=32 max_used=1
+QUEUE name=Hk len=8 max_used=0
+POOL n=1 block=24 min_free=16
+LOST print=0 print_sent=0 isr=0
+MEM stack_used=440 stack_reserved=1024 painted=3160 heap_used=0 traj_bytes=2000 rx_ring=127 line_buf=256
+STATS end
